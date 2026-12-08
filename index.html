@@ -117,10 +117,106 @@
       color: #e2e8f0;
     }
 
-    /* Vital signs status colors */
+    /* Vital signs input colors */
     .vital-normal { background-color: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
-    .vital-high   { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 700; }
-    .vital-low    { background-color: #dbeafe !important; border-color: #2563eb !important; color: #1e3a8a !important; font-weight: 700; }
+    .vital-high   { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; font-weight: 800; }
+    .vital-low    { background-color: #dbeafe !important; border-color: #2563eb !important; color: #1e40af !important; font-weight: 800; }
+
+    /* Out-of-range cartouche highlight: bold colored text across the entire cartouche + strong border & glow */
+    @keyframes alertCartouche {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    .cartouche-alert-high {
+      background-color: #fef2f2 !important;
+      border: 2px solid #dc2626 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.24), 0 10px 18px -4px rgba(220, 38, 38, 0.32) !important;
+      animation: alertCartouche 1.3s ease-in-out 2;
+    }
+    .cartouche-alert-high,
+    .cartouche-alert-high label,
+    .cartouche-alert-high span:not(.alert-pill-high),
+    .cartouche-alert-high select {
+      color: #b91c1c !important;
+      font-weight: 700 !important;
+    }
+    .cartouche-alert-high label,
+    .cartouche-alert-high .cartouche-title {
+      font-weight: 800 !important;
+    }
+
+    .cartouche-alert-low {
+      background-color: #eff6ff !important;
+      border: 2px solid #2563eb !important;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.24), 0 10px 18px -4px rgba(37, 99, 235, 0.32) !important;
+      animation: alertCartouche 1.3s ease-in-out 2;
+    }
+    .cartouche-alert-low,
+    .cartouche-alert-low label,
+    .cartouche-alert-low span:not(.alert-pill-low),
+    .cartouche-alert-low select {
+      color: #1d4ed8 !important;
+      font-weight: 700 !important;
+    }
+    .cartouche-alert-low label,
+    .cartouche-alert-low .cartouche-title {
+      font-weight: 800 !important;
+    }
+
+    [data-theme="dark"] .cartouche-alert-high {
+      background-color: rgba(153, 27, 27, 0.42) !important;
+      border: 2px solid #f87171 !important;
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.28), 0 10px 20px -4px rgba(239, 68, 68, 0.38) !important;
+    }
+    [data-theme="dark"] .cartouche-alert-high,
+    [data-theme="dark"] .cartouche-alert-high label,
+    [data-theme="dark"] .cartouche-alert-high span:not(.alert-pill-high),
+    [data-theme="dark"] .cartouche-alert-high select {
+      color: #fca5a5 !important;
+      font-weight: 700 !important;
+    }
+
+    [data-theme="dark"] .cartouche-alert-low {
+      background-color: rgba(30, 64, 175, 0.42) !important;
+      border: 2px solid #60a5fa !important;
+      box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.28), 0 10px 20px -4px rgba(59, 130, 246, 0.38) !important;
+    }
+    [data-theme="dark"] .cartouche-alert-low,
+    [data-theme="dark"] .cartouche-alert-low label,
+    [data-theme="dark"] .cartouche-alert-low span:not(.alert-pill-low),
+    [data-theme="dark"] .cartouche-alert-low select {
+      color: #93c5fd !important;
+      font-weight: 700 !important;
+    }
+
+    .alert-pill-high {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      font-size: 9px;
+      font-weight: 800 !important;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 9999px;
+    }
+
+    .alert-pill-low {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      font-size: 9px;
+      font-weight: 800 !important;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 9999px;
+    }
 
     /* Tab transitions */
     .tab-btn { transition: all 0.15s ease; }
@@ -823,9 +919,9 @@
             <div class="pse-subtle flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-semibold text-slate-600">Interprétation auto :</span>
-                <span class="px-2 py-0.5 rounded vital-normal border text-[11px]">Normal</span>
-                <span class="px-2 py-0.5 rounded vital-high border text-[11px]">Trop élevé</span>
-                <span class="px-2 py-0.5 rounded vital-low border text-[11px]">Trop bas</span>
+                <span class="px-2 py-0.5 rounded vital-normal border text-[11px]">✓ Normal</span>
+                <span class="px-2 py-0.5 rounded vital-high border text-[11px]">⚠ Trop élevé</span>
+                <span class="px-2 py-0.5 rounded vital-low border text-[11px]">⚠ Trop bas</span>
               </div>
               <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="font-bold">Adulte</strong></span>
             </div>
@@ -833,13 +929,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
               <!-- CARTOUCHE FR (FRÉQUENCE RESPIRATOIRE + AMPLITUDE + RÉGULARITÉ) -->
-              <div class="bg-sky-50/60 p-3 rounded-xl border border-sky-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs font-extrabold text-sky-950">FR <span class="text-sky-600">(Fréquence Resp.)</span></label>
-                  <span class="text-[10px] text-slate-500 font-semibold" id="refFR">12–20 /min</span>
+              <div id="cardFR" class="bg-sky-50/60 p-3 rounded-xl border border-sky-200 space-y-2 transition-all">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <label class="cartouche-title text-xs font-extrabold text-sky-950">FR <span class="text-sky-600">(Fréquence Resp.)</span></label>
+                    <span id="badgeAlertFR"></span>
+                  </div>
+                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refFR">12–20 /min</span>
                 </div>
                 <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFR" class="text-[10px] font-bold block h-3.5"></span>
+                <span id="statusFR" class="text-[10px] font-extrabold block h-3.5"></span>
                 <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-sky-200/70">
                   <div>
                     <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
@@ -861,13 +960,16 @@
               </div>
 
               <!-- CARTOUCHE FC (FRÉQUENCE CARDIAQUE + AMPLITUDE + RÉGULARITÉ) -->
-              <div class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs font-extrabold text-rose-950">FC <span class="text-rose-600">(Fréquence Card.)</span></label>
-                  <span class="text-[10px] text-slate-500 font-semibold" id="refFC">60–100 bpm</span>
+              <div id="cardFC" class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 space-y-2 transition-all">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <label class="cartouche-title text-xs font-extrabold text-rose-950">FC <span class="text-rose-600">(Fréquence Card.)</span></label>
+                    <span id="badgeAlertFC"></span>
+                  </div>
+                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refFC">60–100 bpm</span>
                 </div>
                 <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFC" class="text-[10px] font-bold block h-3.5"></span>
+                <span id="statusFC" class="text-[10px] font-extrabold block h-3.5"></span>
                 <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-rose-200/70">
                   <div>
                     <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
@@ -888,39 +990,48 @@
               </div>
 
               <!-- CARTOUCHE TENSION ARTÉRIELLE (PAS & PAD REGROUPÉS) -->
-              <div class="pse-subtle p-3 rounded-xl border space-y-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs font-extrabold">Tension Artérielle (TA)</label>
-                  <span class="text-[10px] text-slate-500 font-semibold" id="refTA">100–140 / 60–90</span>
+              <div id="cardTA" class="pse-subtle p-3 rounded-xl border space-y-2 transition-all">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <label class="cartouche-title text-xs font-extrabold">Tension (TA)</label>
+                    <span id="badgeAlertTA"></span>
+                  </div>
+                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refTA">100–140 / 60–90</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Systolique (PAS)</span>
                     <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusPAS" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                    <span id="statusPAS" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
                   </div>
                   <div>
                     <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Diastolique (PAD)</span>
                     <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusPAD" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                    <span id="statusPAD" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
                   </div>
                 </div>
               </div>
 
               <!-- CARTOUCHE SPO2 & TRC -->
-              <div class="pse-subtle p-3 rounded-xl border space-y-2">
+              <div id="cardSpO2TRC" class="pse-subtle p-3 rounded-xl border space-y-2 transition-all">
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-extrabold">SpO₂</label>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <label class="cartouche-title block text-xs font-extrabold">SpO₂</label>
+                      <span id="badgeAlertSpO2"></span>
+                    </div>
                     <span class="text-[10px] text-slate-500 block mb-0.5" id="refSpO2">≥ 94 %</span>
                     <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusSpO2" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                    <span id="statusSpO2" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
                   </div>
                   <div>
-                    <label class="block text-xs font-extrabold">TRC</label>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <label class="cartouche-title block text-xs font-extrabold">TRC</label>
+                      <span id="badgeAlertTRC"></span>
+                    </div>
                     <span class="text-[10px] text-slate-500 block mb-0.5">&lt; 3 sec</span>
                     <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusTRC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                    <span id="statusTRC" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
                   </div>
                 </div>
               </div>
@@ -929,25 +1040,31 @@
 
             <!-- LIGNE COMPLÉMENTAIRE : TEMPÉRATURE & GLYCÉMIE (OPTIONNEL) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="pse-subtle p-2.5 rounded-xl border flex items-center justify-between gap-3">
+              <div id="cardTemp" class="pse-subtle p-2.5 rounded-xl border flex items-center justify-between gap-3 transition-all">
                 <div class="flex-1">
-                  <label class="block text-xs font-extrabold">Température</label>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <label class="cartouche-title block text-xs font-extrabold">Température</label>
+                    <span id="badgeAlertTemp"></span>
+                  </div>
                   <span class="text-[10px] text-slate-500 block">Norme: 36.5–37.8°C</span>
                 </div>
                 <div class="w-28">
                   <input type="number" step="0.1" id="valTemp" placeholder="°C" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
-                  <span id="statusTemp" class="text-[10px] font-bold block mt-0.5 h-3.5"></span>
+                  <span id="statusTemp" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                 </div>
               </div>
 
-              <div class="pse-subtle p-2.5 rounded-xl border flex items-center justify-between gap-3">
+              <div id="cardGly" class="pse-subtle p-2.5 rounded-xl border flex items-center justify-between gap-3 transition-all">
                 <div class="flex-1">
-                  <label class="block text-xs font-extrabold">Glycémie <span class="text-[10px] font-normal text-slate-500">(opt.)</span></label>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <label class="cartouche-title block text-xs font-extrabold">Glycémie <span class="text-[10px] font-normal text-slate-500">(opt.)</span></label>
+                    <span id="badgeAlertGly"></span>
+                  </div>
                   <span class="text-[10px] text-slate-500 block">Norme: 0.70–1.26 g/L</span>
                 </div>
                 <div class="w-28">
                   <input type="number" step="0.01" id="valGly" placeholder="g/L" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
-                  <span id="statusGly" class="text-[10px] font-bold block mt-0.5 h-3.5"></span>
+                  <span id="statusGly" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                 </div>
               </div>
             </div>
@@ -1401,7 +1518,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-4 mb-4">
             <div>
               <h2 class="text-lg font-extrabold">Message Bilan Structuré — Régulation Centre 15</h2>
-              <p class="text-xs text-slate-500">Synthèse hiérarchisée prête à être transmise par radio ou téléphone au médecin régulateur</p>
+              <p class="text-xs text-slate-500">Message bâti selon la structure de transmission en 5 points pour une lecture claire au médecin régulateur</p>
             </div>
             <div class="flex flex-wrap gap-2 no-print">
               <button onclick="generateSummary()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">
@@ -1419,26 +1536,28 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2">
-              <textarea id="summaryOutput" rows="20" class="w-full rounded-xl border p-4 mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-500" readonly></textarea>
-            </div>
-
-            <div class="space-y-4 no-print">
-              <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                <h3 class="text-xs font-extrabold text-amber-900 uppercase mb-2">Structure de transmission</h3>
-                <ul class="text-xs text-amber-950 space-y-1.5 list-disc pl-4">
-                  <li><strong>1. Identité victime</strong> : Nom, Prénom, Âge.</li>
-                  <li><strong>2. Bilan circonstanciel</strong> : Nature, sécurité et mécanisme.</li>
-                  <li><strong>3. 2e Regard</strong> : Détresses vitales uniquement (ou <em>Néant</em>).</li>
-                  <li><strong>4. Interrogatoire</strong> : PQRST & MHTAF.</li>
-                  <li><strong>5. Mesures & Scores</strong> : Constantes anormales signalées, O₂, lésions et scores.</li>
-                </ul>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- CARTOUCHE STRUCTURE DE TRANSMISSION (MESSAGE STRUCTURÉ PRINCIPAL) -->
+            <div class="lg:col-span-8 bg-amber-50/75 border-2 border-amber-300/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+              <div class="flex items-center justify-between border-b border-amber-300/80 pb-2.5">
+                <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-2">
+                  <span>📡</span>
+                  <span>Structure de transmission</span>
+                </h3>
+                <span class="text-[11px] font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-full">Centre 15</span>
               </div>
 
-              <div class="pse-subtle border rounded-xl p-4">
-                <h3 class="text-xs font-extrabold uppercase mb-2">Décision régulation / Destination</h3>
-                <select id="regulationDecision" class="w-full rounded-lg border p-2 text-xs mb-2" onchange="generateSummary()">
+              <div id="transmissionStructuredCards" class="space-y-2.5 text-xs sm:text-sm"></div>
+
+              <!-- Texte brut synchronisé pour copie / archivage / impression -->
+              <textarea id="summaryOutput" class="sr-only" readonly></textarea>
+            </div>
+
+            <!-- COLONNE LATÉRALE : DÉCISION RÉGULATION -->
+            <div class="lg:col-span-4 space-y-4 no-print">
+              <div class="pse-subtle border rounded-xl p-4 space-y-2.5">
+                <h3 class="text-xs font-extrabold uppercase">Décision régulation / Destination</h3>
+                <select id="regulationDecision" class="w-full rounded-lg border p-2 text-xs" onchange="generateSummary()">
                   <option value="En attente d'avis médical 15">En attente d'avis médical 15</option>
                   <option value="Évacuation vers Centre Hospitalier (Urgences)">Évacuation vers Centre Hospitalier (Urgences)</option>
                   <option value="Renfort SMUR engagé sur place">Renfort SMUR engagé sur place</option>
@@ -1446,6 +1565,12 @@
                   <option value="Refus de transport signé">Refus de transport signé</option>
                 </select>
                 <input type="text" id="regulationNotes" placeholder="Consignes médecin régulateur, heure départ..." class="w-full rounded-lg border p-2 text-xs" oninput="generateSummary()" />
+              </div>
+
+              <div class="pse-subtle border rounded-xl p-3.5 text-xs text-slate-500 space-y-1">
+                <div class="font-bold text-slate-700">Repères de lecture :</div>
+                <p>• Les constantes normales ne sont pas surchargées : seules les valeurs anormales sont mises en évidence.</p>
+                <p>• Le 2e Regard indique uniquement les détresses présentes, ou <strong>Néant</strong>.</p>
               </div>
             </div>
           </div>
@@ -1564,6 +1689,7 @@
       try {
         localStorage.setItem('bilan_pse_theme', theme);
       } catch (e) {}
+      evaluateVitals();
     }
 
     function toggleTheme() {
@@ -1814,7 +1940,7 @@
     }
 
     // =========================================================
-    // 4. AGE CATEGORY & DYNAMIC VITAL SIGNS COLORING
+    // 4. AGE CATEGORY & DYNAMIC VITAL SIGNS + CARTOUCHE ALERT
     // =========================================================
     function onAgeCategoryChange() {
       const cat = document.getElementById('ageCategory').value;
@@ -1841,28 +1967,41 @@
       saveAndSync();
     }
 
+    function setCartoucheAlert(cardEl, badgeEl, status) {
+      cardEl.classList.remove('cartouche-alert-high', 'cartouche-alert-low');
+      badgeEl.innerHTML = '';
+
+      if (status === 'eleve') {
+        cardEl.classList.add('cartouche-alert-high');
+        badgeEl.innerHTML = '<span class="alert-pill-high">⚠ ÉLEVÉ</span>';
+      } else if (status === 'bas') {
+        cardEl.classList.add('cartouche-alert-low');
+        badgeEl.innerHTML = '<span class="alert-pill-low">⚠ BAS</span>';
+      }
+    }
+
     function applyVitalColor(inputEl, statusEl, value, min, max) {
       inputEl.classList.remove('vital-normal', 'vital-high', 'vital-low');
       statusEl.textContent = '';
-      statusEl.className = 'text-[10px] font-bold block mt-1 h-3.5';
+      statusEl.className = 'text-[10px] font-extrabold block mt-1 h-3.5';
 
       if (value === '' || value === null || isNaN(value)) return 'non_mesure';
 
       const num = parseFloat(value);
       if (num < min) {
         inputEl.classList.add('vital-low');
-        statusEl.textContent = '▼ TROP BAS';
-        statusEl.classList.add('text-blue-600');
+        statusEl.textContent = '⚠ TROP BAS';
+        statusEl.classList.add('text-blue-700');
         return 'bas';
       } else if (num > max) {
         inputEl.classList.add('vital-high');
-        statusEl.textContent = '▲ TROP ÉLEVÉ';
-        statusEl.classList.add('text-red-600');
+        statusEl.textContent = '⚠ TROP ÉLEVÉ';
+        statusEl.classList.add('text-red-700');
         return 'eleve';
       } else {
         inputEl.classList.add('vital-normal');
         statusEl.textContent = '✓ NORMAL';
-        statusEl.classList.add('text-emerald-600');
+        statusEl.classList.add('text-emerald-700');
         return 'normal';
       }
     }
@@ -1871,14 +2010,30 @@
       const cat = document.getElementById('ageCategory').value;
       const norm = VITAL_NORMS[cat];
 
-      applyVitalColor(document.getElementById('valFR'),   document.getElementById('statusFR'),   document.getElementById('valFR').value,   norm.fr[0],   norm.fr[1]);
-      applyVitalColor(document.getElementById('valSpO2'), document.getElementById('statusSpO2'), document.getElementById('valSpO2').value, norm.spo2[0], norm.spo2[1]);
-      applyVitalColor(document.getElementById('valFC'),   document.getElementById('statusFC'),   document.getElementById('valFC').value,   norm.fc[0],   norm.fc[1]);
-      applyVitalColor(document.getElementById('valPAS'),  document.getElementById('statusPAS'),  document.getElementById('valPAS').value,  norm.pas[0],  norm.pas[1]);
-      applyVitalColor(document.getElementById('valPAD'),  document.getElementById('statusPAD'),  document.getElementById('valPAD').value,  norm.pad[0],  norm.pad[1]);
-      applyVitalColor(document.getElementById('valTRC'),  document.getElementById('statusTRC'),  document.getElementById('valTRC').value,  0,            2.9);
-      applyVitalColor(document.getElementById('valTemp'), document.getElementById('statusTemp'), document.getElementById('valTemp').value, 36.5,         37.8);
-      applyVitalColor(document.getElementById('valGly'),  document.getElementById('statusGly'),  document.getElementById('valGly').value,  0.70,         1.26);
+      const stFR   = applyVitalColor(document.getElementById('valFR'),   document.getElementById('statusFR'),   document.getElementById('valFR').value,   norm.fr[0],   norm.fr[1]);
+      const stSpO2 = applyVitalColor(document.getElementById('valSpO2'), document.getElementById('statusSpO2'), document.getElementById('valSpO2').value, norm.spo2[0], norm.spo2[1]);
+      const stFC   = applyVitalColor(document.getElementById('valFC'),   document.getElementById('statusFC'),   document.getElementById('valFC').value,   norm.fc[0],   norm.fc[1]);
+      const stPAS  = applyVitalColor(document.getElementById('valPAS'),  document.getElementById('statusPAS'),  document.getElementById('valPAS').value,  norm.pas[0],  norm.pas[1]);
+      const stPAD  = applyVitalColor(document.getElementById('valPAD'),  document.getElementById('statusPAD'),  document.getElementById('valPAD').value,  norm.pad[0],  norm.pad[1]);
+      const stTRC  = applyVitalColor(document.getElementById('valTRC'),  document.getElementById('statusTRC'),  document.getElementById('valTRC').value,  0,            2.9);
+      const stTemp = applyVitalColor(document.getElementById('valTemp'), document.getElementById('statusTemp'), document.getElementById('valTemp').value, 36.5,         37.8);
+      const stGly  = applyVitalColor(document.getElementById('valGly'),  document.getElementById('statusGly'),  document.getElementById('valGly').value,  0.70,         1.26);
+
+      // Highlight individual cartouches when abnormal
+      setCartoucheAlert(document.getElementById('cardFR'), document.getElementById('badgeAlertFR'), stFR);
+      setCartoucheAlert(document.getElementById('cardFC'), document.getElementById('badgeAlertFC'), stFC);
+      setCartoucheAlert(document.getElementById('cardTemp'), document.getElementById('badgeAlertTemp'), stTemp);
+      setCartoucheAlert(document.getElementById('cardGly'), document.getElementById('badgeAlertGly'), stGly);
+
+      // TA cartouche status (priorité élevé puis bas)
+      const taStatus = (stPAS === 'eleve' || stPAD === 'eleve') ? 'eleve'
+        : ((stPAS === 'bas' || stPAD === 'bas') ? 'bas' : 'normal');
+      setCartoucheAlert(document.getElementById('cardTA'), document.getElementById('badgeAlertTA'), taStatus);
+
+      // SpO2 / TRC cartouche status
+      const spo2TrcStatus = (stSpO2 === 'eleve' || stTRC === 'eleve') ? 'eleve'
+        : ((stSpO2 === 'bas' || stTRC === 'bas') ? 'bas' : 'normal');
+      setCartoucheAlert(document.getElementById('cardSpO2TRC'), document.getElementById('badgeAlertSpO2'), spo2TrcStatus);
 
       saveAndSync();
     }
@@ -2574,12 +2729,12 @@
     }
 
     // =========================================================
-    // 8. STRUCTURED SUMMARY GENERATOR FOR CENTRE 15
+    // 8. STRUCTURED TRANSMISSION SUMMARY (5 STRUCTURE ITEMS)
     // =========================================================
     function formatAbnormalVital(label, val, unit, statusText, extra = '') {
       if (!val) return null;
       const isAbnormal = statusText && statusText !== '✓ NORMAL';
-      const tag = isAbnormal ? ` [${statusText.replace('▼ ', '').replace('▲ ', '')}]` : '';
+      const tag = isAbnormal ? ` [${statusText.replace('⚠ ', '')}]` : '';
       return `${label} ${val}${unit}${extra ? ' (' + extra + ')' : ''}${tag}`;
     }
 
@@ -2587,7 +2742,6 @@
       const nom = (document.getElementById('vicNom').value || '').toUpperCase();
       const prenom = document.getElementById('vicPrenom').value || '';
       const age = document.getElementById('vicAgeTexte').value || '';
-
       const identiteStr = [nom, prenom, age].filter(Boolean).join(', ') || 'Non renseignée';
 
       let nat = document.getElementById('r1Nature').value;
@@ -2598,6 +2752,7 @@
       const sec = document.getElementById('r1Securite').value || 'Sécurité non précisée';
       const circ = document.getElementById('r1Circonstances').value || 'Mécanisme non précisé';
       const renf = document.getElementById('r1Renforts').value;
+      const circStr = `${nat} ; Sécurité : ${sec}${renf ? ' (Renforts : ' + renf + ')' : ''} ; Mécanisme : ${circ}.`;
 
       const hemo = document.getElementById('r2Hemorragie').value;
       const hemoDet = document.getElementById('r2HemoDetail').value;
@@ -2631,6 +2786,8 @@
         document.getElementById('mhtafF').value ? `F: ${document.getElementById('mhtafF').value}` : ''
       ].filter(Boolean);
 
+      const interroStr = `PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`;
+
       const frVal = document.getElementById('valFR').value;
       const frSt = document.getElementById('statusFR').textContent;
       const frExtra = `${document.getElementById('mesFrAmplitude').value}, ${document.getElementById('mesFrRegularite').value}`;
@@ -2655,7 +2812,7 @@
       if (fcLine) abnormalConstantes.push(fcLine);
 
       if (pasVal || padVal) {
-        const taAbn = [pasSt, padSt].filter(s => s && s !== '✓ NORMAL').map(s => s.replace('▼ ', '').replace('▲ ', ''));
+        const taAbn = [pasSt, padSt].filter(s => s && s !== '✓ NORMAL').map(s => s.replace('⚠ ', ''));
         abnormalConstantes.push(`TA ${pasVal || '?'}/${padVal || '?'} mmHg${taAbn.length ? ' [' + taAbn.join(' / ') + ']' : ''}`);
       }
 
@@ -2683,31 +2840,52 @@
       const autreScore = document.getElementById('r4AutreScore').value;
       const scoresStr = `Glasgow ${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m}), Douleur EN ${douleur}/10, Wallace ${state.wallaceTotal}%${autreScore ? ', ' + autreScore : ''}`;
 
+      const mesuresScoresStr = `Constantes [${abnormalConstantes.length ? abnormalConstantes.join(' ; ') : 'Non renseignées'}] ; O₂ : ${o2Str} ; Lésions : ${lesionsStr} ; Scores : ${scoresStr}.`;
+
       const regDec = document.getElementById('regulationDecision').value;
       const regNote = document.getElementById('regulationNotes').value;
+      const regStr = `${regDec}${regNote ? ' (' + regNote + ')' : ''}`;
 
-      const lines = [
-        `1. Identité victime : ${identiteStr}.`,
-        ``,
-        `2. Bilan circonstanciel : ${nat} ; Sécurité : ${sec}${renf ? ' (Renforts : ' + renf + ')' : ''} ; Mécanisme : ${circ}.`,
-        ``,
-        `3. 2e Regard : ${r2Output}.`,
-        ``,
-        `4. Interrogatoire : PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`,
-        ``,
-        `5. Mesures & Scores : Constantes [${abnormalConstantes.length ? abnormalConstantes.join(' ; ') : 'Non renseignées'}] ; O₂ : ${o2Str} ; Lésions : ${lesionsStr} ; Scores : ${scoresStr}.`,
-        ``,
-        `Décision / Régulation : ${regDec}${regNote ? ' (' + regNote + ')' : ''}`
+      const structuredBlocks = [
+        { num: '1', title: 'Identité victime', content: identiteStr + '.' },
+        { num: '2', title: 'Bilan circonstanciel', content: circStr },
+        { num: '3', title: '2e Regard', content: r2Output + '.' },
+        { num: '4', title: 'Interrogatoire', content: interroStr },
+        { num: '5', title: 'Mesures & Scores', content: mesuresScoresStr }
       ];
 
-      document.getElementById('summaryOutput').value = lines.join('\n');
+      const container = document.getElementById('transmissionStructuredCards');
+      if (container) {
+        container.innerHTML = structuredBlocks.map(b => `
+          <div class="pse-card border border-amber-200 rounded-xl p-3 shadow-xs">
+            <div class="font-extrabold text-amber-800 text-xs uppercase tracking-wide mb-1">
+              ${b.num}. ${b.title}
+            </div>
+            <div class="text-slate-900 font-medium leading-snug">${b.content}</div>
+          </div>
+        `).join('') + `
+          <div class="pse-card border border-slate-300 rounded-xl p-3">
+            <span class="font-extrabold text-xs uppercase text-slate-600">Décision / Régulation : </span>
+            <span class="font-bold text-slate-900">${regStr}</span>
+          </div>
+        `;
+      }
+
+      const plainLines = [
+        `1. Identité victime : ${identiteStr}.`,
+        `2. Bilan circonstanciel : ${circStr}`,
+        `3. 2e Regard : ${r2Output}.`,
+        `4. Interrogatoire : ${interroStr}`,
+        `5. Mesures & Scores : ${mesuresScoresStr}`,
+        `Décision / Régulation : ${regStr}`
+      ];
+      document.getElementById('summaryOutput').value = plainLines.join('\n\n');
     }
 
     function copySummary() {
       generateSummary();
-      const textarea = document.getElementById('summaryOutput');
-      textarea.select();
-      navigator.clipboard.writeText(textarea.value);
+      const text = document.getElementById('summaryOutput').value;
+      navigator.clipboard.writeText(text);
       const btn = document.getElementById('btnCopySummary');
       const old = btn.textContent;
       btn.textContent = '✓ Copié !';
