@@ -72,15 +72,15 @@
           <span id="headerAgeBadge" class="text-xs font-bold text-amber-400">Adulte</span>
         </div>
         <div class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 mono text-xs text-emerald-400" id="liveClock">--:--:--</div>
-        <button onclick="goHome()" class="text-xs bg-slate-700 hover:bg-slate-600 px-2.5 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
-          <span>🏠</span><span class="hidden sm:inline">Accueil</span>
+        <button id="btnHeaderHome" onclick="goHome()" class="hidden text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5">
+          <span>↩</span><span>Retour à l'accueil</span>
         </button>
         <button id="btnHeaderCloseFiche" onclick="openArchiveModal()" class="hidden text-xs bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg font-semibold transition shadow">✓ Clôturer fiche</button>
         <button id="btnHeaderReset" onclick="resetAllData()" class="hidden text-xs bg-rose-900/80 hover:bg-rose-800 border border-rose-700 px-2.5 py-1.5 rounded-lg font-semibold transition">Nouvelle fiche</button>
       </div>
     </div>
 
-    <!-- NAVIGATION TABS (Hidden on Home screen) -->
+    <!-- NAVIGATION TABS (Visible UNIQUEMENT en mode bilan / prise en charge victime) -->
     <nav id="mainNav" class="hidden bg-slate-800/90 border-t border-slate-700 overflow-x-auto">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex gap-1.5 min-w-max">
         <button onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
@@ -105,7 +105,7 @@
     </nav>
   </header>
 
-  <!-- RETURN TO BILAN FLOATING BAR (Visible when redirected from 4th regard) -->
+  <!-- RETURN TO BILAN FLOATING BAR (Visible when redirected from 4th regard during an active bilan) -->
   <div id="returnToBilanBar" class="hidden bg-indigo-700 text-white shadow-md border-b border-indigo-500 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
@@ -114,6 +114,17 @@
       </div>
       <button onclick="returnToBilanOrigin()" class="bg-white text-indigo-800 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
         <span>↩ Retour au Bilan (4e Regard)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STANDALONE CONSULTATION BANNER (Visible when viewing Outils seuls or Historique from Home) -->
+  <div id="standaloneBanner" class="hidden bg-slate-800 text-slate-200 border-b border-slate-700 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <span id="standaloneBannerText" class="text-xs sm:text-sm font-semibold">Mode consultation isolée (hors bilan victime)</span>
+      <button onclick="goHome()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+        <span>🏠</span>
+        <span>Terminer et revenir à l'accueil</span>
       </button>
     </div>
   </div>
@@ -130,7 +141,7 @@
           <span class="inline-block bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">Poste de Secours & Intervention</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Assistant Bilan PSE & Régulation 15</h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
-            Sélectionnez votre mode d'utilisation : démarrer une prise en charge victime complète, utiliser rapidement les calculateurs / le moniteur RCP, ou consulter l'historique du poste de secours.
+            Choisissez d'ouvrir une fiche bilan pour la prise en charge d'une victime, ou de consulter ponctuellement les outils ou l'historique avec retour direct à l'accueil.
           </p>
         </div>
 
@@ -158,7 +169,7 @@
             </div>
           </div>
 
-          <!-- CARD 2: ACCÈS AUX OUTILS SANS PRISE EN CHARGE -->
+          <!-- CARD 2: ACCÈS AUX OUTILS SEULS (SANS FICHE) -->
           <div class="flex flex-col justify-between bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 hover:border-indigo-500 rounded-2xl p-5 shadow-sm transition group">
             <div>
               <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow mb-4 group-hover:scale-105 transition">
@@ -166,7 +177,7 @@
               </div>
               <h3 class="text-lg font-extrabold text-slate-900">Outils seuls (sans fiche)</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Accéder directement aux calculateurs et aides opérationnelles sans ouvrir de dossier victime : autonomie O₂, glycémie, Glasgow, Wallace ou métronome RCP/DAE.
+                Consultation rapide hors bilan : autonomie O₂, glycémie, Glasgow, Wallace ou métronome RCP/DAE, avec retour direct à l'accueil.
               </p>
             </div>
             <div class="mt-5 grid grid-cols-2 gap-2">
@@ -190,12 +201,12 @@
               </div>
               <h3 class="text-lg font-extrabold text-slate-900">Historique & Fin de poste</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Consulter les interventions clôturées, recharger une fiche archivée ou éditer le rapport global d'activité à la fin d'un poste de secours.
+                Consulter les interventions clôturées et le récapitulatif global de fin de poste de secours, avec retour à l'accueil.
               </p>
             </div>
             <div class="mt-5">
               <button onclick="openStandaloneTool('historique')" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition">
-                Ouvrir l'historique & statistiques
+                Consulter l'historique & fin de poste
               </button>
             </div>
           </div>
@@ -1135,7 +1146,7 @@
               <div class="text-slate-600">
                 Seuils : <span class="text-blue-700 font-bold">&lt; 0,60 g/L (Hypo)</span> • <span class="text-emerald-700 font-bold">0,70–1,26 g/L (Normal)</span> • <span class="text-red-700 font-bold">&gt; 1,80 g/L (Hyper)</span>
               </div>
-              <button onclick="applyGlyToBilan()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1.5 rounded-lg transition">
+              <button id="btnApplyGlyToBilan" onclick="applyGlyToBilan()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1.5 rounded-lg transition">
                 Reporter au Bilan →
               </button>
             </div>
@@ -1461,7 +1472,7 @@
     };
 
     let archives = [];
-    let appMode = 'home'; // 'home' | 'victime' | 'outils'
+    let appMode = 'home'; // 'home' | 'bilan' | 'consultation'
     let bilanReturnOrigin = null; // { targetId: string, label: string }
 
     // =========================================================
@@ -1490,18 +1501,20 @@
     });
 
     // =========================================================
-    // 3. HOME & CONTEXTUAL NAVIGATION
+    // 3. HOME & ISOLATED / BILAN NAVIGATION
     // =========================================================
     function goHome() {
       appMode = 'home';
       bilanReturnOrigin = null;
       document.getElementById('returnToBilanBar').classList.add('hidden');
+      document.getElementById('standaloneBanner').classList.add('hidden');
       document.getElementById('view-home').classList.remove('hidden');
       document.getElementById('workspaceContainer').classList.add('hidden');
       document.getElementById('mainNav').classList.add('hidden');
 
       document.getElementById('modeBadge').textContent = 'Accueil';
       document.getElementById('ageBadgeContainer').classList.add('hidden');
+      document.getElementById('btnHeaderHome').classList.add('hidden');
       document.getElementById('btnHeaderCloseFiche').classList.add('hidden');
       document.getElementById('btnHeaderReset').classList.add('hidden');
 
@@ -1524,25 +1537,73 @@
       document.getElementById('homeArchiveCount').textContent = `${archives.length} fiche${archives.length > 1 ? 's' : ''} archivée${archives.length > 1 ? 's' : ''}`;
     }
 
-    function enterWorkspace(mode, targetTab) {
-      appMode = mode;
+    // Accès à un bilan victime complet (avec barre d'onglets du bilan)
+    function enterBilanMode(targetTab) {
+      appMode = 'bilan';
+      bilanReturnOrigin = null;
       document.getElementById('view-home').classList.add('hidden');
       document.getElementById('workspaceContainer').classList.remove('hidden');
       document.getElementById('mainNav').classList.remove('hidden');
+      document.getElementById('standaloneBanner').classList.add('hidden');
+      document.getElementById('returnToBilanBar').classList.add('hidden');
 
-      if (mode === 'victime') {
-        document.getElementById('modeBadge').textContent = 'Prise en charge';
-        document.getElementById('ageBadgeContainer').classList.remove('hidden');
-        document.getElementById('btnHeaderCloseFiche').classList.remove('hidden');
-        document.getElementById('btnHeaderReset').classList.remove('hidden');
-      } else {
-        document.getElementById('modeBadge').textContent = 'Mode Outils';
-        document.getElementById('ageBadgeContainer').classList.remove('hidden');
-        document.getElementById('btnHeaderCloseFiche').classList.add('hidden');
-        document.getElementById('btnHeaderReset').classList.add('hidden');
+      document.getElementById('modeBadge').textContent = 'Bilan victime';
+      document.getElementById('ageBadgeContainer').classList.remove('hidden');
+      document.getElementById('btnHeaderHome').classList.remove('hidden');
+      document.getElementById('btnHeaderCloseFiche').classList.remove('hidden');
+      document.getElementById('btnHeaderReset').classList.remove('hidden');
+      document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
+
+      showOnlyTab(targetTab);
+    }
+
+    // Accès isolé depuis l'accueil (sans barre d'onglets de bilan, retour direct à l'accueil)
+    function openStandaloneTool(tabName) {
+      appMode = 'consultation';
+      bilanReturnOrigin = null;
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('workspaceContainer').classList.remove('hidden');
+      document.getElementById('mainNav').classList.add('hidden');
+      document.getElementById('returnToBilanBar').classList.add('hidden');
+      document.getElementById('standaloneBanner').classList.remove('hidden');
+
+      document.getElementById('modeBadge').textContent = tabName === 'historique' ? 'Historique & Poste' : 'Outils seuls';
+      document.getElementById('ageBadgeContainer').classList.add('hidden');
+      document.getElementById('btnHeaderHome').classList.remove('hidden');
+      document.getElementById('btnHeaderCloseFiche').classList.add('hidden');
+      document.getElementById('btnHeaderReset').classList.add('hidden');
+      document.getElementById('btnApplyGlyToBilan').classList.add('hidden');
+
+      const bannerLabel = tabName === 'historique'
+        ? 'Consultation Historique & Bilan de fin de poste (hors bilan)'
+        : tabName === 'rcp'
+          ? 'Consultation Moniteur RCP & DAE (hors bilan)'
+          : 'Consultation Scores & Calculateurs O₂ / Glycémie (hors bilan)';
+      document.getElementById('standaloneBannerText').textContent = bannerLabel;
+
+      showOnlyTab(tabName);
+      if (tabName === 'historique') renderArchives();
+    }
+
+    function showOnlyTab(tabName) {
+      ['bilan', 'schema', 'outils', 'rcp', 'synthese', 'historique'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        document.getElementById('btn-' + t).classList.remove('active');
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.getElementById('btn-' + tabName).classList.add('active');
+    }
+
+    function switchTab(tabName) {
+      if (appMode !== 'bilan') {
+        openStandaloneTool(tabName);
+        return;
       }
-
-      switchTab(targetTab);
+      bilanReturnOrigin = null;
+      document.getElementById('returnToBilanBar').classList.add('hidden');
+      showOnlyTab(tabName);
+      if (tabName === 'synthese') generateSummary();
+      if (tabName === 'historique') renderArchives();
     }
 
     function startNewVictime(skipConfirm) {
@@ -1557,31 +1618,11 @@
         }
       }
       clearCurrentFormFields();
-      enterWorkspace('victime', 'bilan');
+      enterBilanMode('bilan');
     }
 
     function resumeCurrentVictime() {
-      enterWorkspace('victime', 'bilan');
-    }
-
-    function openStandaloneTool(tabName) {
-      enterWorkspace('outils', tabName);
-    }
-
-    function switchTab(tabName) {
-      ['bilan', 'schema', 'outils', 'rcp', 'synthese', 'historique'].forEach(t => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-        document.getElementById('btn-' + t).classList.remove('active');
-      });
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      document.getElementById('btn-' + tabName).classList.add('active');
-
-      if (tabName === 'bilan') {
-        bilanReturnOrigin = null;
-        document.getElementById('returnToBilanBar').classList.add('hidden');
-      }
-      if (tabName === 'synthese') generateSummary();
-      if (tabName === 'historique') renderArchives();
+      enterBilanMode('bilan');
     }
 
     function goToSyntheseFromBilan() {
@@ -1590,17 +1631,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Accès aux outils depuis un bilan en cours avec retour exact à l'endroit quitté
     function goToToolFromBilan(tabName, originElementId, originLabel) {
+      appMode = 'bilan';
       bilanReturnOrigin = { targetId: originElementId, label: originLabel };
-      document.getElementById('returnToBilanLabel').textContent = `Vous venez de : Bilan (${originLabel})`;
+      document.getElementById('returnToBilanLabel').textContent = `Vous consultez cet outil depuis le bilan (${originLabel})`;
       document.getElementById('returnToBilanBar').classList.remove('hidden');
-      switchTab(tabName);
+      document.getElementById('standaloneBanner').classList.add('hidden');
+      document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
+      showOnlyTab(tabName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function returnToBilanOrigin() {
       const origin = bilanReturnOrigin;
-      switchTab('bilan');
+      bilanReturnOrigin = null;
+      document.getElementById('returnToBilanBar').classList.add('hidden');
+      enterBilanMode('bilan');
       if (origin && origin.targetId) {
         setTimeout(() => {
           const el = document.getElementById(origin.targetId);
@@ -1745,8 +1792,6 @@
       renderSilhouettes();
     }
 
-    // Face avant : gauche victime à gauche de l'écran (G), droite victime à droite de l'écran (D)
-    // Face arrière : droite victime à gauche de l'écran (D), gauche victime à droite de l'écran (G)
     function getSilhouetteSVG(model, view) {
       const isFront = view === 'Avant';
       const labelLeft = isFront ? 'G' : 'D';
@@ -2099,7 +2144,7 @@
       evaluateVitals();
       if (bilanReturnOrigin) {
         returnToBilanOrigin();
-      } else {
+      } else if (appMode === 'bilan') {
         switchTab('bilan');
       }
     }
@@ -2371,7 +2416,7 @@
       rcp.logs.unshift(`${now} | ${text}`);
       const box = document.getElementById('rcpEventLog');
       box.innerHTML = rcp.logs.map(l => `<div>${l}</div>`).join('');
-      saveAndSync();
+      if (appMode === 'bilan') saveAndSync();
     }
 
     function clearRcpLog() {
@@ -2605,7 +2650,7 @@
       }
 
       renderArchives();
-      switchTab('historique');
+      goHome();
     }
 
     function renderArchives() {
@@ -2690,7 +2735,7 @@
       if (!target || !target.formSnapshot) return;
       if (!confirm(`Recharger la fiche de ${target.identite} dans l'éditeur actif ?`)) return;
       applyFormSnapshot(target.formSnapshot);
-      enterWorkspace('victime', 'bilan');
+      enterBilanMode('bilan');
     }
 
     function deleteArchive(id) {
