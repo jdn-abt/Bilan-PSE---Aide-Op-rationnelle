@@ -153,7 +153,7 @@
     .vital-high   { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; font-weight: 800; }
     .vital-low    { background-color: #dbeafe !important; border-color: #2563eb !important; color: #1e40af !important; font-weight: 800; }
 
-    /* Out-of-range cartouche highlight: bold colored text across the entire cartouche + strong border & glow */
+    /* Out-of-range cartouche highlight */
     @keyframes alertCartouche {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.015); }
@@ -249,13 +249,23 @@
       border-radius: 9999px;
     }
 
-    /* Quick step pills inside bilan */
-    .step-pill {
-      transition: all 0.15s ease;
+    /* Fixed Quick Access Strip */
+    .quick-access-sticky {
+      position: sticky;
+      top: 58px;
+      z-index: 30;
+      background-color: var(--bg-card);
+      border-color: var(--border-card);
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12);
     }
-    .step-pill:hover {
-      transform: translateY(-1px);
+    @media (min-width: 640px) {
+      .quick-access-sticky {
+        top: 62px;
+      }
     }
+
+    .step-pill { transition: all 0.15s ease; }
+    .step-pill:hover { transform: translateY(-1px); }
 
     /* Tab transitions */
     .tab-btn { transition: all 0.15s ease; }
@@ -473,20 +483,20 @@
       <!-- TAB 1: BILAN EN 4 REGARDS                                 -->
       <section id="tab-bilan" class="space-y-4">
 
-        <!-- BARRE D'ANCRAGE RAPIDE DES ÉTAPES DU BILAN -->
-        <div class="pse-card rounded-xl border px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-print">
+        <!-- BANDEAU FIXE D'ACCÈS RAPIDE DES ÉTAPES DU BILAN -->
+        <div class="quick-access-sticky rounded-xl border px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-print">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0 mr-1">Accès rapide :</span>
-          <a href="#sec-identite" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 hover:border-slate-500">Identité</a>
-          <a href="#sec-regard1" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">1er Regard</a>
-          <a href="#sec-regard2" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">2e Regard</a>
-          <a href="#sec-regard3" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">3e Regard</a>
-          <a href="#sec-regard4" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">4e Regard</a>
-          <a href="#sec-mesurer" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Mesures</a>
-          <a href="#bilan-phase-scorer" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Scores</a>
+          <button type="button" onclick="scrollToBilanSection('sec-identite')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 hover:border-slate-500">Identité</button>
+          <button type="button" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">1er Regard</button>
+          <button type="button" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">2e Regard</button>
+          <button type="button" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">3e Regard</button>
+          <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">4e Regard</button>
+          <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Mesurer (FARS/FARTT)</button>
+          <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Scores</button>
         </div>
 
         <!-- IDENTIFICATION VICTIME -->
-        <div id="sec-identite" class="pse-card rounded-xl border p-3.5 sm:p-4 scroll-mt-28">
+        <div id="sec-identite" class="pse-card rounded-xl border p-3.5 sm:p-4 scroll-mt-32">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2 mb-3">
             <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
@@ -537,7 +547,7 @@
           <div class="xl:col-span-5 space-y-4">
 
             <!-- 1ER REGARD : CIRCONSTANCIEL & SÉCURITÉ -->
-            <div id="sec-regard1" class="pse-card rounded-xl border-l-4 border-l-amber-500 border p-3.5 sm:p-4 scroll-mt-28">
+            <div id="sec-regard1" class="pse-card rounded-xl border-l-4 border-l-amber-500 border p-3.5 sm:p-4 scroll-mt-32">
               <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 mb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-amber-600 flex items-center gap-2">
                   <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded">1er REGARD</span>
@@ -580,7 +590,7 @@
             </div>
 
             <!-- 2E REGARD : URGENCES VITALES & GESTES IMMÉDIATS -->
-            <div id="sec-regard2" class="pse-card rounded-xl border-l-4 border-l-red-600 border p-3.5 sm:p-4 scroll-mt-28">
+            <div id="sec-regard2" class="pse-card rounded-xl border-l-4 border-l-red-600 border p-3.5 sm:p-4 scroll-mt-32">
               <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 mb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-red-600 flex items-center gap-2">
                   <span class="bg-red-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">2e REGARD</span>
@@ -643,7 +653,7 @@
           </div>
 
           <!-- 3E REGARD : APPRÉCIER LES FONCTIONS VITALES (SANS MESURE) -->
-          <div id="sec-regard3" class="xl:col-span-7 pse-card rounded-xl border-l-4 border-l-blue-600 border p-3.5 sm:p-4 scroll-mt-28">
+          <div id="sec-regard3" class="xl:col-span-7 pse-card rounded-xl border-l-4 border-l-blue-600 border p-3.5 sm:p-4 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2 mb-3">
               <h2 class="text-sm sm:text-base font-extrabold text-blue-600 flex items-center gap-2">
                 <span class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">3e REGARD</span>
@@ -849,7 +859,7 @@
         </div>
 
         <!-- 4E REGARD : ÉVALUATION (4 PHASES) -->
-        <div id="sec-regard4" class="pse-card rounded-xl border-l-4 border-l-emerald-600 border p-3.5 sm:p-5 space-y-5 scroll-mt-28">
+        <div id="sec-regard4" class="pse-card rounded-xl border-l-4 border-l-emerald-600 border p-3.5 sm:p-5 space-y-5 scroll-mt-32">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2.5">
             <h2 class="text-sm sm:text-base font-extrabold text-emerald-600 flex items-center gap-2">
               <span class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">4e REGARD</span>
@@ -934,7 +944,7 @@
           </div>
 
           <!-- PHASE 2 DU 4E REGARD : EXAMINER (RENVOI SCHÉMA LÉSIONNEL) -->
-          <div id="bilan-phase-examiner" class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 scroll-mt-28">
+          <div id="bilan-phase-examiner" class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-xs sm:text-sm font-extrabold text-amber-900 uppercase tracking-wide flex items-center gap-2">
@@ -953,17 +963,14 @@
             </div>
           </div>
 
-          <!-- PHASE 3 DU 4E REGARD : MESURER (PARAMÈTRES PHYSIOLOGIQUES + FARS / FARTT) -->
-          <div id="sec-mesurer" class="space-y-2.5 scroll-mt-28">
+          <!-- PHASE 3 DU 4E REGARD : MESURER (REGROUPEMENT FARS & FARTT) -->
+          <div id="sec-mesurer" class="space-y-3 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">3</span>
                 Phase Mesurer : Paramètres physiologiques (sur 1 minute)
               </h3>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] sm:text-[11px] font-extrabold bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2.5 py-0.5 rounded-md">Mémo Ventilatoire : F A R S</span>
-                <span class="text-[10px] sm:text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-0.5 rounded-md">Mémo Circulatoire : F A R T T</span>
-              </div>
+              <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="font-bold">Adulte</strong></span>
             </div>
 
             <!-- LEGEND -->
@@ -974,34 +981,62 @@
                 <span class="px-2 py-0.5 rounded vital-high border text-[11px]">⚠ Trop élevé</span>
                 <span class="px-2 py-0.5 rounded vital-low border text-[11px]">⚠ Trop bas</span>
               </div>
-              <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="font-bold">Adulte</strong></span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- BLOC FARS (VENTILATOIRE) & BLOC FARTT (CIRCULATOIRE) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-              <!-- CARTOUCHE FR (FRÉQUENCE RESPIRATOIRE + AMPLITUDE + RÉGULARITÉ) -->
-              <div id="cardFR" class="bg-sky-50/60 p-3 rounded-xl border border-sky-200 space-y-2 transition-all">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <label class="cartouche-title text-xs font-extrabold text-sky-950">FR <span class="text-sky-600">(Fréquence Resp.)</span></label>
-                    <span id="badgeAlertFR"></span>
-                  </div>
-                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refFR">12–20 /min</span>
-                </div>
-                <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFR" class="text-[10px] font-extrabold block h-3.5"></span>
-                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-sky-200/70">
+              <!-- ONGLETS / BLOC FARS : F - A - R - S -->
+              <div class="bg-sky-50/60 border-2 border-sky-200 rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
-                    <select id="mesFrAmplitude" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+                    <h4 class="text-xs sm:text-sm font-black text-sky-950 uppercase tracking-wide">F A R S — Ventilatoire</h4>
+                    <p class="text-[10px] text-slate-600 font-semibold">Fréquence resp. • Amplitude • Régularité • SpO₂</p>
+                  </div>
+                  <span class="text-[11px] font-extrabold bg-sky-600 text-white px-2.5 py-0.5 rounded-md">FARS</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <!-- F : Fréquence Respiratoire -->
+                  <div id="cardFR" class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5 transition-all">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <label class="cartouche-title text-xs font-extrabold">F — FR</label>
+                        <span id="badgeAlertFR"></span>
+                      </div>
+                      <span class="text-[10px] text-slate-500 font-semibold" id="refFR">12–20 /min</span>
+                    </div>
+                    <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                    <span id="statusFR" class="text-[10px] font-extrabold block h-3.5"></span>
+                  </div>
+
+                  <!-- S : SpO2 -->
+                  <div id="cardSpO2" class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5 transition-all">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <label class="cartouche-title text-xs font-extrabold">S — SpO₂</label>
+                        <span id="badgeAlertSpO2"></span>
+                      </div>
+                      <span class="text-[10px] text-slate-500 font-semibold" id="refSpO2">≥ 94 %</span>
+                    </div>
+                    <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                    <span id="statusSpO2" class="text-[10px] font-extrabold block h-3.5"></span>
+                  </div>
+
+                  <!-- A : Amplitude -->
+                  <div class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1">
+                    <span class="block text-[11px] font-extrabold text-sky-900">A — Amplitude</span>
+                    <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Normale">Normale</option>
                       <option value="Superficielle">Superficielle</option>
                       <option value="Ample">Ample</option>
                     </select>
                   </div>
-                  <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Régularité</span>
-                    <select id="mesFrRegularite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+
+                  <!-- R : Régularité -->
+                  <div class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1">
+                    <span class="block text-[11px] font-extrabold text-sky-900">R — Régularité</span>
+                    <select id="mesFrRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulière">Régulière</option>
                       <option value="Irrégulière">Irrégulière</option>
                       <option value="Pauses">Pauses</option>
@@ -1010,79 +1045,83 @@
                 </div>
               </div>
 
-              <!-- CARTOUCHE FC (FRÉQUENCE CARDIAQUE + AMPLITUDE + RÉGULARITÉ) -->
-              <div id="cardFC" class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 space-y-2 transition-all">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <label class="cartouche-title text-xs font-extrabold text-rose-950">FC <span class="text-rose-600">(Fréquence Card.)</span></label>
-                    <span id="badgeAlertFC"></span>
-                  </div>
-                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refFC">60–100 bpm</span>
-                </div>
-                <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFC" class="text-[10px] font-extrabold block h-3.5"></span>
-                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-rose-200/70">
+              <!-- ONGLETS / BLOC FARTT : F - A - R - T - T -->
+              <div class="bg-rose-50/60 border-2 border-rose-200 rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
-                    <select id="mesFcAmplitude" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+                    <h4 class="text-xs sm:text-sm font-black text-rose-950 uppercase tracking-wide">F A R T T — Circulatoire</h4>
+                    <p class="text-[10px] text-slate-600 font-semibold">Fréquence card. • Amplitude • Régularité • Tension • TRC</p>
+                  </div>
+                  <span class="text-[11px] font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-md">FARTT</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <!-- F : Fréquence Cardiaque -->
+                  <div id="cardFC" class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <label class="cartouche-title text-xs font-extrabold">F — FC</label>
+                        <span id="badgeAlertFC"></span>
+                      </div>
+                      <span class="text-[10px] text-slate-500 font-semibold" id="refFC">60–100 bpm</span>
+                    </div>
+                    <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                    <span id="statusFC" class="text-[10px] font-extrabold block h-3.5"></span>
+                  </div>
+
+                  <!-- T : TRC -->
+                  <div id="cardTRC" class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <label class="cartouche-title text-xs font-extrabold">T — TRC</label>
+                        <span id="badgeAlertTRC"></span>
+                      </div>
+                      <span class="text-[10px] text-slate-500 font-semibold">&lt; 3 sec</span>
+                    </div>
+                    <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                    <span id="statusTRC" class="text-[10px] font-extrabold block h-3.5"></span>
+                  </div>
+
+                  <!-- A : Amplitude -->
+                  <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1">
+                    <span class="block text-[11px] font-extrabold text-rose-900">A — Amplitude</span>
+                    <select id="mesFcAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Bien frappé">Bien frappé</option>
                       <option value="Filant / Faible">Filant / Faible</option>
                       <option value="Bondissant">Bondissant</option>
                     </select>
                   </div>
-                  <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Régularité</span>
-                    <select id="mesFcRegularite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+
+                  <!-- R : Régularité -->
+                  <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1">
+                    <span class="block text-[11px] font-extrabold text-rose-900">R — Régularité</span>
+                    <select id="mesFcRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulier">Régulier</option>
                       <option value="Irrégulier">Irrégulier</option>
                     </select>
                   </div>
-                </div>
-              </div>
 
-              <!-- CARTOUCHE TENSION ARTÉRIELLE (PAS & PAD REGROUPÉS) -->
-              <div id="cardTA" class="pse-subtle p-3 rounded-xl border space-y-2 transition-all">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <label class="cartouche-title text-xs font-extrabold">Tension (TA)</label>
-                    <span id="badgeAlertTA"></span>
-                  </div>
-                  <span class="text-[10px] text-slate-500 font-semibold shrink-0" id="refTA">100–140 / 60–90</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Systolique (PAS)</span>
-                    <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusPAS" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
-                  </div>
-                  <div>
-                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Diastolique (PAD)</span>
-                    <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusPAD" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- CARTOUCHE SPO2 & TRC -->
-              <div id="cardSpO2TRC" class="pse-subtle p-3 rounded-xl border space-y-2 transition-all">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <div class="flex items-center gap-1 flex-wrap">
-                      <label class="cartouche-title block text-xs font-extrabold">SpO₂</label>
-                      <span id="badgeAlertSpO2"></span>
+                  <!-- T : Tension Artérielle (PAS & PAD) -->
+                  <div id="cardTA" class="sm:col-span-2 bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <label class="cartouche-title text-xs font-extrabold">T — Tension Artérielle (TA)</label>
+                        <span id="badgeAlertTA"></span>
+                      </div>
+                      <span class="text-[10px] text-slate-500 font-semibold" id="refTA">100–140 / 60–90</span>
                     </div>
-                    <span class="text-[10px] text-slate-500 block mb-0.5" id="refSpO2">≥ 94 %</span>
-                    <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusSpO2" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
-                  </div>
-                  <div>
-                    <div class="flex items-center gap-1 flex-wrap">
-                      <label class="cartouche-title block text-xs font-extrabold">TRC</label>
-                      <span id="badgeAlertTRC"></span>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Systolique (PAS)</span>
+                        <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
+                        <span id="statusPAS" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
+                      </div>
+                      <div>
+                        <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Diastolique (PAD)</span>
+                        <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
+                        <span id="statusPAD" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
+                      </div>
                     </div>
-                    <span class="text-[10px] text-slate-500 block mb-0.5">&lt; 3 sec</span>
-                    <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                    <span id="statusTRC" class="text-[10px] font-extrabold block mt-1 h-3.5"></span>
                   </div>
                 </div>
               </div>
@@ -1123,7 +1162,7 @@
           </div>
 
           <!-- PHASE 4 DU 4E REGARD : SCORER -->
-          <div id="bilan-phase-scorer" class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 space-y-2.5 scroll-mt-28">
+          <div id="bilan-phase-scorer" class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 space-y-2.5 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-xs sm:text-sm font-extrabold text-emerald-900 uppercase tracking-wide flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">4</span>
@@ -1265,11 +1304,11 @@
               </svg>
             </div>
 
-            <!-- BACK VIEW (DOS : DROITE VICTIME À GAUCHE ÉCRAN, GAUCHE VICTIME À DROITE ÉCRAN) -->
+            <!-- BACK VIEW (DOS : GAUCHE VICTIME À GAUCHE ÉCRAN, DROITE VICTIME À DROITE ÉCRAN) -->
             <div class="pse-subtle border rounded-xl p-3 lg:col-span-4 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider">Vue Arrière (Dos)</span>
-                <span class="text-[11px] font-bold text-slate-500">DROITE ◄ ► GAUCHE</span>
+                <span class="text-[11px] font-bold text-slate-500">GAUCHE ◄ ► DROITE</span>
               </div>
               <svg id="svgBack" viewBox="0 0 220 420" style="background-color: var(--svg-bg);" class="w-full max-w-[240px] h-auto cursor-crosshair select-none rounded-lg border shadow-inner" onclick="handleBodyClick(event, 'Arrière')">
                 <g id="silhouetteBack" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
@@ -1825,6 +1864,16 @@
     // =========================================================
     // 3. HOME & ISOLATED / BILAN NAVIGATION
     // =========================================================
+    function scrollToBilanSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      const headerHeight = document.querySelector('header')?.offsetHeight || 96;
+      const quickBarHeight = document.querySelector('.quick-access-sticky')?.offsetHeight || 44;
+      const offset = headerHeight + quickBarHeight + 12;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
     function goHome() {
       appMode = 'home';
       bilanReturnOrigin = null;
@@ -1969,13 +2018,13 @@
       enterBilanMode('bilan');
       if (origin && origin.targetId) {
         setTimeout(() => {
+          scrollToBilanSection(origin.targetId);
           const el = document.getElementById(origin.targetId);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
             el.classList.add('ring-2', 'ring-indigo-500');
             setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500'), 1800);
           }
-        }, 50);
+        }, 60);
       }
     }
 
@@ -2071,17 +2120,15 @@
       const stGly  = applyVitalColor(document.getElementById('valGly'),  document.getElementById('statusGly'),  document.getElementById('valGly').value,  0.70,         1.26);
 
       setCartoucheAlert(document.getElementById('cardFR'), document.getElementById('badgeAlertFR'), stFR);
+      setCartoucheAlert(document.getElementById('cardSpO2'), document.getElementById('badgeAlertSpO2'), stSpO2);
       setCartoucheAlert(document.getElementById('cardFC'), document.getElementById('badgeAlertFC'), stFC);
+      setCartoucheAlert(document.getElementById('cardTRC'), document.getElementById('badgeAlertTRC'), stTRC);
       setCartoucheAlert(document.getElementById('cardTemp'), document.getElementById('badgeAlertTemp'), stTemp);
       setCartoucheAlert(document.getElementById('cardGly'), document.getElementById('badgeAlertGly'), stGly);
 
       const taStatus = (stPAS === 'eleve' || stPAD === 'eleve') ? 'eleve'
         : ((stPAS === 'bas' || stPAD === 'bas') ? 'bas' : 'normal');
       setCartoucheAlert(document.getElementById('cardTA'), document.getElementById('badgeAlertTA'), taStatus);
-
-      const spo2TrcStatus = (stSpO2 === 'eleve' || stTRC === 'eleve') ? 'eleve'
-        : ((stSpO2 === 'bas' || stTRC === 'bas') ? 'bas' : 'normal');
-      setCartoucheAlert(document.getElementById('cardSpO2TRC'), document.getElementById('badgeAlertSpO2'), spo2TrcStatus);
 
       saveAndSync();
     }
@@ -2137,10 +2184,11 @@
       renderSilhouettes();
     }
 
+    // Face avant : gauche victime à gauche écran (G), droite victime à droite écran (D)
+    // Face arrière : gauche victime à gauche écran (G), droite victime à droite écran (D)
     function getSilhouetteSVG(model, view) {
-      const isFront = view === 'Avant';
-      const labelLeft = isFront ? 'G' : 'D';
-      const labelRight = isFront ? 'D' : 'G';
+      const labelLeft = 'G';
+      const labelRight = 'D';
 
       if (model === 'adulte') {
         return `
@@ -2198,9 +2246,7 @@
     }
 
     function detectBodyZone(x, y, view) {
-      const side = view === 'Avant'
-        ? (x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian'))
-        : (x < 100 ? 'Droit(e)' : (x > 120 ? 'Gauche' : 'Médian'));
+      const side = x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian');
 
       if (y < 75) return `Tête / Face (${view})`;
       if (y < 95) return `Cou / Nuque (${view})`;
