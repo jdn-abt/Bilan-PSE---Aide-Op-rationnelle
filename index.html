@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilan PSE — Aide Secourisme & Régulation 15</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Vital signs status colors */
+    .vital-normal { background-color: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
+    .vital-high   { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 700; }
+    .vital-low    { background-color: #dbeafe !important; border-color: #2563eb !important; color: #1e3a8a !important; font-weight: 700; }
+
+    /* Tab transitions */
+    .tab-btn { transition: all 0.15s ease; }
+    .tab-btn.active { background-color: #dc2626; color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35); }
+
+    /* Lesion markers on SVG */
+    .lesion-pin { cursor: pointer; transition: transform 0.12s ease; }
+    .lesion-pin:hover { transform: scale(1.18); }
+
+    /* Metronome pulse */
+    @keyframes pulseBeat {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .beat-active { animation: pulseBeat 0.25s ease-out; }
+
+    @keyframes pulseBreath {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .breath-active { animation: pulseBreath 0.35s ease-out; }
+
+    /* Print styling */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      #tab-synthese { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-2 rounded-lg shadow flex items-center justify-center" title="Retour à l'accueil">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">BILAN PSE</h1>
+            <span id="modeBadge" class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Accueil</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">Aide au bilan secouriste & transmission régulation 15</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="ageBadgeContainer" class="hidden flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+          <span class="text-xs text-slate-400">Gabarit :</span>
+          <span id="headerAgeBadge" class="text-xs font-bold text-amber-400">Adulte</span>
+        </div>
+        <div class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 mono text-xs text-emerald-400" id="liveClock">--:--:--</div>
+        <button onclick="goHome()" class="text-xs bg-slate-700 hover:bg-slate-600 px-2.5 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+          <span>🏠</span><span class="hidden sm:inline">Accueil</span>
+        </button>
+        <button id="btnHeaderCloseFiche" onclick="openArchiveModal()" class="hidden text-xs bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg font-semibold transition shadow">✓ Clôturer fiche</button>
+        <button id="btnHeaderReset" onclick="resetAllData()" class="hidden text-xs bg-rose-900/80 hover:bg-rose-800 border border-rose-700 px-2.5 py-1.5 rounded-lg font-semibold transition">Nouvelle fiche</button>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS (Hidden on Home screen) -->
+    <nav id="mainNav" class="hidden bg-slate-800/90 border-t border-slate-700 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex gap-1.5 min-w-max">
+        <button onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          1. Bilan 4 Regards
+        </button>
+        <button onclick="switchTab('schema')" id="btn-schema" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          2. Schéma Lésionnel <span id="lesionCountBadge" class="ml-1 bg-slate-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('outils')" id="btn-outils" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          3. Scores & Calculateurs (O₂ / Glycémie)
+        </button>
+        <button onclick="switchTab('rcp')" id="btn-rcp" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          4. Moniteur RCP & DAE
+        </button>
+        <button onclick="switchTab('synthese')" id="btn-synthese" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          5. Bilan Centre 15
+        </button>
+        <button onclick="switchTab('historique')" id="btn-historique" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700">
+          6. Historique & Bilan Poste <span id="archiveCountBadge" class="ml-1 bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- RETURN TO BILAN FLOATING BAR (Visible when redirected from 4th regard) -->
+  <div id="returnToBilanBar" class="hidden bg-indigo-700 text-white shadow-md border-b border-indigo-500 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <span class="bg-indigo-900 px-2 py-0.5 rounded text-indigo-200 uppercase text-[10px] font-bold">Navigation Bilan</span>
+        <span id="returnToBilanLabel">Vous consultez cet outil depuis le 4e Regard</span>
+      </div>
+      <button onclick="returnToBilanOrigin()" class="bg-white text-indigo-800 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+        <span>↩ Retour au Bilan (4e Regard)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ========================================================= -->
+    <!-- HOME SCREEN (ACCUEIL)                                     -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="space-y-6 py-2 sm:py-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="max-w-3xl">
+          <span class="inline-block bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">Poste de Secours & Intervention</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Assistant Bilan PSE & Régulation 15</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Sélectionnez votre mode d'utilisation : démarrer une prise en charge victime complète, utiliser rapidement les calculateurs / le moniteur RCP, ou consulter l'historique du poste de secours.
+          </p>
+        </div>
+
+        <!-- 3 MAIN ACTION CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-7">
+
+          <!-- CARD 1: PRISE EN CHARGE VICTIME -->
+          <div class="flex flex-col justify-between bg-gradient-to-br from-red-50 to-white border-2 border-red-200 hover:border-red-500 rounded-2xl p-5 shadow-sm transition group">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center text-2xl font-bold shadow mb-4 group-hover:scale-105 transition">
+                🚑
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">Prise en charge d'une victime</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Ouvrir une fiche bilan complète : 4 regards PSE, schéma lésionnel interactif, constantes codées par couleur, scores et synthèse structurée pour le Centre 15.
+              </p>
+            </div>
+            <div class="mt-5 space-y-2">
+              <button onclick="startNewVictime(false)" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow transition">
+                + Nouvelle fiche victime
+              </button>
+              <button id="btnResumeDraft" onclick="resumeCurrentVictime()" class="hidden w-full py-2 px-4 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold rounded-xl text-xs transition">
+                ▶ Reprendre la fiche en cours (<span id="draftVictimName">Victime</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- CARD 2: ACCÈS AUX OUTILS SANS PRISE EN CHARGE -->
+          <div class="flex flex-col justify-between bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 hover:border-indigo-500 rounded-2xl p-5 shadow-sm transition group">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow mb-4 group-hover:scale-105 transition">
+                🧮
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">Outils seuls (sans fiche)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Accéder directement aux calculateurs et aides opérationnelles sans ouvrir de dossier victime : autonomie O₂, glycémie, Glasgow, Wallace ou métronome RCP/DAE.
+              </p>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <button onclick="openStandaloneTool('outils')" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition">
+                Scores & O₂
+              </button>
+              <button onclick="openStandaloneTool('rcp')" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition">
+                Moniteur RCP
+              </button>
+            </div>
+          </div>
+
+          <!-- CARD 3: HISTORIQUE & BILAN DE FIN DE POSTE -->
+          <div class="flex flex-col justify-between bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl p-5 shadow-sm transition group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-2xl font-bold shadow group-hover:scale-105 transition">
+                  🗂️
+                </div>
+                <span id="homeArchiveCount" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold px-2.5 py-1 rounded-full">0 fiche archivée</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">Historique & Fin de poste</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Consulter les interventions clôturées, recharger une fiche archivée ou éditer le rapport global d'activité à la fin d'un poste de secours.
+              </p>
+            </div>
+            <div class="mt-5">
+              <button onclick="openStandaloneTool('historique')" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition">
+                Ouvrir l'historique & statistiques
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- WORKSPACE CONTAINER (TABS 1 TO 6)                         -->
+    <!-- ========================================================= -->
+    <div id="workspaceContainer" class="hidden">
+
+      <!-- TAB 1: BILAN EN 4 REGARDS                                 -->
+      <section id="tab-bilan" class="space-y-6">
+
+        <!-- IDENTIFICATION VICTIME -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              Identification victime
+            </h2>
+            <span class="text-xs text-slate-500">Le choix de la catégorie d'âge adapte automatiquement les seuils des constantes</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nom</label>
+              <input type="text" id="vicNom" placeholder="DUPONT" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" oninput="saveAndSync()" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Prénom</label>
+              <input type="text" id="vicPrenom" placeholder="Jean" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" oninput="saveAndSync()" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Âge précis</label>
+              <input type="text" id="vicAgeTexte" placeholder="ex: 42 ans / 8 mois" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" oninput="saveAndSync()" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Sexe</label>
+              <select id="vicSexe" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-red-500 focus:outline-none" onchange="saveAndSync()">
+                <option value="Homme">Homme</option>
+                <option value="Femme">Femme</option>
+                <option value="Autre / Indéterminé">Autre / Indéterminé</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Catégorie (Normes)</label>
+              <select id="ageCategory" class="w-full rounded-lg border-amber-400 bg-amber-50 font-semibold border px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" onchange="onAgeCategoryChange()">
+                <option value="adulte">Adulte (&gt; 12 ans)</option>
+                <option value="enfant">Enfant (1 à 12 ans)</option>
+                <option value="nourrisson">Nourrisson (1 mois à 1 an)</option>
+                <option value="nouveau_ne">Nouveau-né (&lt; 1 mois)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Heure début bilan</label>
+              <input type="time" id="heureBilan" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" oninput="saveAndSync()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 1ER REGARD : CIRCONSTANCIEL & SÉCURITÉ -->
+        <div class="bg-white rounded-xl shadow-sm border-l-4 border-l-amber-500 border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-amber-700 flex items-center gap-2">
+              <span class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded">1er REGARD</span>
+              Bilan Circonstanciel & Sécurité
+            </h2>
+            <span class="text-xs font-medium text-slate-500">Approche de la zone</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nature de l'intervention</label>
+              <select id="r1Nature" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white" onchange="onNatureChange()">
+                <option value="Malaise / Pathologie médicale">Malaise / Pathologie médicale</option>
+                <option value="Traumatisme / Chute">Traumatisme / Chute</option>
+                <option value="Accident de la Voie Publique (AVP)">Accident de la Voie Publique (AVP)</option>
+                <option value="Accident du travail / Domestique">Accident du travail / Domestique</option>
+                <option value="Arrêt Cardio-Respiratoire (ACR)">Arrêt Cardio-Respiratoire (ACR)</option>
+                <option value="Intoxication / Noyade / Brûlure">Intoxication / Noyade / Brûlure</option>
+                <option value="Urgence obstétricale">Urgence obstétricale</option>
+                <option value="Autre">Autre (préciser...)</option>
+              </select>
+              <div id="r1NatureAutreBox" class="hidden mt-2">
+                <input type="text" id="r1NatureAutre" placeholder="Précisez la nature de l'intervention..." class="w-full rounded-lg border-amber-400 bg-amber-50/40 border px-3 py-1.5 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" oninput="saveAndSync()" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Sécurité & Dangers persistants</label>
+              <input type="text" id="r1Securite" placeholder="Zone sécurisée, balisage, risque électrique/routier..." class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm" oninput="saveAndSync()" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Renforts / Moyens nécessaires</label>
+              <input type="text" id="r1Renforts" placeholder="SMUR, FDO, Équipe spécialisée..." class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm" oninput="saveAndSync()" />
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Circonstances & Mécanisme (cinétique, hauteur de chute, contexte...)</label>
+            <textarea id="r1Circonstances" rows="2" placeholder="Décrire brièvement ce qui s'est passé, la position initiale de la victime..." class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm" oninput="saveAndSync()"></textarea>
+          </div>
+        </div>
+
+        <!-- 2E REGARD : URGENCES VITALES & GESTES IMMÉDIATS -->
+        <div class="bg-white rounded-xl shadow-sm border-l-4 border-l-red-600 border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-red-700 flex items-center gap-2">
+              <span class="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded">2e REGARD</span>
+              Urgences Vitales & Gestes Immédiats
+            </h2>
+            <span class="text-xs font-medium text-slate-500">Détresse vitale évidente</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- HÉMORRAGIE -->
+            <div class="bg-red-50/70 border border-red-200 rounded-lg p-3">
+              <label class="block text-xs font-extrabold text-red-800 uppercase mb-1.5">1. Hémorragie externe</label>
+              <select id="r2Hemorragie" class="w-full rounded border-red-300 border px-2.5 py-1.5 text-sm bg-white mb-2" onchange="saveAndSync()">
+                <option value="Non">Non</option>
+                <option value="Oui — Compression manuelle">Oui — Compression manuelle</option>
+                <option value="Oui — Pansement compressif">Oui — Pansement compressif</option>
+                <option value="Oui — Garrot tourniquet posé">Oui — Garrot tourniquet posé</option>
+              </select>
+              <input type="text" id="r2HemoDetail" placeholder="Localisation / heure garrot..." class="w-full rounded border-slate-300 border px-2 py-1 text-xs" oninput="saveAndSync()" />
+            </div>
+
+            <!-- VOIES AÉRIENNES -->
+            <div class="bg-orange-50/70 border border-orange-200 rounded-lg p-3">
+              <label class="block text-xs font-extrabold text-orange-800 uppercase mb-1.5">2. VOIES AÉRIENNES</label>
+              <select id="r2VA" class="w-full rounded border-orange-300 border px-2.5 py-1.5 text-sm bg-white mb-2" onchange="saveAndSync()">
+                <option value="Libres">Libres</option>
+                <option value="Obstruction partielle">Obstruction partielle</option>
+                <option value="Obstruction totale (désobstruction)">Obstruction totale (désobstruction)</option>
+                <option value="LVA / Aspiration effectuée">LVA / Aspiration effectuée</option>
+              </select>
+              <input type="text" id="r2VADetail" placeholder="Claques dos, compressions, canule..." class="w-full rounded border-slate-300 border px-2 py-1 text-xs" oninput="saveAndSync()" />
+            </div>
+
+            <!-- CONSCIENCE (EVPU) -->
+            <div class="bg-purple-50/70 border border-purple-200 rounded-lg p-3">
+              <label class="block text-xs font-extrabold text-purple-800 uppercase mb-1.5">3. Conscience (EVPU) & Respiration</label>
+              <select id="r2Conscience" class="w-full rounded border-purple-300 border px-2.5 py-1.5 text-sm bg-white mb-2" onchange="saveAndSync()">
+                <option value="E — Éveillé (spontanément)">E — Éveillé (spontanément)</option>
+                <option value="V — Répond à la Voix">V — Répond à la Voix</option>
+                <option value="P — Répond à la Pain (douleur)">P — Répond à la Pain (douleur)</option>
+                <option value="U — Unresponsive (Inconscient qui respire -> PLS)">U — Inconscient qui respire (PLS)</option>
+                <option value="ACR — Inconscient ne respire pas (RCP)">ACR — Ne respire pas (Début RCP)</option>
+              </select>
+              <input type="text" id="r2RespDetail" placeholder="Respiration présente / absente / gasps..." class="w-full rounded border-slate-300 border px-2 py-1 text-xs" oninput="saveAndSync()" />
+            </div>
+
+            <!-- STABILISATION DU RACHIS -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-lg p-3">
+              <label class="block text-xs font-extrabold text-amber-900 uppercase mb-1.5">4. Stabilisation du rachis</label>
+              <select id="r2Rachis" class="w-full rounded border-amber-300 border px-2.5 py-1.5 text-sm bg-white mb-2" onchange="saveAndSync()">
+                <option value="Non nécessaire">Non nécessaire</option>
+                <option value="Maintien tête effectué">Maintien tête effectué</option>
+                <option value="Maintien tête + Collier cervical">Maintien tête + Collier cervical</option>
+                <option value="Victime invitée à ne pas bouger">Victime invitée à ne pas bouger</option>
+              </select>
+              <input type="text" id="r2RachisDetail" placeholder="Précision traumatisme / position..." class="w-full rounded border-slate-300 border px-2 py-1 text-xs" oninput="saveAndSync()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3E REGARD : APPRÉCIER LES FONCTIONS VITALES (SANS MESURE) -->
+        <div class="bg-white rounded-xl shadow-sm border-l-4 border-l-blue-600 border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-blue-700 flex items-center gap-2">
+              <span class="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded">3e REGARD</span>
+              APPRÉCIER LES FONCTIONS VITALES
+            </h2>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">Observation clinique rapide (sans appareil de mesure)</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+            <!-- PHASE 1 : VENTILATOIRE -->
+            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-sky-200 pb-2">
+                <h3 class="text-sm font-extrabold text-sky-900 uppercase">1. Fonction Ventilatoire</h3>
+                <span class="text-[11px] font-bold bg-sky-600 text-white px-2 py-0.5 rounded">RAR sur 15s</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">RAR sur 15 secondes (Rapidité, Amplitude, Régularité)</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <select id="r3VentRapidite" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Rapide">Rapide</option>
+                    <option value="Normale" selected>Normale</option>
+                    <option value="Lente">Lente</option>
+                  </select>
+                  <select id="r3VentAmplitude" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Superficielle">Superficielle</option>
+                    <option value="Normale" selected>Normale</option>
+                    <option value="Ample">Ample</option>
+                  </select>
+                  <select id="r3VentRegularite" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Régulière" selected>Régulière</option>
+                    <option value="Irrégulière">Irrégulière</option>
+                    <option value="Pauses">Pauses</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bruits ventilatoires anormaux</label>
+                <select id="r3VentBruits" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                  <option value="Aucun bruit anormal">Aucun bruit anormal</option>
+                  <option value="Sifflements (asthme/bronchospasme)">Sifflements</option>
+                  <option value="Ronflements (chute de langue)">Ronflements</option>
+                  <option value="Gargouillements (encombrement)">Gargouillements</option>
+                  <option value="Crépitements (OAP)">Crépitements</option>
+                  <option value="Stridor / Tirage">Stridor / Tirage</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Cyanose (lèvres, ongles, extrémités)</label>
+                <select id="r3VentCyanose" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                  <option value="Absente">Absente</option>
+                  <option value="Présente — Extrémités / Lèvres">Présente — Extrémités / Lèvres</option>
+                  <option value="Présente — Généralisée">Présente — Généralisée</option>
+                </select>
+              </div>
+
+              <!-- MISE SOUS OXYGÈNE AU 3E REGARD -->
+              <div class="pt-2 border-t border-sky-200 bg-white/80 rounded-lg p-2.5 border">
+                <label class="block text-xs font-extrabold text-sky-900 mb-1.5 flex items-center gap-1">
+                  <span>💨 Mise sous Oxygène (O₂)</span>
+                </label>
+                <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+                  <select id="r3O2Dispositif" class="rounded border-sky-300 border px-2 py-1.5 text-xs bg-white font-semibold" onchange="saveAndSync()">
+                    <option value="Non">Non</option>
+                    <option value="MHC (Masque Haute Concentration)">MHC</option>
+                    <option value="Lunettes à O₂">Lunettes O₂</option>
+                    <option value="BAVU + Réserve O₂">BAVU + O₂</option>
+                    <option value="Masque simple">Masque simple</option>
+                  </select>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="r3O2Debit" min="0" max="25" step="0.5" placeholder="Débit" class="w-full rounded border-sky-300 border px-2 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                    <span class="text-[11px] font-bold text-slate-600">L/min</span>
+                  </div>
+                </div>
+                <input type="text" id="r3O2Heure" placeholder="Heure de pose / remarque..." class="w-full rounded border-slate-300 border px-2 py-1 text-xs" oninput="saveAndSync()" />
+              </div>
+            </div>
+
+            <!-- PHASE 2 : CIRCULATOIRE -->
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+                <h3 class="text-sm font-extrabold text-rose-900 uppercase">2. Fonction Circulatoire</h3>
+                <span class="text-[11px] font-bold bg-rose-600 text-white px-2 py-0.5 rounded">RAR sur 15s</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">RAR du pouls sur 15 secondes (Rapidité, Amplitude, Régularité)</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <select id="r3CircRapidite" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Rapide">Rapide</option>
+                    <option value="Normale" selected>Normale</option>
+                    <option value="Lente">Lente</option>
+                  </select>
+                  <select id="r3CircAmplitude" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Filant / Faible">Filant / Faible</option>
+                    <option value="Bien frappé" selected>Bien frappé</option>
+                    <option value="Bondissant">Bondissant</option>
+                  </select>
+                  <select id="r3CircRegularite" class="rounded border-slate-300 border px-2 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Régulier" selected>Régulier</option>
+                    <option value="Irrégulier">Irrégulier</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Coloration cutanée et des muqueuses</label>
+                <select id="r3CircColoration" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                  <option value="Normale (rosée)">Normale (rosée)</option>
+                  <option value="Pâleur cutanée / conjonctives pâles">Pâleur cutanée / conjonctives pâles</option>
+                  <option value="Marbrures (genoux / membres)">Marbrures</option>
+                  <option value="Rougeur / Érythème">Rougeur / Érythème</option>
+                  <option value="Ictère (jaunisse)">Ictère</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sensation de la peau au toucher</label>
+                <select id="r3CircPeau" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-xs bg-white" onchange="saveAndSync()">
+                  <option value="Chaude et sèche (normale)">Chaude et sèche (normale)</option>
+                  <option value="Froide et moite (sueurs froides)">Froide et moite (sueurs froides)</option>
+                  <option value="Froide et sèche">Froide et sèche</option>
+                  <option value="Chaude et moite / Sueurs profuses">Chaude et moite / Sueurs profuses</option>
+                  <option value="Très chaude / Brûlante">Très chaude / Brûlante</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- PHASE 3 : NEUROLOGIQUE -->
+            <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+                <h3 class="text-sm font-extrabold text-purple-900 uppercase">3. Fonction Neurologique</h3>
+                <span class="text-[11px] font-bold bg-purple-600 text-white px-2 py-0.5 rounded">Conscience / FAST</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Orientation (T/E/P)</label>
+                  <select id="r3NeuroOrientation" class="w-full rounded border-slate-300 border px-2 py-1 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Orientée (Temps/Espace/Pers.)">Orientée (T/E/P)</option>
+                    <option value="Désorientée / Confuse">Désorientée / Confuse</option>
+                    <option value="Somnolente / Ralentie">Somnolente / Ralentie</option>
+                    <option value="Agitée">Agitée</option>
+                    <option value="Non évaluable (inconsciente)">Non évaluable</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">PCI / PCP</label>
+                  <select id="r3NeuroPCI" class="w-full rounded border-slate-300 border px-2 py-1 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Pas de PCI ni PCP">Pas de PCI ni PCP</option>
+                    <option value="PCI (Perte Connaissance Initiale)">PCI (Initiale)</option>
+                    <option value="PCP (Perte Connaissance Passagère)">PCP (Passagère)</option>
+                    <option value="Amnésie des faits">Amnésie des faits</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sensibilité / Motricité</label>
+                  <select id="r3NeuroMotricite" class="w-full rounded border-slate-300 border px-2 py-1 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Conservée aux 4 membres">4 membres OK</option>
+                    <option value="Déficit membre(s) supérieur(s)">Déficit MS</option>
+                    <option value="Déficit membre(s) inférieur(s)">Déficit MI</option>
+                    <option value="Hémiplégie / Hémiparésie">Hémiplégie / Parésie</option>
+                    <option value="Paresthésies (fourmillements)">Paresthésies</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Pupilles</label>
+                  <select id="r3NeuroPupilles" class="w-full rounded border-slate-300 border px-2 py-1 text-xs bg-white" onchange="saveAndSync()">
+                    <option value="Isocores et réactives">Isocores & réactives</option>
+                    <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                    <option value="Myosis serré">Myosis serré</option>
+                    <option value="Mydriase bilatérale">Mydriase bilatérale</option>
+                    <option value="Aréactives">Aréactives</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- FAST -->
+              <div class="bg-white/90 border border-purple-200 rounded-lg p-2">
+                <div class="text-[11px] font-extrabold text-purple-900 mb-1">Bilan FAST (Suspicion AVC) :</div>
+                <div class="grid grid-cols-3 gap-1 text-[11px]">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="fastFace" class="rounded text-purple-600" onchange="saveAndSync()" />
+                    <span><b>F</b>ace (asym.)</span>
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="fastArm" class="rounded text-purple-600" onchange="saveAndSync()" />
+                    <span><b>A</b>rm (bras)</span>
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="fastSpeech" class="rounded text-purple-600" onchange="saveAndSync()" />
+                    <span><b>S</b>peech (parole)</span>
+                  </label>
+                </div>
+                <input type="text" id="fastTime" placeholder="Time : Heure apparition 1ers signes..." class="mt-1.5 w-full rounded border-slate-300 border px-2 py-1 text-[11px]" oninput="saveAndSync()" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4E REGARD : ÉVALUATION (4 PHASES) -->
+        <div class="bg-white rounded-xl shadow-sm border-l-4 border-l-emerald-600 border border-slate-200 p-4 sm:p-5 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-emerald-700 flex items-center gap-2">
+              <span class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded">4e REGARD</span>
+              Évaluation
+            </h2>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <span class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">1. Interroger</span>
+              <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded">2. Examiner</span>
+              <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded">3. Mesurer</span>
+              <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">4. Scorer</span>
+            </div>
+          </div>
+
+          <!-- PHASE 1 DU 4E REGARD : INTERROGER (PQRST & MHTAF) -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+              Phase Interroger : PQRST & MHTAF
+            </h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- PQRST -->
+              <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm font-extrabold text-indigo-900">PQRST — Analyse de la plainte / douleur</h4>
+                  <span class="text-[11px] bg-indigo-600 text-white px-2 py-0.5 rounded font-bold">Symptôme</span>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">P</span>
+                    <input type="text" id="pqrstP" placeholder="Provoqué par / Palliatif (ce qui déclenche ou soulage)" class="w-full rounded border-indigo-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">Q</span>
+                    <input type="text" id="pqrstQ" placeholder="Qualité (brûlure, serrement, coup de poignard, crampe...)" class="w-full rounded border-indigo-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">R</span>
+                    <input type="text" id="pqrstR" placeholder="Région / Irradiation (où exactement ? diffuse vers où ?)" class="w-full rounded border-indigo-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">S</span>
+                    <input type="text" id="pqrstS" placeholder="Sévérité (intensité EN 0-10, gêne fonctionnelle)" class="w-full rounded border-indigo-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">T</span>
+                    <input type="text" id="pqrstT" placeholder="Temps (heure d'apparition, brutal/progressif, durée)" class="w-full rounded border-indigo-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- MHTAF -->
+              <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm font-extrabold text-teal-900">MHTAF — Antécédents & Contexte</h4>
+                  <span class="text-[11px] bg-teal-600 text-white px-2 py-0.5 rounded font-bold">Anamnèse</span>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">M</span>
+                    <input type="text" id="mhtafM" placeholder="Maladies / Antécédents médicaux & chirurgicaux" class="w-full rounded border-teal-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">H</span>
+                    <input type="text" id="mhtafH" placeholder="Hospitalisations récentes" class="w-full rounded border-teal-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">T</span>
+                    <input type="text" id="mhtafT" placeholder="Traitements en cours (anticoagulants, insuline, cardio...)" class="w-full rounded border-teal-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">A</span>
+                    <input type="text" id="mhtafA" placeholder="Allergies connues (médicaments, aliments, latex...)" class="w-full rounded border-teal-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">F</span>
+                    <input type="text" id="mhtafF" placeholder="Facteurs de risque / Dernier repas / Grossesse" class="w-full rounded border-teal-200 border px-2.5 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 2 DU 4E REGARD : EXAMINER (RENVOI SCHÉMA LÉSIONNEL) -->
+          <div id="bilan-phase-examiner" class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-amber-900 uppercase tracking-wide flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center">2</span>
+                  Phase Examiner : Examen lésionnel complet (tête aux pieds)
+                </h3>
+                <p class="text-xs text-slate-600 mt-1" id="examinerSummaryText">Aucune lésion reportée sur le schéma corporel pour le moment.</p>
+              </div>
+              <button onclick="goToToolFromBilan('schema', 'bilan-phase-examiner', '4e Regard — Phase Examiner')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+                <span>Ouvrir le Schéma Lésionnel</span>
+                <span>→</span>
+              </button>
+            </div>
+            <div class="mt-3">
+              <input type="text" id="r4ExamenNote" placeholder="Observations complémentaires de l'examen physique (abdomen souple/défense, déformation, raideur nuque...)" class="w-full rounded-lg border-amber-300 border px-3 py-1.5 text-xs bg-white" oninput="saveAndSync()" />
+            </div>
+          </div>
+
+          <!-- PHASE 3 DU 4E REGARD : MESURER (PARAMÈTRES PHYSIOLOGIQUES + FARS / FARTT) -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">3</span>
+                Phase Mesurer : Paramètres physiologiques (sur 1 minute)
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300 px-2.5 py-0.5 rounded-md" title="Fréquence, Amplitude, Régularité, SpO2">Mémo Ventilatoire : F A R S</span>
+                <span class="text-[11px] font-extrabold bg-rose-100 text-rose-900 border border-rose-300 px-2.5 py-0.5 rounded-md" title="Fréquence, Amplitude, Régularité, Tension, TRC">Mémo Circulatoire : F A R T T</span>
+              </div>
+            </div>
+
+            <!-- LEGEND -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold text-slate-600">Interprétation auto :</span>
+                <span class="px-2 py-0.5 rounded vital-normal border">Normal</span>
+                <span class="px-2 py-0.5 rounded vital-high border">Trop élevé</span>
+                <span class="px-2 py-0.5 rounded vital-low border">Trop bas</span>
+              </div>
+              <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="text-slate-800">Adulte</strong></span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              <!-- FV (1 min) -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">FV <span class="text-sky-700 font-extrabold">(FARS)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1" id="refFR">Norme: 12–20 /min</span>
+                <input type="number" id="valFR" placeholder="/min" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusFR" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- SpO2 -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">SpO₂ <span class="text-sky-700 font-extrabold">(FARS)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1" id="refSpO2">Norme: ≥ 94 %</span>
+                <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusSpO2" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- FC (1 min) -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">FC <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1" id="refFC">Norme: 60–100 bpm</span>
+                <input type="number" id="valFC" placeholder="bpm" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusFC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- PAS -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">TA Sys <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1" id="refPAS">Norme: 100–140</span>
+                <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusPAS" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- PAD -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">TA Dia <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1" id="refPAD">Norme: 60–90</span>
+                <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusPAD" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- TRC -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">TRC <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1">Norme: &lt; 3 sec</span>
+                <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusTRC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- Température -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">Température</label>
+                <span class="text-[10px] text-slate-500 block mb-1">Norme: 36.5–37.8°C</span>
+                <input type="number" step="0.1" id="valTemp" placeholder="°C" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusTemp" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+
+              <!-- Glycémie (optionnel) -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700">Glycémie <span class="text-[10px] font-normal text-slate-500">(opt.)</span></label>
+                <span class="text-[10px] text-slate-500 block mb-1">Norme: 0.70–1.26 g/L</span>
+                <input type="number" step="0.01" id="valGly" placeholder="g/L" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                <span id="statusGly" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 4 DU 4E REGARD : SCORER -->
+          <div id="bilan-phase-scorer" class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-emerald-900 uppercase tracking-wide flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">4</span>
+                Phase Scorer : Échelles & Scores d'évaluation
+              </h3>
+              <button onclick="goToToolFromBilan('outils', 'bilan-phase-scorer', '4e Regard — Phase Scorer')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow transition">
+                Calculateurs Glasgow / Wallace →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Échelle de douleur EN -->
+              <div class="bg-white border border-emerald-200 rounded-lg p-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Échelle de douleur (EN 0–10)</label>
+                <div class="flex items-center gap-2">
+                  <input type="range" id="scoreDouleurRange" min="0" max="10" value="0" class="w-full accent-emerald-600" oninput="syncDouleur(this.value)" />
+                  <span id="scoreDouleurVal" class="mono font-extrabold text-sm bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">0/10</span>
+                </div>
+              </div>
+
+              <!-- Score Glasgow résumé -->
+              <div class="bg-white border border-emerald-200 rounded-lg p-3 flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-bold text-slate-700">Score de Glasgow</span>
+                  <span class="text-[11px] text-slate-500" id="bilanGlasgowDetail">Y4 + V5 + M6</span>
+                </div>
+                <span id="bilanGlasgowBadge" class="mono font-extrabold text-base bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">15 / 15</span>
+              </div>
+
+              <!-- Score Wallace résumé -->
+              <div class="bg-white border border-emerald-200 rounded-lg p-3 flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-bold text-slate-700">Surface Brûlée (Wallace)</span>
+                  <span class="text-[11px] text-slate-500">Calculateur onglet 3</span>
+                </div>
+                <span id="bilanWallaceBadge" class="mono font-extrabold text-base bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">0 %</span>
+              </div>
+
+              <!-- Autre score (Malinas, Apgar, etc.) -->
+              <div class="bg-white border border-emerald-200 rounded-lg p-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Autre score (Malinas, Apgar...)</label>
+                <input type="text" id="r4AutreScore" placeholder="ex: Malinas 4/10, Apgar 9..." class="w-full rounded border-slate-300 border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- JOURNAL DE SURVEILLANCE & GESTES -->
+          <div class="border-t border-slate-200 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-extrabold text-slate-800">Surveillance continue & Gestes effectués</h3>
+              <button onclick="recordVitalSnapshot()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
+                + Horodater les constantes actuelles
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Gestes de secours, immobilisation, position d'attente</label>
+                <textarea id="r4Gestes" rows="3" placeholder="Ex: LVA, pose collier cervical, immobilisation MID, couverture isothermique, position demi-assise..." class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm" oninput="saveAndSync()"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Historique horodaté des paramètres (surveillance)</label>
+                <div id="vitalsHistoryList" class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 h-24 overflow-y-auto text-xs space-y-1 mono text-slate-700">
+                  <p class="text-slate-400 italic font-sans">Aucun relevé horodaté. Cliquez sur « + Horodater les constantes actuelles ».</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: SCHÉMA LÉSIONNEL INTERACTIF                        -->
+      <section id="tab-schema" class="hidden space-y-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Schéma Lésionnel Interactif</h2>
+              <p class="text-xs text-slate-500">1. Choisissez le gabarit et le type de lésion — 2. Cliquez directement sur la silhouette (Face ou Dos)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Silhouette :</span>
+              <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+                <button onclick="setBodyModel('adulte')" id="body-btn-adulte" class="px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-white">Adulte</button>
+                <button onclick="setBodyModel('enfant')" id="body-btn-enfant" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Enfant</button>
+                <button onclick="setBodyModel('nourrisson')" id="body-btn-nourrisson" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Nourrisson</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- LESION TYPE PALETTE -->
+          <div class="mb-4">
+            <span class="block text-xs font-bold text-slate-700 mb-2">Sélectionner le symbole lésionnel à placer :</span>
+            <div class="flex flex-wrap gap-2" id="lesionPalette">
+              <button onclick="selectLesionType('Plaie', '#dc2626', 'P')" data-type="Plaie" class="lesion-tool-btn ring-2 ring-offset-1 ring-red-600 bg-red-50 border border-red-300 text-red-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">P</span> Plaie / Saignement
+              </button>
+              <button onclick="selectLesionType('Brûlure', '#ea580c', 'B')" data-type="Brûlure" class="lesion-tool-btn bg-orange-50 border border-orange-300 text-orange-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-orange-600 text-white text-[10px] flex items-center justify-center">B</span> Brûlure
+              </button>
+              <button onclick="selectLesionType('Fracture / Déformation', '#7c3aed', 'F')" data-type="Fracture / Déformation" class="lesion-tool-btn bg-purple-50 border border-purple-300 text-purple-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center">F</span> Fracture / Déformation
+              </button>
+              <button onclick="selectLesionType('Contusion / Hématome', '#2563eb', 'C')" data-type="Contusion / Hématome" class="lesion-tool-btn bg-blue-50 border border-blue-300 text-blue-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center">C</span> Contusion / Hématome
+              </button>
+              <button onclick="selectLesionType('Douleur localisée', '#d97706', 'D')" data-type="Douleur localisée" class="lesion-tool-btn bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] flex items-center justify-center">D</span> Douleur
+              </button>
+              <button onclick="selectLesionType('Hémorragie / Garrot', '#991b1b', 'H')" data-type="Hémorragie / Garrot" class="lesion-tool-btn bg-rose-100 border border-rose-400 text-rose-950 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-rose-900 text-white text-[10px] flex items-center justify-center">H</span> Hémorragie / Garrot
+              </button>
+              <button onclick="selectLesionType('Gonflement / Œdème', '#0d9488', 'G')" data-type="Gonflement / Œdème" class="lesion-tool-btn bg-teal-50 border border-teal-300 text-teal-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-teal-600 text-white text-[10px] flex items-center justify-center">G</span> Gonflement / Œdème
+              </button>
+            </div>
+          </div>
+
+          <!-- BODY DIAGRAMS (FRONT & BACK) + LIST -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- FRONT VIEW (FACE : DROITE VICTIME À GAUCHE ÉCRAN, GAUCHE VICTIME À DROITE ÉCRAN) -->
+            <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+              <div class="w-full flex justify-between items-center mb-1 px-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Vue Avant (Face)</span>
+                <span class="text-[11px] font-bold text-slate-600">DROITE ◄ ► GAUCHE</span>
+              </div>
+              <svg id="svgFront" viewBox="0 0 220 420" class="w-full max-w-[240px] h-auto cursor-crosshair select-none bg-white rounded-lg border border-slate-200 shadow-inner" onclick="handleBodyClick(event, 'Avant')">
+                <g id="silhouetteFront" fill="#e2e8f0" stroke="#64748b" stroke-width="2"></g>
+                <g id="pinsFront"></g>
+              </svg>
+            </div>
+
+            <!-- BACK VIEW (DOS : GAUCHE VICTIME À GAUCHE ÉCRAN, DROITE VICTIME À DROITE ÉCRAN) -->
+            <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+              <div class="w-full flex justify-between items-center mb-1 px-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Vue Arrière (Dos)</span>
+                <span class="text-[11px] font-bold text-slate-600">GAUCHE ◄ ► DROITE</span>
+              </div>
+              <svg id="svgBack" viewBox="0 0 220 420" class="w-full max-w-[240px] h-auto cursor-crosshair select-none bg-white rounded-lg border border-slate-200 shadow-inner" onclick="handleBodyClick(event, 'Arrière')">
+                <g id="silhouetteBack" fill="#e2e8f0" stroke="#64748b" stroke-width="2"></g>
+                <g id="pinsBack"></g>
+              </svg>
+            </div>
+
+            <!-- LESIONS LIST -->
+            <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                <h3 class="text-sm font-extrabold text-slate-800">Lésions relevées (<span id="lesionListCount">0</span>)</h3>
+                <button onclick="clearLesions()" class="text-xs text-red-600 hover:underline font-semibold">Tout effacer</button>
+              </div>
+              <div id="lesionsListContainer" class="space-y-2 max-h-[340px] overflow-y-auto text-xs">
+                <p class="text-slate-400 italic">Cliquez sur une silhouette pour placer un marqueur lésionnel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCORES & CALCULATEURS                            -->
+      <section id="tab-outils" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- SCORE DE GLASGOW -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-800">Score de Glasgow (GCS)</h2>
+                <p class="text-xs text-slate-500">Évaluation de la profondeur d'un coma (3 à 15)</p>
+              </div>
+              <div class="text-right">
+                <span id="glasgowTotalBadge" class="text-2xl font-black mono px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800">15 / 15</span>
+                <span id="glasgowSeverity" class="block text-[11px] font-bold text-emerald-700 mt-1">Conscience normale</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Y — Ouverture des Yeux (1 à 4)</label>
+                <select id="gcsEye" class="w-full rounded-lg border-slate-300 border p-2 bg-slate-50 font-medium" onchange="calcGlasgow()">
+                  <option value="4">4 — Spontanée</option>
+                  <option value="3">3 — À la demande / au bruit</option>
+                  <option value="2">2 — À la douleur</option>
+                  <option value="1">1 — Nulle</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">V — Réponse Verbale (1 à 5)</label>
+                <select id="gcsVerbal" class="w-full rounded-lg border-slate-300 border p-2 bg-slate-50 font-medium" onchange="calcGlasgow()">
+                  <option value="5">5 — Orientée, cohérente</option>
+                  <option value="4">4 — Confuse, désorientée</option>
+                  <option value="3">3 — Inappropriée (mots intelligibles)</option>
+                  <option value="2">2 — Incompréhensible (gémissements)</option>
+                  <option value="1">1 — Nulle</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">M — Réponse Motrice (1 à 6)</label>
+                <select id="gcsMotor" class="w-full rounded-lg border-slate-300 border p-2 bg-slate-50 font-medium" onchange="calcGlasgow()">
+                  <option value="6">6 — Obéit aux ordres simples</option>
+                  <option value="5">5 — Orientée à la douleur (chasse le stimulus)</option>
+                  <option value="4">4 — Évitement non adapté (retrait)</option>
+                  <option value="3">3 — Flexion stéréotypée (décortication)</option>
+                  <option value="2">2 — Extension stéréotypée (décérébration)</option>
+                  <option value="1">1 — Nulle</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- RÈGLE DE WALLACE (SURFACE BRÛLÉE) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-800">Règle de Wallace (% Surface Brûlée)</h2>
+                <p class="text-xs text-slate-500">Cocher les zones atteintes (<span id="wallaceModeLabel" class="font-bold text-orange-600">Adulte</span>)</p>
+              </div>
+              <div class="text-right">
+                <span id="wallaceTotalBadge" class="text-2xl font-black mono px-3 py-1 rounded-xl bg-orange-100 text-orange-800">0 %</span>
+                <span id="wallaceAlert" class="block text-[11px] font-bold text-slate-500 mt-1">Surface corporelle</span>
+              </div>
+            </div>
+
+            <div id="wallaceGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+            <div class="mt-3 flex justify-between items-center">
+              <span class="text-[11px] text-slate-500">Paume de la main victime ≈ 1 %</span>
+              <button onclick="resetWallace()" class="text-xs text-orange-700 font-semibold hover:underline">Réinitialiser</button>
+            </div>
+          </div>
+
+          <!-- CALCULATEUR AUTONOMIE OXYGÈNE (MARGE EN %) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-800">Calculateur Autonomie Oxygène (O₂)</h2>
+                <p class="text-xs text-slate-500">Autonomie = [Volume × (Pression − Marge %)] / Débit</p>
+              </div>
+              <div class="text-right">
+                <span id="o2ResultBadge" class="text-2xl font-black mono px-3 py-1 rounded-xl bg-sky-100 text-sky-900">120 min</span>
+                <span id="o2HoursBadge" class="block text-[11px] font-bold text-sky-700 mt-1">soit 2h 00min</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Volume bouteille (Litres)</label>
+                <select id="o2Volume" class="w-full rounded-lg border-slate-300 border p-2 bg-slate-50 font-semibold" onchange="calcO2()">
+                  <option value="2">2 L (Obus portable)</option>
+                  <option value="5" selected>5 L (Bouteille standard)</option>
+                  <option value="15">15 L (Grande bouteille)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Pression manomètre (bars)</label>
+                <input type="number" id="o2Pression" value="200" min="0" max="300" class="w-full rounded-lg border-slate-300 border p-2 mono font-bold" oninput="calcO2()" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Débit administré (L/min)</label>
+                <input type="number" id="o2Debit" value="9" min="0.5" max="30" step="0.5" class="w-full rounded-lg border-slate-300 border p-2 mono font-bold" oninput="calcO2()" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Marge de sécurité (%)</label>
+                <select id="o2MargePct" class="w-full rounded-lg border-slate-300 border p-2 bg-slate-50 font-semibold" onchange="calcO2()">
+                  <option value="10" selected>10 % (Recommandé)</option>
+                  <option value="0">0 % (Sans marge)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3 p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900 flex justify-between items-center">
+              <span>Détail du calcul :</span>
+              <span class="mono font-bold" id="o2DetailCalc">5 L × (200 − 10% [20b]) / 9 = 100 min</span>
+            </div>
+          </div>
+
+          <!-- CONVERTISSEUR GLYCÉMIE -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-800">Convertisseur Glycémie Capillaire</h2>
+                <p class="text-xs text-slate-500">Conversion instantanée g/L ⇄ mmol/L (facteur 5,55)</p>
+              </div>
+              <span id="glyStatusBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">En attente</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Grammes par Litre (g/L)</label>
+                <input type="number" step="0.01" id="convGlyGL" placeholder="ex: 0.95" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-lg mono font-bold" oninput="convertGlyFromGL()" />
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Millimoles par Litre (mmol/L)</label>
+                <input type="number" step="0.1" id="convGlyMmol" placeholder="ex: 5.27" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-lg mono font-bold" oninput="convertGlyFromMmol()" />
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-slate-600">
+                Seuils : <span class="text-blue-700 font-bold">&lt; 0,60 g/L (Hypo)</span> • <span class="text-emerald-700 font-bold">0,70–1,26 g/L (Normal)</span> • <span class="text-red-700 font-bold">&gt; 1,80 g/L (Hyper)</span>
+              </div>
+              <button onclick="applyGlyToBilan()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-3 py-1.5 rounded-lg transition">
+                Reporter au Bilan →
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 4: MONITEUR RCP & DAE                               -->
+      <section id="tab-rcp" class="hidden space-y-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Moniteur RCP & Suivi DAE</h2>
+              <p class="text-xs text-slate-500">Métronome sonore, temporisation 5s d'insufflation, protocole Nouveau-né (40 insufflations/1min) et suivi chocs DAE</p>
+            </div>
+
+            <!-- PROTOCOL SELECTOR -->
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">Protocole :</label>
+              <select id="rcpProtocol" class="rounded-lg border-slate-300 border px-3 py-1.5 text-xs font-bold bg-slate-50" onchange="updateRcpProtocol()">
+                <option value="adulte">Adulte — 30 compressions : 2 insufflations (5s)</option>
+                <option value="enfant">Enfant — 15 compressions : 2 insufflations (5s)</option>
+                <option value="nourrisson">Nourrisson — 15 compressions : 2 insufflations (5s)</option>
+                <option value="nouveau_ne">Nouveau-né — 40 insufflations (1min) puis cycles 3:5s</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- MAIN RCP DASHBOARD -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+            <!-- LEFT: METRONOME & VISUAL GUIDE -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-900 text-white rounded-2xl p-6 relative overflow-hidden">
+              <div class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2" id="rcpPhaseTitle">Prêt à démarrer</div>
+
+              <!-- VISUAL CIRCLE -->
+              <div id="metronomeCircle" class="w-40 h-40 rounded-full bg-red-600/20 border-4 border-red-500 flex flex-col items-center justify-center transition-all my-2 px-2 text-center">
+                <span id="rcpCounterDisplay" class="text-4xl font-black mono">0 / 30</span>
+                <span id="rcpActionLabel" class="text-xs font-bold uppercase tracking-wider mt-1 text-red-300">COMPRESSIONS</span>
+              </div>
+
+              <!-- SKIP INITIAL BREATHS BUTTON (NEWBORN) -->
+              <button id="btnSkipInitialBreaths" onclick="skipNewbornInitialPhase()" class="hidden mt-1 bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
+                Passer directement aux cycles 3 : 5s →
+              </button>
+
+              <!-- BPM SLIDER -->
+              <div class="w-full mt-3">
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Cadence : <strong id="bpmValueLabel" class="text-amber-400 mono">110</strong> bpm</span>
+                  <span>Recommandé : 100–120 bpm</span>
+                </div>
+                <input type="range" id="bpmSlider" min="100" max="120" value="110" class="w-full accent-red-500" oninput="updateBpm(this.value)" />
+              </div>
+
+              <!-- START / STOP CONTROLS -->
+              <div class="flex gap-3 mt-4 w-full">
+                <button id="btnToggleRcp" onclick="toggleRcp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm transition">
+                  ▶ DÉMARRER RCP
+                </button>
+                <button onclick="resetRcp()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-3 rounded-xl text-sm transition">
+                  RAZ
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: TIMERS, DAE ACTIONS & STATS -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- METRICS CARDS -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase block">Durée Totale RCP</span>
+                  <span id="rcpTotalTime" class="text-xl font-black mono text-slate-800">00:00</span>
+                </div>
+                <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+                  <span class="text-[11px] font-bold text-red-700 uppercase block">Temps Compression</span>
+                  <span id="rcpCompTime" class="text-xl font-black mono text-red-700">00:00</span>
+                  <span id="rcpCcfPercent" class="text-[10px] font-bold text-red-600 block">CCF: 0%</span>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+                  <span class="text-[11px] font-bold text-amber-800 uppercase block">Chocs DAE Délivrés</span>
+                  <span id="daeShockCount" class="text-xl font-black mono text-amber-800">0</span>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+                  <span class="text-[11px] font-bold text-blue-800 uppercase block">Cycles Complétés</span>
+                  <span id="rcpCycleCount" class="text-xl font-black mono text-blue-800">0</span>
+                </div>
+              </div>
+
+              <!-- DAE & EVENT BUTTONS -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <span class="block text-xs font-extrabold text-slate-700 uppercase mb-2.5">Actions DAE & Événements horodatés</span>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <button onclick="logDaeEvent('Pose électrodes DAE')" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                    ⚡ Pose électrodes DAE
+                  </button>
+                  <button onclick="logDaeEvent('Analyse DAE en cours (arrêt massage)')" class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                    🔍 Analyse DAE
+                  </button>
+                  <button onclick="triggerDaeShock()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                    ⚡ CHOC DÉLIVRÉ (+1)
+                  </button>
+                  <button onclick="logDaeEvent('Choc non conseillé par DAE')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-3 rounded-lg text-xs">
+                    🚫 Choc non conseillé
+                  </button>
+                  <button onclick="logDaeEvent('Reprise activité circulatoire (RACS)')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                    ❤️ Reprise pouls (RACS)
+                  </button>
+                  <button onclick="logDaeEvent('Relais masseur effectué')" class="bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-900 font-bold py-2.5 px-3 rounded-lg text-xs">
+                    🔄 Relais masseur
+                  </button>
+                </div>
+              </div>
+
+              <!-- RCP LOG -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-bold text-slate-700">Journal chronologique RCP / DAE</span>
+                  <button onclick="clearRcpLog()" class="text-[11px] text-slate-500 hover:underline">Effacer journal</button>
+                </div>
+                <div id="rcpEventLog" class="bg-slate-900 text-emerald-400 mono text-xs rounded-xl p-3 h-36 overflow-y-auto space-y-1">
+                  <div class="text-slate-500">--:--:-- | En attente de démarrage RCP...</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SYNTHÈSE STRUCTUREE POUR LE CENTRE 15           -->
+      <section id="tab-synthese" class="hidden space-y-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Message Bilan Structuré — Régulation Centre 15</h2>
+              <p class="text-xs text-slate-500">Synthèse hiérarchisée prête à être transmise par radio ou téléphone au médecin régulateur</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button onclick="generateSummary()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">
+                🔄 Actualiser
+              </button>
+              <button onclick="copySummary()" id="btnCopySummary" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
+                📋 Copier le bilan
+              </button>
+              <button onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow">
+                ✓ Clôturer & Archiver
+              </button>
+              <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">
+                🖨️ Imprimer / PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2">
+              <textarea id="summaryOutput" rows="24" class="w-full rounded-xl border-slate-300 border bg-slate-50 p-4 mono text-xs sm:text-sm text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-500" readonly></textarea>
+            </div>
+
+            <div class="space-y-4 no-print">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <h3 class="text-xs font-extrabold text-amber-900 uppercase mb-2">Structure de transmission</h3>
+                <ul class="text-xs text-amber-950 space-y-1.5 list-disc pl-4">
+                  <li><strong>1. Identité victime</strong> : Nom, Prénom, Âge.</li>
+                  <li><strong>2. Bilan circonstanciel</strong> : Nature, sécurité et mécanisme.</li>
+                  <li><strong>3. 2e Regard</strong> : Détresses vitales uniquement (ou <em>Néant</em>).</li>
+                  <li><strong>4. Interrogatoire</strong> : PQRST & MHTAF.</li>
+                  <li><strong>5. Mesures & Scores</strong> : Constantes anormales signalées, O₂, lésions et scores.</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h3 class="text-xs font-extrabold text-slate-800 uppercase mb-2">Décision régulation / Destination</h3>
+                <select id="regulationDecision" class="w-full rounded-lg border-slate-300 border p-2 text-xs bg-white mb-2" onchange="generateSummary()">
+                  <option value="En attente d'avis médical 15">En attente d'avis médical 15</option>
+                  <option value="Évacuation vers Centre Hospitalier (Urgences)">Évacuation vers Centre Hospitalier (Urgences)</option>
+                  <option value="Renfort SMUR engagé sur place">Renfort SMUR engagé sur place</option>
+                  <option value="Laissé sur place après avis médical 15">Laissé sur place après avis médical 15</option>
+                  <option value="Refus de transport signé">Refus de transport signé</option>
+                </select>
+                <input type="text" id="regulationNotes" placeholder="Consignes médecin régulateur, heure départ..." class="w-full rounded-lg border-slate-300 border p-2 text-xs" oninput="generateSummary()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: HISTORIQUE & BILAN DE FIN DE POSTE               -->
+      <section id="tab-historique" class="hidden space-y-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Historique des Fiches & Bilan de Fin de Poste</h2>
+              <p class="text-xs text-slate-500">Consultez les fiches clôturées, rechargez une fiche ou exportez le récapitulatif complet du poste de secours</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyPosteReport()" id="btnCopyPoste" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
+                📋 Copier le bilan de fin de poste
+              </button>
+              <button onclick="clearArchives()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-3 py-2 rounded-lg">
+                Vider l'historique
+              </button>
+            </div>
+          </div>
+
+          <!-- STATISTIQUES DU POSTE DE SECOURS -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <span class="text-[11px] font-bold text-slate-500 uppercase block">Total Prises en Charge</span>
+              <span id="statTotalVictimes" class="text-2xl font-black mono text-slate-900">0</span>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+              <span class="text-[11px] font-bold text-blue-700 uppercase block">Soins sur place (LSP)</span>
+              <span id="statLSP" class="text-2xl font-black mono text-blue-800">0</span>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+              <span class="text-[11px] font-bold text-amber-700 uppercase block">Évacuations CH / VSAV</span>
+              <span id="statEvac" class="text-2xl font-black mono text-amber-800">0</span>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+              <span class="text-[11px] font-bold text-red-700 uppercase block">Urgences Vitales / SMUR</span>
+              <span id="statSMUR" class="text-2xl font-black mono text-red-800">0</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- LISTE DES FICHES CLÔTURÉES -->
+            <div class="lg:col-span-7 space-y-2.5">
+              <h3 class="text-xs font-extrabold text-slate-700 uppercase">Fiches clôturées enregistrées</h3>
+              <div id="archiveListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto">
+                <p class="text-xs text-slate-400 italic bg-slate-50 p-4 rounded-xl border border-slate-200">Aucune fiche clôturée pour le moment. Utilisez « Clôturer fiche » en fin de prise en charge.</p>
+              </div>
+            </div>
+
+            <!-- RAPPORT GLOBAL DE FIN DE POSTE -->
+            <div class="lg:col-span-5">
+              <h3 class="text-xs font-extrabold text-slate-700 uppercase mb-2">Synthèse globale fin de poste</h3>
+              <textarea id="posteSummaryOutput" rows="16" class="w-full rounded-xl border-slate-300 border bg-slate-50 p-3 mono text-xs text-slate-900 leading-relaxed" readonly></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL CLÔTURE DE FICHE -->
+  <div id="archiveModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Clôturer et archiver la fiche bilan</h3>
+        <button onclick="closeArchiveModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Devenir de la victime</label>
+          <select id="archiveDevenir" class="w-full rounded-lg border-slate-300 border p-2.5 bg-slate-50 font-semibold">
+            <option value="Soins sur place / Laissé sur place">Soins sur place / Laissé sur place</option>
+            <option value="Évacuation VSAV / Ambulance vers CH">Évacuation VSAV / Ambulance vers CH</option>
+            <option value="Prise en charge SMUR / Médicalisée">Prise en charge SMUR / Médicalisée</option>
+            <option value="Refus de soins / Refus d'évacuation">Refus de soins / Refus d'évacuation</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Heure de fin de prise en charge</label>
+          <input type="time" id="archiveHeureFin" class="w-full rounded-lg border-slate-300 border p-2 font-mono" />
+        </div>
+        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+          <input type="checkbox" id="archiveResetAfter" checked class="rounded text-emerald-600" />
+          <span class="font-semibold text-slate-700">Réinitialiser le formulaire après archivage (prêt pour la victime suivante)</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeArchiveModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Annuler</button>
+        <button onclick="confirmArchiveFiche()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow">✓ Confirmer et Archiver</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================
+    const VITAL_NORMS = {
+      adulte:     { label: 'Adulte (> 12 ans)',       fr: [12, 20], spo2: [94, 100], fc: [60, 100],  pas: [100, 140], pad: [60, 90] },
+      enfant:     { label: 'Enfant (1 à 12 ans)',     fr: [20, 30], spo2: [94, 100], fc: [80, 130],  pas: [85, 115],  pad: [50, 75] },
+      nourrisson: { label: 'Nourrisson (1m à 1 an)',  fr: [30, 50], spo2: [94, 100], fc: [100, 160], pas: [70, 100],  pad: [40, 65] },
+      nouveau_ne: { label: 'Nouveau-né (< 1 mois)',   fr: [40, 60], spo2: [92, 100], fc: [120, 160], pas: [60, 85],   pad: [35, 55] }
+    };
+
+    const WALLACE_DATA = {
+      adulte: [
+        { id: 'tete', label: 'Tête & Cou', pct: 9 },
+        { id: 'tronc_av', label: 'Face antérieure tronc', pct: 18 },
+        { id: 'tronc_ar', label: 'Face postérieure tronc', pct: 18 },
+        { id: 'ms_d', label: 'Membre sup. Droit', pct: 9 },
+        { id: 'ms_g', label: 'Membre sup. Gauche', pct: 9 },
+        { id: 'mi_d', label: 'Membre inf. Droit', pct: 18 },
+        { id: 'mi_g', label: 'Membre inf. Gauche', pct: 18 },
+        { id: 'perinee', label: 'Périnée / Organes gén.', pct: 1 }
+      ],
+      pediatrique: [
+        { id: 'tete', label: 'Tête & Cou (enfant)', pct: 18 },
+        { id: 'tronc_av', label: 'Face antérieure tronc', pct: 18 },
+        { id: 'tronc_ar', label: 'Face postérieure tronc', pct: 18 },
+        { id: 'ms_d', label: 'Membre sup. Droit', pct: 9 },
+        { id: 'ms_g', label: 'Membre sup. Gauche', pct: 9 },
+        { id: 'mi_d', label: 'Membre inf. Droit', pct: 14 },
+        { id: 'mi_g', label: 'Membre inf. Gauche', pct: 14 }
+      ]
+    };
+
+    let state = {
+      lesions: [],
+      selectedLesion: { type: 'Plaie', color: '#dc2626', code: 'P' },
+      bodyModel: 'adulte',
+      vitalsHistory: [],
+      wallaceSelected: {},
+      glasgow: { y: 4, v: 5, m: 6, total: 15 },
+      wallaceTotal: 0
+    };
+
+    let archives = [];
+    let appMode = 'home'; // 'home' | 'victime' | 'outils'
+    let bilanReturnOrigin = null; // { targetId: string, label: string }
+
+    // =========================================================
+    // 2. CLOCK & INITIALIZATION
+    // =========================================================
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      document.getElementById('heureBilan').value = now.toTimeString().slice(0, 5);
+      loadArchivesFromStorage();
+      loadFromStorage();
+      renderSilhouettes();
+      renderWallaceGrid();
+      calcGlasgow();
+      calcO2();
+      evaluateVitals();
+      generateSummary();
+      renderArchives();
+      goHome();
+    });
+
+    // =========================================================
+    // 3. HOME & CONTEXTUAL NAVIGATION
+    // =========================================================
+    function goHome() {
+      appMode = 'home';
+      bilanReturnOrigin = null;
+      document.getElementById('returnToBilanBar').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      document.getElementById('workspaceContainer').classList.add('hidden');
+      document.getElementById('mainNav').classList.add('hidden');
+
+      document.getElementById('modeBadge').textContent = 'Accueil';
+      document.getElementById('ageBadgeContainer').classList.add('hidden');
+      document.getElementById('btnHeaderCloseFiche').classList.add('hidden');
+      document.getElementById('btnHeaderReset').classList.add('hidden');
+
+      updateHomeDraftStatus();
+    }
+
+    function updateHomeDraftStatus() {
+      const nom = document.getElementById('vicNom').value.trim();
+      const prenom = document.getElementById('vicPrenom').value.trim();
+      const circ = document.getElementById('r1Circonstances').value.trim();
+      const hasDraft = Boolean(nom || prenom || circ || state.lesions.length > 0 || state.vitalsHistory.length > 0);
+      const btnResume = document.getElementById('btnResumeDraft');
+      if (hasDraft) {
+        btnResume.classList.remove('hidden');
+        const label = (nom || prenom) ? `${nom.toUpperCase()} ${prenom}`.trim() : 'Fiche active';
+        document.getElementById('draftVictimName').textContent = label;
+      } else {
+        btnResume.classList.add('hidden');
+      }
+      document.getElementById('homeArchiveCount').textContent = `${archives.length} fiche${archives.length > 1 ? 's' : ''} archivée${archives.length > 1 ? 's' : ''}`;
+    }
+
+    function enterWorkspace(mode, targetTab) {
+      appMode = mode;
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('workspaceContainer').classList.remove('hidden');
+      document.getElementById('mainNav').classList.remove('hidden');
+
+      if (mode === 'victime') {
+        document.getElementById('modeBadge').textContent = 'Prise en charge';
+        document.getElementById('ageBadgeContainer').classList.remove('hidden');
+        document.getElementById('btnHeaderCloseFiche').classList.remove('hidden');
+        document.getElementById('btnHeaderReset').classList.remove('hidden');
+      } else {
+        document.getElementById('modeBadge').textContent = 'Mode Outils';
+        document.getElementById('ageBadgeContainer').classList.remove('hidden');
+        document.getElementById('btnHeaderCloseFiche').classList.add('hidden');
+        document.getElementById('btnHeaderReset').classList.add('hidden');
+      }
+
+      switchTab(targetTab);
+    }
+
+    function startNewVictime(skipConfirm) {
+      if (!skipConfirm) {
+        const nom = document.getElementById('vicNom').value.trim();
+        const prenom = document.getElementById('vicPrenom').value.trim();
+        const circ = document.getElementById('r1Circonstances').value.trim();
+        if (nom || prenom || circ || state.lesions.length > 0) {
+          if (!confirm('Une fiche est déjà en cours. Voulez-vous l\'effacer pour démarrer une nouvelle victime ?')) {
+            return;
+          }
+        }
+      }
+      clearCurrentFormFields();
+      enterWorkspace('victime', 'bilan');
+    }
+
+    function resumeCurrentVictime() {
+      enterWorkspace('victime', 'bilan');
+    }
+
+    function openStandaloneTool(tabName) {
+      enterWorkspace('outils', tabName);
+    }
+
+    function switchTab(tabName) {
+      ['bilan', 'schema', 'outils', 'rcp', 'synthese', 'historique'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        document.getElementById('btn-' + t).classList.remove('active');
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.getElementById('btn-' + tabName).classList.add('active');
+
+      if (tabName === 'bilan') {
+        bilanReturnOrigin = null;
+        document.getElementById('returnToBilanBar').classList.add('hidden');
+      }
+      if (tabName === 'synthese') generateSummary();
+      if (tabName === 'historique') renderArchives();
+    }
+
+    function goToToolFromBilan(tabName, originElementId, originLabel) {
+      bilanReturnOrigin = { targetId: originElementId, label: originLabel };
+      document.getElementById('returnToBilanLabel').textContent = `Vous venez de : Bilan (${originLabel})`;
+      document.getElementById('returnToBilanBar').classList.remove('hidden');
+      switchTab(tabName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToBilanOrigin() {
+      const origin = bilanReturnOrigin;
+      switchTab('bilan');
+      if (origin && origin.targetId) {
+        setTimeout(() => {
+          const el = document.getElementById(origin.targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-indigo-500');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500'), 1800);
+          }
+        }, 50);
+      }
+    }
+
+    function onNatureChange() {
+      const val = document.getElementById('r1Nature').value;
+      const box = document.getElementById('r1NatureAutreBox');
+      if (val === 'Autre') {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+      saveAndSync();
+    }
+
+    // =========================================================
+    // 4. AGE CATEGORY & DYNAMIC VITAL SIGNS COLORING
+    // =========================================================
+    function onAgeCategoryChange() {
+      const cat = document.getElementById('ageCategory').value;
+      const norm = VITAL_NORMS[cat];
+      document.getElementById('headerAgeBadge').textContent = norm.label.split(' ')[0];
+      document.getElementById('normesLabel').textContent = norm.label;
+
+      document.getElementById('refFR').textContent = `Norme: ${norm.fr[0]}–${norm.fr[1]} /min`;
+      document.getElementById('refSpO2').textContent = `Norme: ≥ ${norm.spo2[0]} %`;
+      document.getElementById('refFC').textContent = `Norme: ${norm.fc[0]}–${norm.fc[1]} bpm`;
+      document.getElementById('refPAS').textContent = `Norme: ${norm.pas[0]}–${norm.pas[1]}`;
+      document.getElementById('refPAD').textContent = `Norme: ${norm.pad[0]}–${norm.pad[1]}`;
+
+      const bodyCat = (cat === 'nouveau_ne') ? 'nourrisson' : cat;
+      setBodyModel(bodyCat);
+
+      const rcpSel = document.getElementById('rcpProtocol');
+      if (rcpSel) {
+        rcpSel.value = cat;
+        updateRcpProtocol();
+      }
+
+      renderWallaceGrid();
+      evaluateVitals();
+      saveAndSync();
+    }
+
+    function applyVitalColor(inputEl, statusEl, value, min, max) {
+      inputEl.classList.remove('vital-normal', 'vital-high', 'vital-low');
+      statusEl.textContent = '';
+      statusEl.className = 'text-[10px] font-bold block mt-1 h-3.5';
+
+      if (value === '' || value === null || isNaN(value)) return 'non_mesure';
+
+      const num = parseFloat(value);
+      if (num < min) {
+        inputEl.classList.add('vital-low');
+        statusEl.textContent = '▼ TROP BAS';
+        statusEl.classList.add('text-blue-700');
+        return 'bas';
+      } else if (num > max) {
+        inputEl.classList.add('vital-high');
+        statusEl.textContent = '▲ TROP ÉLEVÉ';
+        statusEl.classList.add('text-red-700');
+        return 'eleve';
+      } else {
+        inputEl.classList.add('vital-normal');
+        statusEl.textContent = '✓ NORMAL';
+        statusEl.classList.add('text-emerald-700');
+        return 'normal';
+      }
+    }
+
+    function evaluateVitals() {
+      const cat = document.getElementById('ageCategory').value;
+      const norm = VITAL_NORMS[cat];
+
+      applyVitalColor(document.getElementById('valFR'),   document.getElementById('statusFR'),   document.getElementById('valFR').value,   norm.fr[0],   norm.fr[1]);
+      applyVitalColor(document.getElementById('valSpO2'), document.getElementById('statusSpO2'), document.getElementById('valSpO2').value, norm.spo2[0], norm.spo2[1]);
+      applyVitalColor(document.getElementById('valFC'),   document.getElementById('statusFC'),   document.getElementById('valFC').value,   norm.fc[0],   norm.fc[1]);
+      applyVitalColor(document.getElementById('valPAS'),  document.getElementById('statusPAS'),  document.getElementById('valPAS').value,  norm.pas[0],  norm.pas[1]);
+      applyVitalColor(document.getElementById('valPAD'),  document.getElementById('statusPAD'),  document.getElementById('valPAD').value,  norm.pad[0],  norm.pad[1]);
+      applyVitalColor(document.getElementById('valTRC'),  document.getElementById('statusTRC'),  document.getElementById('valTRC').value,  0,            2.9);
+      applyVitalColor(document.getElementById('valTemp'), document.getElementById('statusTemp'), document.getElementById('valTemp').value, 36.5,         37.8);
+      applyVitalColor(document.getElementById('valGly'),  document.getElementById('statusGly'),  document.getElementById('valGly').value,  0.70,         1.26);
+
+      saveAndSync();
+    }
+
+    function syncDouleur(val) {
+      document.getElementById('scoreDouleurVal').textContent = `${val}/10`;
+      saveAndSync();
+    }
+
+    function recordVitalSnapshot() {
+      const now = new Date().toTimeString().slice(0, 5);
+      const fr = document.getElementById('valFR').value || '-';
+      const spo2 = document.getElementById('valSpO2').value || '-';
+      const fc = document.getElementById('valFC').value || '-';
+      const pas = document.getElementById('valPAS').value || '-';
+      const pad = document.getElementById('valPAD').value || '-';
+      const trc = document.getElementById('valTRC').value || '-';
+      const temp = document.getElementById('valTemp').value || '-';
+      const gly = document.getElementById('valGly').value || '-';
+
+      const entry = `[${now}] FV:${fr}/m | SpO2:${spo2}% | FC:${fc} | TA:${pas}/${pad} | TRC:${trc}s | T°:${temp}°C | Gly:${gly}g/L`;
+      state.vitalsHistory.unshift(entry);
+      renderVitalsHistory();
+      saveAndSync();
+    }
+
+    function renderVitalsHistory() {
+      const box = document.getElementById('vitalsHistoryList');
+      if (state.vitalsHistory.length === 0) {
+        box.innerHTML = '<p class="text-slate-400 italic font-sans">Aucun relevé horodaté. Cliquez sur « + Horodater les constantes actuelles ».</p>';
+        return;
+      }
+      box.innerHTML = state.vitalsHistory.map(item => `<div class="bg-white px-2 py-1 rounded border border-slate-200">${item}</div>`).join('');
+    }
+
+    // =========================================================
+    // 5. INTERACTIVE BODY DIAGRAM (FRONT / BACK, 3 MODELS)
+    // =========================================================
+    function setBodyModel(model) {
+      state.bodyModel = model;
+      ['adulte', 'enfant', 'nourrisson'].forEach(m => {
+        const btn = document.getElementById('body-btn-' + m);
+        if (m === model) {
+          btn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-white';
+        } else {
+          btn.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-600';
+        }
+      });
+      renderSilhouettes();
+    }
+
+    function getSilhouetteSVG(model, view) {
+      const isFront = view === 'Avant';
+      const labelLeft = isFront ? 'D' : 'G';
+      const labelRight = isFront ? 'G' : 'D';
+
+      if (model === 'adulte') {
+        return `
+          <circle cx="110" cy="36" r="22" />
+          <rect x="101" y="57" width="18" height="14" rx="4" />
+          <path d="M74,72 L146,72 L140,185 L80,185 Z" />
+          <path d="M74,74 L48,145 L38,205 L51,208 L64,150 L80,92 Z" />
+          <path d="M146,74 L172,145 L182,205 L169,208 L156,150 L140,92 Z" />
+          <path d="M80,185 L107,185 L104,295 L101,395 L84,395 L82,295 Z" />
+          <path d="M113,185 L140,185 L138,295 L136,395 L119,395 L116,295 Z" />
+          <line x1="78" y1="125" x2="142" y2="125" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+          <text x="20" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelLeft}</text>
+          <text x="190" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelRight}</text>
+        `;
+      } else if (model === 'enfant') {
+        return `
+          <circle cx="110" cy="58" r="25" />
+          <rect x="102" y="82" width="16" height="12" rx="4" />
+          <path d="M78,94 L142,94 L137,195 L83,195 Z" />
+          <path d="M78,96 L54,158 L46,208 L58,211 L68,162 L83,112 Z" />
+          <path d="M142,96 L166,158 L174,208 L162,211 L152,162 L137,112 Z" />
+          <path d="M83,195 L107,195 L105,285 L102,368 L86,368 L85,285 Z" />
+          <path d="M113,195 L137,195 L135,285 L134,368 L118,368 L115,285 Z" />
+          <text x="20" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelLeft}</text>
+          <text x="190" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelRight}</text>
+        `;
+      } else {
+        return `
+          <circle cx="110" cy="86" r="30" />
+          <path d="M76,118 Q110,114 144,118 L140,218 Q110,224 80,218 Z" />
+          <path d="M76,122 L48,168 L58,178 L82,138 Z" />
+          <path d="M144,122 L172,168 L162,178 L138,138 Z" />
+          <path d="M82,216 L70,278 L78,325 L94,322 L92,278 L104,218 Z" />
+          <path d="M138,216 L150,278 L142,325 L126,322 L128,278 L116,218 Z" />
+          <text x="20" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelLeft}</text>
+          <text x="190" y="25" font-size="11" fill="#475569" stroke="none" font-weight="bold">${labelRight}</text>
+        `;
+      }
+    }
+
+    function renderSilhouettes() {
+      document.getElementById('silhouetteFront').innerHTML = getSilhouetteSVG(state.bodyModel, 'Avant');
+      document.getElementById('silhouetteBack').innerHTML = getSilhouetteSVG(state.bodyModel, 'Arrière');
+      renderLesionPins();
+    }
+
+    function selectLesionType(type, color, code) {
+      state.selectedLesion = { type, color, code };
+      document.querySelectorAll('.lesion-tool-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900');
+        if (btn.dataset.type === type) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
+        }
+      });
+    }
+
+    function detectBodyZone(x, y, view) {
+      const side = view === 'Avant'
+        ? (x < 100 ? 'Droit(e)' : (x > 120 ? 'Gauche' : 'Médian'))
+        : (x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian'));
+
+      if (y < 75) return `Tête / Face (${view})`;
+      if (y < 95) return `Cou / Nuque (${view})`;
+      if (y < 150) {
+        if (x < 75 || x > 145) return `Bras / Épaule ${side}`;
+        return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
+      }
+      if (y < 200) {
+        if (x < 75 || x > 145) return `Avant-bras / Main ${side}`;
+        return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
+      }
+      if (y < 295) return `Cuisse / Genou ${side} (${view})`;
+      return `Jambe / Cheville / Pied ${side} (${view})`;
+    }
+
+    function handleBodyClick(event, view) {
+      const svg = event.currentTarget;
+      const pt = svg.createSVGPoint();
+      pt.x = event.clientX;
+      pt.y = event.clientY;
+      const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+
+      const x = Math.round(svgP.x);
+      const y = Math.round(svgP.y);
+      const zone = detectBodyZone(x, y, view);
+
+      const newLesion = {
+        id: Date.now() + Math.random(),
+        view,
+        x,
+        y,
+        type: state.selectedLesion.type,
+        color: state.selectedLesion.color,
+        code: state.selectedLesion.code,
+        zone,
+        note: ''
+      };
+
+      state.lesions.push(newLesion);
+      renderLesionPins();
+      renderLesionsList();
+      saveAndSync();
+    }
+
+    function renderLesionPins() {
+      const frontGroup = document.getElementById('pinsFront');
+      const backGroup = document.getElementById('pinsBack');
+      frontGroup.innerHTML = '';
+      backGroup.innerHTML = '';
+
+      state.lesions.forEach((l, idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'lesion-pin');
+        g.setAttribute('transform', `translate(${l.x}, ${l.y})`);
+        g.onclick = (e) => {
+          e.stopPropagation();
+          removeLesion(l.id);
+        };
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', '10');
+        circle.setAttribute('fill', l.color);
+        circle.setAttribute('stroke', '#ffffff');
+        circle.setAttribute('stroke-width', '2');
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dy', '3.5');
+        text.setAttribute('fill', '#ffffff');
+        text.setAttribute('font-size', '10');
+        text.setAttribute('font-weight', 'bold');
+        text.textContent = l.code;
+
+        g.appendChild(circle);
+        g.appendChild(text);
+
+        if (l.view === 'Avant') frontGroup.appendChild(g);
+        else backGroup.appendChild(g);
+      });
+
+      document.getElementById('lesionCountBadge').textContent = state.lesions.length;
+      document.getElementById('lesionListCount').textContent = state.lesions.length;
+
+      const summaryEl = document.getElementById('examinerSummaryText');
+      if (summaryEl) {
+        if (state.lesions.length === 0) {
+          summaryEl.textContent = 'Aucune lésion reportée sur le schéma corporel pour le moment.';
+        } else {
+          summaryEl.textContent = `${state.lesions.length} lésion(s) enregistrée(s) : ` + state.lesions.map(l => `${l.type} (${l.zone})`).join(' ; ');
+        }
+      }
+    }
+
+    function renderLesionsList() {
+      const container = document.getElementById('lesionsListContainer');
+      if (state.lesions.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 italic">Cliquez sur une silhouette pour placer un marqueur lésionnel.</p>';
+        return;
+      }
+
+      container.innerHTML = state.lesions.map((l, i) => `
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background:${l.color}">${l.code}</span>
+              <span class="font-bold text-slate-800">${l.type}</span>
+            </div>
+            <button onclick="removeLesion(${l.id})" class="text-red-500 hover:text-red-700 font-bold text-xs px-1">✕</button>
+          </div>
+          <div class="text-[11px] text-slate-500 mb-1.5">Zone : <strong>${l.zone}</strong></div>
+          <input type="text" value="${l.note}" placeholder="Précision (ex: plaie 4cm propre, saignement arrêté...)" class="w-full rounded border-slate-200 border px-2 py-1 text-xs" oninput="updateLesionNote(${l.id}, this.value)" />
+        </div>
+      `).join('');
+    }
+
+    function updateLesionNote(id, val) {
+      const target = state.lesions.find(l => l.id === id);
+      if (target) {
+        target.note = val;
+        saveAndSync();
+      }
+    }
+
+    function removeLesion(id) {
+      state.lesions = state.lesions.filter(l => l.id !== id);
+      renderLesionPins();
+      renderLesionsList();
+      saveAndSync();
+    }
+
+    function clearLesions() {
+      state.lesions = [];
+      renderLesionPins();
+      renderLesionsList();
+      saveAndSync();
+    }
+
+    // =========================================================
+    // 6. SCORES & CALCULATORS (GLASGOW, WALLACE, O2, GLYCEMIA)
+    // =========================================================
+    function calcGlasgow() {
+      const y = parseInt(document.getElementById('gcsEye').value, 10);
+      const v = parseInt(document.getElementById('gcsVerbal').value, 10);
+      const m = parseInt(document.getElementById('gcsMotor').value, 10);
+      const total = y + v + m;
+      state.glasgow = { y, v, m, total };
+
+      const badge = document.getElementById('glasgowTotalBadge');
+      const sev = document.getElementById('glasgowSeverity');
+      badge.textContent = `${total} / 15`;
+
+      if (total <= 8) {
+        badge.className = 'text-2xl font-black mono px-3 py-1 rounded-xl bg-red-100 text-red-800';
+        sev.textContent = 'Coma grave (≤ 8) — Urgence absolue';
+        sev.className = 'block text-[11px] font-bold text-red-700 mt-1';
+      } else if (total <= 12) {
+        badge.className = 'text-2xl font-black mono px-3 py-1 rounded-xl bg-amber-100 text-amber-800';
+        sev.textContent = 'Altération modérée (9–12)';
+        sev.className = 'block text-[11px] font-bold text-amber-700 mt-1';
+      } else {
+        badge.className = 'text-2xl font-black mono px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800';
+        sev.textContent = total === 15 ? 'Conscience normale' : 'Altération légère (13–14)';
+        sev.className = 'block text-[11px] font-bold text-emerald-700 mt-1';
+      }
+
+      document.getElementById('bilanGlasgowDetail').textContent = `Y${y} + V${v} + M${m}`;
+      document.getElementById('bilanGlasgowBadge').textContent = `${total} / 15`;
+      saveAndSync();
+    }
+
+    function renderWallaceGrid() {
+      const cat = document.getElementById('ageCategory').value;
+      const isPed = (cat === 'enfant' || cat === 'nourrisson' || cat === 'nouveau_ne');
+      const zones = isPed ? WALLACE_DATA.pediatrique : WALLACE_DATA.adulte;
+      document.getElementById('wallaceModeLabel').textContent = isPed ? 'Pédiatrique' : 'Adulte';
+
+      const grid = document.getElementById('wallaceGrid');
+      grid.innerHTML = zones.map(z => {
+        const checked = state.wallaceSelected[z.id] ? 'checked' : '';
+        return `
+          <label class="flex items-center justify-between gap-2 bg-slate-50 hover:bg-orange-50 border border-slate-200 rounded-lg p-2 cursor-pointer">
+            <div class="flex items-center gap-1.5">
+              <input type="checkbox" ${checked} onchange="toggleWallaceZone('${z.id}', ${z.pct}, this.checked)" class="rounded text-orange-600 focus:ring-orange-500" />
+              <span class="font-semibold text-slate-700">${z.label}</span>
+            </div>
+            <span class="mono font-bold text-orange-700">${z.pct}%</span>
+          </label>
+        `;
+      }).join('');
+      calcWallaceTotal();
+    }
+
+    function toggleWallaceZone(id, pct, isChecked) {
+      if (isChecked) state.wallaceSelected[id] = pct;
+      else delete state.wallaceSelected[id];
+      calcWallaceTotal();
+      saveAndSync();
+    }
+
+    function calcWallaceTotal() {
+      const total = Object.values(state.wallaceSelected).reduce((acc, v) => acc + v, 0);
+      state.wallaceTotal = total;
+      document.getElementById('wallaceTotalBadge').textContent = `${total} %`;
+      document.getElementById('bilanWallaceBadge').textContent = `${total} %`;
+      const alertEl = document.getElementById('wallaceAlert');
+      if (total >= 20) {
+        alertEl.textContent = 'Brûlure grave (≥ 20%)';
+        alertEl.className = 'block text-[11px] font-bold text-red-600 mt-1';
+      } else if (total >= 10) {
+        alertEl.textContent = 'Brûlure sérieuse (≥ 10%)';
+        alertEl.className = 'block text-[11px] font-bold text-orange-600 mt-1';
+      } else {
+        alertEl.textContent = 'Surface corporelle';
+        alertEl.className = 'block text-[11px] font-bold text-slate-500 mt-1';
+      }
+    }
+
+    function resetWallace() {
+      state.wallaceSelected = {};
+      renderWallaceGrid();
+      saveAndSync();
+    }
+
+    function calcO2() {
+      const vol = parseFloat(document.getElementById('o2Volume').value) || 0;
+      const pres = parseFloat(document.getElementById('o2Pression').value) || 0;
+      const deb = parseFloat(document.getElementById('o2Debit').value) || 1;
+      const margePct = parseFloat(document.getElementById('o2MargePct').value) || 0;
+
+      const margeBars = pres * (margePct / 100);
+      const usablePres = Math.max(0, pres - margeBars);
+      const totalMinutes = Math.floor((vol * usablePres) / deb);
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+
+      document.getElementById('o2ResultBadge').textContent = `${totalMinutes} min`;
+      document.getElementById('o2HoursBadge').textContent = `soit ${hours}h ${String(mins).padStart(2, '0')}min`;
+      document.getElementById('o2DetailCalc').textContent = `${vol}L × (${pres} − ${margePct}% [${Math.round(margeBars)}b]) / ${deb} = ${totalMinutes} min`;
+    }
+
+    function convertGlyFromGL() {
+      const gl = parseFloat(document.getElementById('convGlyGL').value);
+      if (isNaN(gl)) {
+        document.getElementById('convGlyMmol').value = '';
+        updateGlyBadge(null);
+        return;
+      }
+      const mmol = (gl * 5.55).toFixed(2);
+      document.getElementById('convGlyMmol').value = mmol;
+      updateGlyBadge(gl);
+    }
+
+    function convertGlyFromMmol() {
+      const mmol = parseFloat(document.getElementById('convGlyMmol').value);
+      if (isNaN(mmol)) {
+        document.getElementById('convGlyGL').value = '';
+        updateGlyBadge(null);
+        return;
+      }
+      const gl = (mmol / 5.55).toFixed(2);
+      document.getElementById('convGlyGL').value = gl;
+      updateGlyBadge(parseFloat(gl));
+    }
+
+    function updateGlyBadge(gl) {
+      const badge = document.getElementById('glyStatusBadge');
+      if (gl === null) {
+        badge.textContent = 'En attente';
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600';
+      } else if (gl < 0.70) {
+        badge.textContent = 'HYPOGLYCÉMIE (< 0.70 g/L)';
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-800';
+      } else if (gl > 1.26) {
+        badge.textContent = 'HYPERGLYCÉMIE (> 1.26 g/L)';
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-800';
+      } else {
+        badge.textContent = 'GLYCÉMIE NORMALE';
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      }
+    }
+
+    function applyGlyToBilan() {
+      const gl = document.getElementById('convGlyGL').value;
+      if (!gl) return;
+      document.getElementById('valGly').value = gl;
+      evaluateVitals();
+      if (bilanReturnOrigin) {
+        returnToBilanOrigin();
+      } else {
+        switchTab('bilan');
+      }
+    }
+
+    // =========================================================
+    // 7. CPR MONITOR & METRONOME (WEB AUDIO API)
+    // =========================================================
+    let rcp = {
+      running: false,
+      bpm: 110,
+      protocol: 'adulte',
+      targetComp: 30,
+      breathSeconds: 5,
+      phase: 'compressions', // 'initial_breaths' | 'compressions' | 'breaths'
+      compCount: 0,
+      initialBreathCount: 0,
+      breathCountdown: 5,
+      cycles: 0,
+      shocks: 0,
+      totalSeconds: 0,
+      compSeconds: 0,
+      beatTimer: null,
+      breathTimer: null,
+      clockTimer: null,
+      logs: []
+    };
+
+    let audioCtx = null;
+
+    function playBeep(freq = 880, duration = 0.08, type = 'sine') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* Audio fallback */ }
+    }
+
+    function updateRcpProtocol() {
+      const proto = document.getElementById('rcpProtocol').value;
+      rcp.protocol = proto;
+      rcp.breathSeconds = 5;
+
+      if (proto === 'adulte') {
+        rcp.targetComp = 30;
+        rcp.phase = 'compressions';
+      } else if (proto === 'enfant' || proto === 'nourrisson') {
+        rcp.targetComp = 15;
+        rcp.phase = 'compressions';
+      } else if (proto === 'nouveau_ne') {
+        rcp.targetComp = 3;
+        rcp.phase = 'initial_breaths';
+        rcp.initialBreathCount = 0;
+      }
+
+      rcp.compCount = 0;
+      rcp.breathCountdown = 5;
+      updateRcpVisuals();
+    }
+
+    function updateBpm(val) {
+      rcp.bpm = parseInt(val, 10);
+      document.getElementById('bpmValueLabel').textContent = val;
+      if (rcp.running && rcp.phase === 'compressions') {
+        clearInterval(rcp.beatTimer);
+        startCompressionBeats();
+      }
+    }
+
+    function toggleRcp() {
+      if (rcp.running) {
+        stopRcp();
+      } else {
+        startRcp();
+      }
+    }
+
+    function startRcp() {
+      rcp.running = true;
+      const btn = document.getElementById('btnToggleRcp');
+      btn.textContent = '⏸ PAUSE RCP';
+      btn.className = 'flex-1 bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm transition';
+
+      if (rcp.totalSeconds === 0) {
+        if (rcp.protocol === 'nouveau_ne') {
+          rcp.phase = 'initial_breaths';
+          rcp.initialBreathCount = 0;
+          logDaeEvent('Début RCP Nouveau-né — 40 insufflations sur 1 min');
+        } else {
+          rcp.phase = 'compressions';
+          logDaeEvent(`Début RCP (${rcp.protocol.toUpperCase()} — ${rcp.targetComp}:5s)`);
+        }
+      }
+
+      rcp.clockTimer = setInterval(() => {
+        rcp.totalSeconds++;
+        if (rcp.phase === 'compressions') rcp.compSeconds++;
+        updateRcpTimersUI();
+      }, 1000);
+
+      if (rcp.phase === 'initial_breaths') {
+        startNewbornInitialBreaths();
+      } else if (rcp.phase === 'compressions') {
+        startCompressionBeats();
+      } else {
+        startFiveSecBreathTimer();
+      }
+    }
+
+    function stopRcp() {
+      rcp.running = false;
+      clearInterval(rcp.beatTimer);
+      clearInterval(rcp.breathTimer);
+      clearInterval(rcp.clockTimer);
+      const btn = document.getElementById('btnToggleRcp');
+      btn.textContent = '▶ REPRENDRE RCP';
+      btn.className = 'flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm transition';
+      document.getElementById('rcpPhaseTitle').textContent = 'RCP en pause';
+      document.getElementById('btnSkipInitialBreaths').classList.add('hidden');
+    }
+
+    function startNewbornInitialBreaths() {
+      rcp.phase = 'initial_breaths';
+      updateRcpVisuals();
+      document.getElementById('btnSkipInitialBreaths').classList.remove('hidden');
+
+      rcp.breathTimer = setInterval(() => {
+        rcp.initialBreathCount++;
+        playBeep(520, 0.14, 'triangle');
+
+        const circle = document.getElementById('metronomeCircle');
+        circle.classList.remove('breath-active');
+        void circle.offsetWidth;
+        circle.classList.add('breath-active');
+
+        updateRcpVisuals();
+
+        if (rcp.initialBreathCount >= 40) {
+          clearInterval(rcp.breathTimer);
+          document.getElementById('btnSkipInitialBreaths').classList.add('hidden');
+          logDaeEvent('Fin des 40 insufflations initiales — Passage aux cycles 3 : 5s');
+          rcp.phase = 'compressions';
+          rcp.compCount = 0;
+          startCompressionBeats();
+        }
+      }, 1500);
+    }
+
+    function skipNewbornInitialPhase() {
+      clearInterval(rcp.breathTimer);
+      document.getElementById('btnSkipInitialBreaths').classList.add('hidden');
+      logDaeEvent('Passage manuel aux cycles Nouveau-né 3 : 5s');
+      rcp.phase = 'compressions';
+      rcp.compCount = 0;
+      if (rcp.running) {
+        startCompressionBeats();
+      } else {
+        updateRcpVisuals();
+      }
+    }
+
+    function startCompressionBeats() {
+      rcp.phase = 'compressions';
+      document.getElementById('btnSkipInitialBreaths').classList.add('hidden');
+      const intervalMs = Math.round(60000 / rcp.bpm);
+      updateRcpVisuals();
+
+      rcp.beatTimer = setInterval(() => {
+        rcp.compCount++;
+        playBeep(rcp.compCount === rcp.targetComp ? 1050 : 820, 0.07, 'sine');
+
+        const circle = document.getElementById('metronomeCircle');
+        circle.classList.remove('beat-active');
+        void circle.offsetWidth;
+        circle.classList.add('beat-active');
+
+        updateRcpVisuals();
+
+        if (rcp.compCount >= rcp.targetComp) {
+          clearInterval(rcp.beatTimer);
+          startFiveSecBreathTimer();
+        }
+      }, intervalMs);
+    }
+
+    function startFiveSecBreathTimer() {
+      rcp.phase = 'breaths';
+      rcp.breathCountdown = 5;
+      updateRcpVisuals();
+      playBeep(520, 0.22, 'triangle');
+
+      rcp.breathTimer = setInterval(() => {
+        rcp.breathCountdown--;
+        if (rcp.breathCountdown > 0) {
+          if (rcp.breathCountdown === 3) playBeep(520, 0.22, 'triangle');
+          updateRcpVisuals();
+        } else {
+          clearInterval(rcp.breathTimer);
+          rcp.cycles++;
+          document.getElementById('rcpCycleCount').textContent = rcp.cycles;
+          rcp.compCount = 0;
+          startCompressionBeats();
+        }
+      }, 1000);
+    }
+
+    function updateRcpVisuals() {
+      const circle = document.getElementById('metronomeCircle');
+      const counter = document.getElementById('rcpCounterDisplay');
+      const label = document.getElementById('rcpActionLabel');
+      const phaseTitle = document.getElementById('rcpPhaseTitle');
+
+      if (rcp.phase === 'initial_breaths') {
+        circle.className = 'w-40 h-40 rounded-full bg-sky-600/30 border-4 border-sky-400 flex flex-col items-center justify-center transition-all my-2 px-2 text-center';
+        counter.textContent = `${rcp.initialBreathCount} / 40`;
+        label.textContent = 'INSUFFLATIONS (1 MIN)';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider mt-1 text-sky-300';
+        phaseTitle.textContent = 'Nouveau-né : Ventilation initiale';
+      } else if (rcp.phase === 'compressions') {
+        circle.className = 'w-40 h-40 rounded-full bg-red-600/20 border-4 border-red-500 flex flex-col items-center justify-center transition-all my-2 px-2 text-center';
+        counter.textContent = `${rcp.compCount} / ${rcp.targetComp}`;
+        label.textContent = 'COMPRESSIONS';
+        label.className = 'text-xs font-bold uppercase tracking-wider mt-1 text-red-300';
+        phaseTitle.textContent = rcp.running ? 'Massage cardiaque externe' : 'Prêt à démarrer';
+      } else {
+        circle.className = 'w-40 h-40 rounded-full bg-blue-600/30 border-4 border-blue-400 flex flex-col items-center justify-center transition-all my-2 breath-active px-2 text-center';
+        counter.textContent = `${rcp.breathCountdown} s`;
+        label.textContent = 'INSUFFLATIONS (5s)';
+        label.className = 'text-xs font-bold uppercase tracking-wider mt-1 text-blue-300';
+        phaseTitle.textContent = 'Ventilation (5 secondes)';
+      }
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateRcpTimersUI() {
+      document.getElementById('rcpTotalTime').textContent = formatMMSS(rcp.totalSeconds);
+      document.getElementById('rcpCompTime').textContent = formatMMSS(rcp.compSeconds);
+      const ccf = rcp.totalSeconds > 0 ? Math.round((rcp.compSeconds / rcp.totalSeconds) * 100) : 0;
+      document.getElementById('rcpCcfPercent').textContent = `CCF: ${ccf}%`;
+    }
+
+    function triggerDaeShock() {
+      rcp.shocks++;
+      document.getElementById('daeShockCount').textContent = rcp.shocks;
+      logDaeEvent(`⚡ CHOC DAE N°${rcp.shocks} DÉLIVRÉ — Reprise immédiate RCP`);
+      if (rcp.running) {
+        clearInterval(rcp.beatTimer);
+        clearInterval(rcp.breathTimer);
+        rcp.compCount = 0;
+        startCompressionBeats();
+      }
+    }
+
+    function logDaeEvent(text) {
+      const now = new Date().toTimeString().slice(0, 8);
+      rcp.logs.unshift(`${now} | ${text}`);
+      const box = document.getElementById('rcpEventLog');
+      box.innerHTML = rcp.logs.map(l => `<div>${l}</div>`).join('');
+      saveAndSync();
+    }
+
+    function clearRcpLog() {
+      rcp.logs = [];
+      document.getElementById('rcpEventLog').innerHTML = '<div class="text-slate-500">--:--:-- | Journal effacé...</div>';
+    }
+
+    function resetRcp() {
+      stopRcp();
+      rcp.totalSeconds = 0;
+      rcp.compSeconds = 0;
+      rcp.compCount = 0;
+      rcp.initialBreathCount = 0;
+      rcp.breathCountdown = 5;
+      rcp.cycles = 0;
+      rcp.shocks = 0;
+      updateRcpProtocol();
+      document.getElementById('daeShockCount').textContent = '0';
+      document.getElementById('rcpCycleCount').textContent = '0';
+      document.getElementById('btnToggleRcp').textContent = '▶ DÉMARRER RCP';
+      updateRcpTimersUI();
+      updateRcpVisuals();
+    }
+
+    // =========================================================
+    // 8. STRUCTURED SUMMARY GENERATOR FOR CENTRE 15
+    // =========================================================
+    function formatVitalLine(label, val, unit, statusText) {
+      if (!val) return null;
+      const tag = (statusText && statusText !== '✓ NORMAL') ? ` [${statusText.replace('▼ ', '').replace('▲ ', '')}]` : '';
+      return `${label} ${val}${unit}${tag}`;
+    }
+
+    function generateSummary() {
+      const nom = (document.getElementById('vicNom').value || '').toUpperCase();
+      const prenom = document.getElementById('vicPrenom').value || '';
+      const age = document.getElementById('vicAgeTexte').value || '';
+      const sexe = document.getElementById('vicSexe').value;
+      const cat = VITAL_NORMS[document.getElementById('ageCategory').value].label;
+      const heure = document.getElementById('heureBilan').value || '--:--';
+
+      // 1. IDENTITÉ VICTIME
+      const identiteStr = [nom, prenom, age].filter(Boolean).join(' ') || 'Non renseignée';
+
+      // 2. CIRCONSTANCIEL
+      let nat = document.getElementById('r1Nature').value;
+      if (nat === 'Autre') {
+        const prec = document.getElementById('r1NatureAutre').value.trim();
+        nat = prec ? `Autre : ${prec}` : 'Autre';
+      }
+      const sec = document.getElementById('r1Securite').value || 'Zone sécurisée';
+      const circ = document.getElementById('r1Circonstances').value || 'Non précisées';
+      const renf = document.getElementById('r1Renforts').value;
+
+      // 3. 2E REGARD — UNIQUEMENT SI PRÉSENCE DE SIGNES DE DÉTRESSE VITALE (SINON NÉANT)
+      const hemo = document.getElementById('r2Hemorragie').value;
+      const hemoDet = document.getElementById('r2HemoDetail').value;
+      const va = document.getElementById('r2VA').value;
+      const vaDet = document.getElementById('r2VADetail').value;
+      const consc = document.getElementById('r2Conscience').value;
+      const respDet = document.getElementById('r2RespDetail').value;
+      const rachis = document.getElementById('r2Rachis').value;
+      const rachisDet = document.getElementById('r2RachisDetail').value;
+
+      const r2Detresses = [];
+      if (hemo !== 'Non') {
+        r2Detresses.push(`• Hémorragie externe : ${hemo}${hemoDet ? ' (' + hemoDet + ')' : ''}`);
+      }
+      if (va !== 'Libres') {
+        r2Detresses.push(`• Voies aériennes : ${va}${vaDet ? ' (' + vaDet + ')' : ''}`);
+      }
+      if (!consc.startsWith('E —')) {
+        r2Detresses.push(`• Conscience / Respiration : ${consc}${respDet ? ' (' + respDet + ')' : ''}`);
+      }
+      if (rachis !== 'Non nécessaire') {
+        r2Detresses.push(`• Stabilisation du rachis : ${rachis}${rachisDet ? ' (' + rachisDet + ')' : ''}`);
+      }
+      const r2Output = r2Detresses.length > 0 ? r2Detresses.join('\n') : 'Néant';
+
+      // 4. PQRST + MHTAF
+      const pqrstItems = [
+        document.getElementById('pqrstP').value ? `P: ${document.getElementById('pqrstP').value}` : '',
+        document.getElementById('pqrstQ').value ? `Q: ${document.getElementById('pqrstQ').value}` : '',
+        document.getElementById('pqrstR').value ? `R: ${document.getElementById('pqrstR').value}` : '',
+        document.getElementById('pqrstS').value ? `S: ${document.getElementById('pqrstS').value}` : '',
+        document.getElementById('pqrstT').value ? `T: ${document.getElementById('pqrstT').value}` : ''
+      ].filter(Boolean);
+
+      const mhtafItems = [
+        document.getElementById('mhtafM').value ? `M: ${document.getElementById('mhtafM').value}` : '',
+        document.getElementById('mhtafH').value ? `H: ${document.getElementById('mhtafH').value}` : '',
+        document.getElementById('mhtafT').value ? `T: ${document.getElementById('mhtafT').value}` : '',
+        document.getElementById('mhtafA').value ? `A: ${document.getElementById('mhtafA').value}` : '',
+        document.getElementById('mhtafF').value ? `F: ${document.getElementById('mhtafF').value}` : ''
+      ].filter(Boolean);
+
+      // 5. DONNÉES DES MESURES, O2, LÉSIONS & SCORES
+      const vLines = [
+        formatVitalLine('FV', document.getElementById('valFR').value, '/min', document.getElementById('statusFR').textContent),
+        formatVitalLine('SpO₂', document.getElementById('valSpO2').value, '%', document.getElementById('statusSpO2').textContent),
+        formatVitalLine('FC', document.getElementById('valFC').value, 'bpm', document.getElementById('statusFC').textContent),
+        (document.getElementById('valPAS').value || document.getElementById('valPAD').value)
+          ? `TA ${document.getElementById('valPAS').value || '?'}/${document.getElementById('valPAD').value || '?'} mmHg`
+          : null,
+        formatVitalLine('TRC', document.getElementById('valTRC').value, 's', document.getElementById('statusTRC').textContent),
+        formatVitalLine('Temp', document.getElementById('valTemp').value, '°C', document.getElementById('statusTemp').textContent),
+        formatVitalLine('Glycémie', document.getElementById('valGly').value, 'g/L', document.getElementById('statusGly').textContent)
+      ].filter(Boolean);
+
+      // Oxygène au 3e regard
+      const o2Disp = document.getElementById('r3O2Dispositif').value;
+      const o2Deb = document.getElementById('r3O2Debit').value;
+      const o2H = document.getElementById('r3O2Heure').value;
+      const o2Str = o2Disp !== 'Non'
+        ? `${o2Disp}${o2Deb ? ' à ' + o2Deb + ' L/min' : ''}${o2H ? ' (' + o2H + ')' : ''}`
+        : null;
+
+      // 3e regard anomalies notables
+      const fastList = [];
+      if (document.getElementById('fastFace').checked) fastList.push('Face');
+      if (document.getElementById('fastArm').checked) fastList.push('Arm');
+      if (document.getElementById('fastSpeech').checked) fastList.push('Speech');
+      const fastTime = document.getElementById('fastTime').value;
+
+      const r3Vent = `RAR 15s (${document.getElementById('r3VentRapidite').value}, ${document.getElementById('r3VentAmplitude').value}, ${document.getElementById('r3VentRegularite').value}) | Bruits: ${document.getElementById('r3VentBruits').value} | Cyanose: ${document.getElementById('r3VentCyanose').value}`;
+      const r3Circ = `Pouls 15s (${document.getElementById('r3CircRapidite').value}, ${document.getElementById('r3CircAmplitude').value}, ${document.getElementById('r3CircRegularite').value}) | Peau: ${document.getElementById('r3CircColoration').value}, ${document.getElementById('r3CircPeau').value}`;
+      const r3Neuro = `${document.getElementById('r3NeuroOrientation').value} | ${document.getElementById('r3NeuroPCI').value} | Motricité: ${document.getElementById('r3NeuroMotricite').value} | Pupilles: ${document.getElementById('r3NeuroPupilles').value}${fastList.length ? ' | FAST+: ' + fastList.join('/') + (fastTime ? ' (' + fastTime + ')' : '') : ''}`;
+
+      const lesionsStr = state.lesions.length > 0
+        ? state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; ')
+        : 'Aucune lésion signalée';
+
+      const douleur = document.getElementById('scoreDouleurRange').value;
+      const autreScore = document.getElementById('r4AutreScore').value;
+      const gestes = document.getElementById('r4Gestes').value;
+      const regDec = document.getElementById('regulationDecision').value;
+      const regNote = document.getElementById('regulationNotes').value;
+
+      let lines = [
+        `==================================================`,
+        `TRANSMISSION BILAN SECOURISTE — CENTRE 15 (${heure})`,
+        `==================================================`,
+        ``,
+        `1. IDENTITÉ VICTIME`,
+        `   ${identiteStr} (${sexe} — ${cat})`,
+        ``,
+        `2. BILAN CIRCONSTANCIEL`,
+        `   • Nature : ${nat}`,
+        `   • Circonstances : ${circ}`,
+        `   • Sécurité : ${sec}${renf ? ' | Renforts : ' + renf : ''}`,
+        ``,
+        `3. 2e REGARD — DÉTRESSES VITALES`,
+        `   ${r2Output.replace(/\n/g, '\n   ')}`,
+        ``,
+        `4. INTERROGATOIRE (PQRST & MHTAF)`,
+        `   • PQRST : ${pqrstItems.length ? pqrstItems.join(' | ') : 'Néant'}`,
+        `   • MHTAF : ${mhtafItems.length ? mhtafItems.join(' | ') : 'Néant'}`,
+        ``,
+        `5. MESURES, FONCTIONS VITALES & SCORES`,
+        `   • Paramètres : ${vLines.length ? vLines.join(' | ') : 'Aucune mesure renseignée'}`,
+        `   • Oxygénothérapie : ${o2Str || 'Non'}`,
+        `   • Scores : Glasgow ${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m}) | Douleur EN ${douleur}/10 | Wallace ${state.wallaceTotal}%${autreScore ? ' | ' + autreScore : ''}`,
+        `   • Examen lésionnel : ${lesionsStr}`,
+        `   • 3e Regard (clinique) :`,
+        `     - Ventilatoire : ${r3Vent}`,
+        `     - Circulatoire : ${r3Circ}`,
+        `     - Neurologique : ${r3Neuro}`
+      ];
+
+      if (gestes) {
+        lines.push(`   • Gestes effectués : ${gestes}`);
+      }
+
+      if (rcp.totalSeconds > 0 || rcp.shocks > 0 || rcp.logs.length > 0) {
+        lines.push(``);
+        lines.push(`6. RÉANIMATION CARDIO-PULMONAIRE (RCP / DAE)`);
+        lines.push(`   • Durée RCP : ${formatMMSS(rcp.totalSeconds)} | Compression : ${formatMMSS(rcp.compSeconds)} | Cycles : ${rcp.cycles} | Chocs DAE : ${rcp.shocks}`);
+      }
+
+      lines.push(``);
+      lines.push(`DÉCISION / RÉGULATION : ${regDec}${regNote ? ' (' + regNote + ')' : ''}`);
+      lines.push(`==================================================`);
+
+      document.getElementById('summaryOutput').value = lines.join('\n');
+    }
+
+    function copySummary() {
+      generateSummary();
+      const textarea = document.getElementById('summaryOutput');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      const btn = document.getElementById('btnCopySummary');
+      const old = btn.textContent;
+      btn.textContent = '✓ Copié !';
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    }
+
+    // =========================================================
+    // 9. CLÔTURE DE FICHE & HISTORIQUE BILAN DE FIN DE POSTE
+    // =========================================================
+    function openArchiveModal() {
+      const now = new Date().toTimeString().slice(0, 5);
+      document.getElementById('archiveHeureFin').value = now;
+      document.getElementById('archiveModal').classList.remove('hidden');
+    }
+
+    function closeArchiveModal() {
+      document.getElementById('archiveModal').classList.add('hidden');
+    }
+
+    function confirmArchiveFiche() {
+      generateSummary();
+      const devenir = document.getElementById('archiveDevenir').value;
+      const heureFin = document.getElementById('archiveHeureFin').value || new Date().toTimeString().slice(0, 5);
+      const resetAfter = document.getElementById('archiveResetAfter').checked;
+
+      const nom = (document.getElementById('vicNom').value || '').toUpperCase();
+      const prenom = document.getElementById('vicPrenom').value || '';
+      const age = document.getElementById('vicAgeTexte').value || '';
+      const identite = (nom || prenom) ? `${nom} ${prenom}`.trim() : 'Victime anonyme';
+
+      let nature = document.getElementById('r1Nature').value;
+      if (nature === 'Autre' && document.getElementById('r1NatureAutre').value.trim()) {
+        nature = `Autre : ${document.getElementById('r1NatureAutre').value.trim()}`;
+      }
+
+      const record = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('fr-FR'),
+        heureDebut: document.getElementById('heureBilan').value || '--:--',
+        heureFin,
+        identite,
+        age,
+        sexe: document.getElementById('vicSexe').value,
+        nature,
+        devenir,
+        glasgow: state.glasgow.total,
+        wallace: state.wallaceTotal,
+        lesionsCount: state.lesions.length,
+        synthese: document.getElementById('summaryOutput').value,
+        formSnapshot: captureFormSnapshot()
+      };
+
+      archives.unshift(record);
+      saveArchivesToStorage();
+      closeArchiveModal();
+
+      if (resetAfter) {
+        clearCurrentFormFields();
+      }
+
+      renderArchives();
+      switchTab('historique');
+    }
+
+    function renderArchives() {
+      document.getElementById('archiveCountBadge').textContent = archives.length;
+      document.getElementById('homeArchiveCount').textContent = `${archives.length} fiche${archives.length > 1 ? 's' : ''} archivée${archives.length > 1 ? 's' : ''}`;
+
+      const total = archives.length;
+      const lsp = archives.filter(a => a.devenir.includes('Laissé sur place') || a.devenir.includes('Refus')).length;
+      const evac = archives.filter(a => a.devenir.includes('VSAV')).length;
+      const smur = archives.filter(a => a.devenir.includes('SMUR')).length;
+
+      document.getElementById('statTotalVictimes').textContent = total;
+      document.getElementById('statLSP').textContent = lsp;
+      document.getElementById('statEvac').textContent = evac;
+      document.getElementById('statSMUR').textContent = smur;
+
+      const listBox = document.getElementById('archiveListContainer');
+      if (archives.length === 0) {
+        listBox.innerHTML = '<p class="text-xs text-slate-400 italic bg-slate-50 p-4 rounded-xl border border-slate-200">Aucune fiche clôturée pour le moment. Utilisez « Clôturer fiche » en fin de prise en charge.</p>';
+      } else {
+        listBox.innerHTML = archives.map((a, idx) => `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">#${archives.length - idx}</span>
+                <span class="font-extrabold text-sm text-slate-900">${a.identite}</span>
+                <span class="text-xs text-slate-500">${a.age ? '(' + a.age + ')' : ''}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1">
+                <strong>${a.heureDebut} → ${a.heureFin}</strong> | ${a.nature}
+              </div>
+              <div class="text-[11px] font-bold text-emerald-700 mt-0.5">Devenir : ${a.devenir}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="loadArchivedFiche(${a.id})" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-lg">Recharger</button>
+              <button onclick="deleteArchive(${a.id})" class="text-rose-600 hover:bg-rose-50 text-xs font-bold px-2 py-1.5 rounded-lg">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const today = new Date().toLocaleDateString('fr-FR');
+      let report = [
+        `BILAN DE FIN DE POSTE DE SECOURS — ${today}`,
+        `==================================================`,
+        `Total prises en charge : ${total}`,
+        `- Soins sur place / Refus : ${lsp}`,
+        `- Évacuations VSAV / Ambulance : ${evac}`,
+        `- Prises en charge SMUR : ${smur}`,
+        `==================================================`,
+        `DÉTAIL CHRONOLOGIQUE DES INTERVENTIONS :`,
+        ``
+      ];
+
+      if (archives.length === 0) {
+        report.push(`Aucune intervention clôturée enregistrée.`);
+      } else {
+        archives.slice().reverse().forEach((a, i) => {
+          report.push(`${i + 1}. [${a.heureDebut} - ${a.heureFin}] ${a.identite} (${a.sexe}${a.age ? ', ' + a.age : ''})`);
+          report.push(`   Motif : ${a.nature}`);
+          report.push(`   Scores : GCS ${a.glasgow}/15 | Wallace ${a.wallace}% | Lésions : ${a.lesionsCount}`);
+          report.push(`   Devenir : ${a.devenir}`);
+          report.push(``);
+        });
+      }
+
+      document.getElementById('posteSummaryOutput').value = report.join('\n');
+    }
+
+    function copyPosteReport() {
+      const textarea = document.getElementById('posteSummaryOutput');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      const btn = document.getElementById('btnCopyPoste');
+      const old = btn.textContent;
+      btn.textContent = '✓ Bilan poste copié !';
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    }
+
+    function loadArchivedFiche(id) {
+      const target = archives.find(a => a.id === id);
+      if (!target || !target.formSnapshot) return;
+      if (!confirm(`Recharger la fiche de ${target.identite} dans l'éditeur actif ?`)) return;
+      applyFormSnapshot(target.formSnapshot);
+      enterWorkspace('victime', 'bilan');
+    }
+
+    function deleteArchive(id) {
+      archives = archives.filter(a => a.id !== id);
+      saveArchivesToStorage();
+      renderArchives();
+    }
+
+    function clearArchives() {
+      if (!confirm('Supprimer définitivement toutes les fiches archivées de l\'historique ?')) return;
+      archives = [];
+      saveArchivesToStorage();
+      renderArchives();
+    }
+
+    function saveArchivesToStorage() {
+      try {
+        localStorage.setItem('bilan_pse_archives_v3', JSON.stringify(archives));
+      } catch (e) { /* Ignore */ }
+    }
+
+    function loadArchivesFromStorage() {
+      try {
+        const raw = localStorage.getItem('bilan_pse_archives_v3');
+        if (raw) archives = JSON.parse(raw);
+      } catch (e) { /* Ignore */ }
+    }
+
+    // =========================================================
+    // 10. PERSISTENCE (LOCAL STORAGE) & RESET
+    // =========================================================
+    const FIELD_IDS = [
+      'vicNom', 'vicPrenom', 'vicAgeTexte', 'vicSexe', 'ageCategory', 'heureBilan',
+      'r1Nature', 'r1NatureAutre', 'r1Securite', 'r1Renforts', 'r1Circonstances',
+      'r2Hemorragie', 'r2HemoDetail', 'r2VA', 'r2VADetail', 'r2Conscience', 'r2RespDetail', 'r2Rachis', 'r2RachisDetail',
+      'r3VentRapidite', 'r3VentAmplitude', 'r3VentRegularite', 'r3VentBruits', 'r3VentCyanose',
+      'r3O2Dispositif', 'r3O2Debit', 'r3O2Heure',
+      'r3CircRapidite', 'r3CircAmplitude', 'r3CircRegularite', 'r3CircColoration', 'r3CircPeau',
+      'r3NeuroOrientation', 'r3NeuroPCI', 'r3NeuroMotricite', 'r3NeuroPupilles', 'fastTime',
+      'pqrstP', 'pqrstQ', 'pqrstR', 'pqrstS', 'pqrstT',
+      'mhtafM', 'mhtafH', 'mhtafT', 'mhtafA', 'mhtafF',
+      'r4ExamenNote', 'valFR', 'valSpO2', 'valFC', 'valPAS', 'valPAD', 'valTRC', 'valTemp', 'valGly',
+      'scoreDouleurRange', 'r4AutreScore', 'r4Gestes', 'regulationDecision', 'regulationNotes'
+    ];
+
+    function captureFormSnapshot() {
+      const formData = {};
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) formData[id] = el.value;
+      });
+      formData.fastFace = document.getElementById('fastFace').checked;
+      formData.fastArm = document.getElementById('fastArm').checked;
+      formData.fastSpeech = document.getElementById('fastSpeech').checked;
+      return { formData, state: JSON.parse(JSON.stringify(state)) };
+    }
+
+    function applyFormSnapshot(snap) {
+      if (!snap) return;
+      if (snap.formData) {
+        FIELD_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && snap.formData[id] !== undefined) el.value = snap.formData[id];
+        });
+        document.getElementById('fastFace').checked = !!snap.formData.fastFace;
+        document.getElementById('fastArm').checked = !!snap.formData.fastArm;
+        document.getElementById('fastSpeech').checked = !!snap.formData.fastSpeech;
+      }
+      if (snap.state) {
+        state = Object.assign(state, snap.state);
+      }
+      onNatureChange();
+      onAgeCategoryChange();
+      syncDouleur(document.getElementById('scoreDouleurRange').value);
+      renderLesionPins();
+      renderLesionsList();
+      renderVitalsHistory();
+      renderWallaceGrid();
+      evaluateVitals();
+      generateSummary();
+    }
+
+    function saveAndSync() {
+      try {
+        const payload = captureFormSnapshot();
+        localStorage.setItem('bilan_pse_v3', JSON.stringify(payload));
+      } catch (e) { /* Ignore quota issues */ }
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem('bilan_pse_v3');
+        if (!raw) return;
+        const payload = JSON.parse(raw);
+        applyFormSnapshot(payload);
+      } catch (e) { /* Ignore parse error */ }
+    }
+
+    function clearCurrentFormFields() {
+      localStorage.removeItem('bilan_pse_v3');
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName === 'SELECT') el.selectedIndex = 0;
+        else el.value = '';
+      });
+      document.getElementById('fastFace').checked = false;
+      document.getElementById('fastArm').checked = false;
+      document.getElementById('fastSpeech').checked = false;
+      document.getElementById('scoreDouleurRange').value = 0;
+      syncDouleur(0);
+      document.getElementById('heureBilan').value = new Date().toTimeString().slice(0, 5);
+      state.lesions = [];
+      state.vitalsHistory = [];
+      state.wallaceSelected = {};
+      resetRcp();
+      onNatureChange();
+      onAgeCategoryChange();
+      renderLesionPins();
+      renderLesionsList();
+      renderVitalsHistory();
+      renderWallaceGrid();
+      evaluateVitals();
+      generateSummary();
+    }
+
+    function resetAllData() {
+      if (!confirm('Effacer la fiche en cours et démarrer un nouveau bilan ?')) return;
+      clearCurrentFormFields();
+    }
+  </script>
+</body>
+</html>
