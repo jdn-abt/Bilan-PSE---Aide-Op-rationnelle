@@ -702,71 +702,128 @@
               <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="text-slate-800">Adulte</strong></span>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              <!-- FV (1 min) -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">FV <span class="text-sky-700 font-extrabold">(FARS)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1" id="refFR">Norme: 12–20 /min</span>
-                <input type="number" id="valFR" placeholder="/min" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFR" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+              <!-- CARTOUCHE FR (FRÉQUENCE RESPIRATOIRE + AMPLITUDE + RÉGULARITÉ) -->
+              <div class="bg-sky-50/60 p-3 rounded-xl border border-sky-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-extrabold text-sky-950">FR <span class="text-sky-700">(Fréquence Respiratoire)</span></label>
+                  <span class="text-[10px] text-slate-500 font-semibold" id="refFR">Norme: 12–20 /min</span>
+                </div>
+                <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                <span id="statusFR" class="text-[10px] font-bold block h-3.5"></span>
+                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-sky-200/80">
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
+                    <select id="mesFrAmplitude" class="w-full rounded border-slate-300 border px-1.5 py-1 text-[11px] bg-white" onchange="saveAndSync()">
+                      <option value="Normale">Normale</option>
+                      <option value="Superficielle">Superficielle</option>
+                      <option value="Ample">Ample</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Régularité</span>
+                    <select id="mesFrRegularite" class="w-full rounded border-slate-300 border px-1.5 py-1 text-[11px] bg-white" onchange="saveAndSync()">
+                      <option value="Régulière">Régulière</option>
+                      <option value="Irrégulière">Irrégulière</option>
+                      <option value="Pauses">Pauses</option>
+                    </select>
+                  </div>
+                </div>
               </div>
 
-              <!-- SpO2 -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">SpO₂ <span class="text-sky-700 font-extrabold">(FARS)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1" id="refSpO2">Norme: ≥ 94 %</span>
-                <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusSpO2" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              <!-- CARTOUCHE FC (FRÉQUENCE CARDIAQUE + AMPLITUDE + RÉGULARITÉ) -->
+              <div class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-extrabold text-rose-950">FC <span class="text-rose-700">(Fréquence Cardiaque)</span></label>
+                  <span class="text-[10px] text-slate-500 font-semibold" id="refFC">Norme: 60–100 bpm</span>
+                </div>
+                <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                <span id="statusFC" class="text-[10px] font-bold block h-3.5"></span>
+                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-rose-200/80">
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Amplitude</span>
+                    <select id="mesFcAmplitude" class="w-full rounded border-slate-300 border px-1.5 py-1 text-[11px] bg-white" onchange="saveAndSync()">
+                      <option value="Bien frappé">Bien frappé</option>
+                      <option value="Filant / Faible">Filant / Faible</option>
+                      <option value="Bondissant">Bondissant</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Régularité</span>
+                    <select id="mesFcRegularite" class="w-full rounded border-slate-300 border px-1.5 py-1 text-[11px] bg-white" onchange="saveAndSync()">
+                      <option value="Régulier">Régulier</option>
+                      <option value="Irrégulier">Irrégulier</option>
+                    </select>
+                  </div>
+                </div>
               </div>
 
-              <!-- FC (1 min) -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">FC <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1" id="refFC">Norme: 60–100 bpm</span>
-                <input type="number" id="valFC" placeholder="bpm" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusFC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              <!-- CARTOUCHE TENSION ARTÉRIELLE (PAS & PAD REGROUPÉS) -->
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-extrabold text-slate-800">Tension Artérielle (TA)</label>
+                  <span class="text-[10px] text-slate-500 font-semibold" id="refTA">Sys 100–140 / Dia 60–90</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Systolique (PAS)</span>
+                    <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                    <span id="statusPAS" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Diastolique (PAD)</span>
+                    <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                    <span id="statusPAD" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                  </div>
+                </div>
               </div>
 
-              <!-- PAS -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">TA Sys <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1" id="refPAS">Norme: 100–140</span>
-                <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusPAS" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              <!-- CARTOUCHE SPO2 & TRC -->
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs font-extrabold text-slate-800">SpO₂</label>
+                    <span class="text-[10px] text-slate-500 block mb-0.5" id="refSpO2">Norme: ≥ 94 %</span>
+                    <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                    <span id="statusSpO2" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-slate-800">TRC</label>
+                    <span class="text-[10px] text-slate-500 block mb-0.5">Norme: &lt; 3 sec</span>
+                    <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                    <span id="statusTRC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+                  </div>
+                </div>
               </div>
 
-              <!-- PAD -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">TA Dia <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1" id="refPAD">Norme: 60–90</span>
-                <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusPAD" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+            </div>
+
+            <!-- LIGNE COMPLÉMENTAIRE : TEMPÉRATURE & GLYCÉMIE (OPTIONNEL) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                <div class="flex-1">
+                  <label class="block text-xs font-extrabold text-slate-800">Température</label>
+                  <span class="text-[10px] text-slate-500 block">Norme: 36.5–37.8°C</span>
+                </div>
+                <div class="w-32">
+                  <input type="number" step="0.1" id="valTemp" placeholder="°C" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                  <span id="statusTemp" class="text-[10px] font-bold block mt-0.5 h-3.5"></span>
+                </div>
               </div>
 
-              <!-- TRC -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">TRC <span class="text-rose-700 font-extrabold">(FARTT)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1">Norme: &lt; 3 sec</span>
-                <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusTRC" class="text-[10px] font-bold block mt-1 h-3.5"></span>
-              </div>
-
-              <!-- Température -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">Température</label>
-                <span class="text-[10px] text-slate-500 block mb-1">Norme: 36.5–37.8°C</span>
-                <input type="number" step="0.1" id="valTemp" placeholder="°C" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusTemp" class="text-[10px] font-bold block mt-1 h-3.5"></span>
-              </div>
-
-              <!-- Glycémie (optionnel) -->
-              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700">Glycémie <span class="text-[10px] font-normal text-slate-500">(opt.)</span></label>
-                <span class="text-[10px] text-slate-500 block mb-1">Norme: 0.70–1.26 g/L</span>
-                <input type="number" step="0.01" id="valGly" placeholder="g/L" class="w-full rounded border-slate-300 border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
-                <span id="statusGly" class="text-[10px] font-bold block mt-1 h-3.5"></span>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                <div class="flex-1">
+                  <label class="block text-xs font-extrabold text-slate-800">Glycémie <span class="text-[10px] font-normal text-slate-500">(optionnel)</span></label>
+                  <span class="text-[10px] text-slate-500 block">Norme: 0.70–1.26 g/L</span>
+                </div>
+                <div class="w-32">
+                  <input type="number" step="0.01" id="valGly" placeholder="g/L" class="w-full rounded border-slate-300 border px-2.5 py-1.5 text-sm mono bg-white" oninput="evaluateVitals()" />
+                  <span id="statusGly" class="text-[10px] font-bold block mt-0.5 h-3.5"></span>
+                </div>
               </div>
             </div>
+
           </div>
 
           <!-- PHASE 4 DU 4E REGARD : SCORER -->
@@ -839,6 +896,15 @@
               </div>
             </div>
           </div>
+
+          <!-- BOUTON ACCÈS DIRECT BILAN CENTRE 15 EN BAS DE FICHE -->
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">Le message structuré est généré automatiquement à partir des 4 regards.</span>
+            <button onclick="goToSyntheseFromBilan()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+              <span>📋 Accéder au Bilan Centre 15</span>
+              <span>→</span>
+            </button>
+          </div>
         </div>
 
       </section>
@@ -891,11 +957,11 @@
 
           <!-- BODY DIAGRAMS (FRONT & BACK) + LIST -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <!-- FRONT VIEW (FACE : DROITE VICTIME À GAUCHE ÉCRAN, GAUCHE VICTIME À DROITE ÉCRAN) -->
+            <!-- FRONT VIEW (FACE : GAUCHE VICTIME À GAUCHE ÉCRAN, DROITE VICTIME À DROITE ÉCRAN) -->
             <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Vue Avant (Face)</span>
-                <span class="text-[11px] font-bold text-slate-600">DROITE ◄ ► GAUCHE</span>
+                <span class="text-[11px] font-bold text-slate-600">GAUCHE ◄ ► DROITE</span>
               </div>
               <svg id="svgFront" viewBox="0 0 220 420" class="w-full max-w-[240px] h-auto cursor-crosshair select-none bg-white rounded-lg border border-slate-200 shadow-inner" onclick="handleBodyClick(event, 'Avant')">
                 <g id="silhouetteFront" fill="#e2e8f0" stroke="#64748b" stroke-width="2"></g>
@@ -903,11 +969,11 @@
               </svg>
             </div>
 
-            <!-- BACK VIEW (DOS : GAUCHE VICTIME À GAUCHE ÉCRAN, DROITE VICTIME À DROITE ÉCRAN) -->
+            <!-- BACK VIEW (DOS : DROITE VICTIME À GAUCHE ÉCRAN, GAUCHE VICTIME À DROITE ÉCRAN) -->
             <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Vue Arrière (Dos)</span>
-                <span class="text-[11px] font-bold text-slate-600">GAUCHE ◄ ► DROITE</span>
+                <span class="text-[11px] font-bold text-slate-600">DROITE ◄ ► GAUCHE</span>
               </div>
               <svg id="svgBack" viewBox="0 0 220 420" class="w-full max-w-[240px] h-auto cursor-crosshair select-none bg-white rounded-lg border border-slate-200 shadow-inner" onclick="handleBodyClick(event, 'Arrière')">
                 <g id="silhouetteBack" fill="#e2e8f0" stroke="#64748b" stroke-width="2"></g>
@@ -1227,7 +1293,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2">
-              <textarea id="summaryOutput" rows="24" class="w-full rounded-xl border-slate-300 border bg-slate-50 p-4 mono text-xs sm:text-sm text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-500" readonly></textarea>
+              <textarea id="summaryOutput" rows="22" class="w-full rounded-xl border-slate-300 border bg-slate-50 p-4 mono text-xs sm:text-sm text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-500" readonly></textarea>
             </div>
 
             <div class="space-y-4 no-print">
@@ -1518,6 +1584,12 @@
       if (tabName === 'historique') renderArchives();
     }
 
+    function goToSyntheseFromBilan() {
+      generateSummary();
+      switchTab('synthese');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function goToToolFromBilan(tabName, originElementId, originLabel) {
       bilanReturnOrigin = { targetId: originElementId, label: originLabel };
       document.getElementById('returnToBilanLabel').textContent = `Vous venez de : Bilan (${originLabel})`;
@@ -1564,8 +1636,7 @@
       document.getElementById('refFR').textContent = `Norme: ${norm.fr[0]}–${norm.fr[1]} /min`;
       document.getElementById('refSpO2').textContent = `Norme: ≥ ${norm.spo2[0]} %`;
       document.getElementById('refFC').textContent = `Norme: ${norm.fc[0]}–${norm.fc[1]} bpm`;
-      document.getElementById('refPAS').textContent = `Norme: ${norm.pas[0]}–${norm.pas[1]}`;
-      document.getElementById('refPAD').textContent = `Norme: ${norm.pad[0]}–${norm.pad[1]}`;
+      document.getElementById('refTA').textContent = `Sys ${norm.pas[0]}–${norm.pas[1]} / Dia ${norm.pad[0]}–${norm.pad[1]}`;
 
       const bodyCat = (cat === 'nouveau_ne') ? 'nourrisson' : cat;
       setBodyModel(bodyCat);
@@ -1631,15 +1702,19 @@
     function recordVitalSnapshot() {
       const now = new Date().toTimeString().slice(0, 5);
       const fr = document.getElementById('valFR').value || '-';
+      const frAmp = document.getElementById('mesFrAmplitude').value;
+      const frReg = document.getElementById('mesFrRegularite').value;
       const spo2 = document.getElementById('valSpO2').value || '-';
       const fc = document.getElementById('valFC').value || '-';
+      const fcAmp = document.getElementById('mesFcAmplitude').value;
+      const fcReg = document.getElementById('mesFcRegularite').value;
       const pas = document.getElementById('valPAS').value || '-';
       const pad = document.getElementById('valPAD').value || '-';
       const trc = document.getElementById('valTRC').value || '-';
       const temp = document.getElementById('valTemp').value || '-';
       const gly = document.getElementById('valGly').value || '-';
 
-      const entry = `[${now}] FV:${fr}/m | SpO2:${spo2}% | FC:${fc} | TA:${pas}/${pad} | TRC:${trc}s | T°:${temp}°C | Gly:${gly}g/L`;
+      const entry = `[${now}] FR:${fr}/m (${frAmp},${frReg}) | SpO2:${spo2}% | FC:${fc} (${fcAmp},${fcReg}) | TA:${pas}/${pad} | TRC:${trc}s | T°:${temp}°C | Gly:${gly}g/L`;
       state.vitalsHistory.unshift(entry);
       renderVitalsHistory();
       saveAndSync();
@@ -1670,10 +1745,12 @@
       renderSilhouettes();
     }
 
+    // Face avant : gauche victime à gauche de l'écran (G), droite victime à droite de l'écran (D)
+    // Face arrière : droite victime à gauche de l'écran (D), gauche victime à droite de l'écran (G)
     function getSilhouetteSVG(model, view) {
       const isFront = view === 'Avant';
-      const labelLeft = isFront ? 'D' : 'G';
-      const labelRight = isFront ? 'G' : 'D';
+      const labelLeft = isFront ? 'G' : 'D';
+      const labelRight = isFront ? 'D' : 'G';
 
       if (model === 'adulte') {
         return `
@@ -1732,8 +1809,8 @@
 
     function detectBodyZone(x, y, view) {
       const side = view === 'Avant'
-        ? (x < 100 ? 'Droit(e)' : (x > 120 ? 'Gauche' : 'Médian'))
-        : (x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian'));
+        ? (x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian'))
+        : (x < 100 ? 'Droit(e)' : (x > 120 ? 'Gauche' : 'Médian'));
 
       if (y < 75) return `Tête / Face (${view})`;
       if (y < 95) return `Cou / Nuque (${view})`;
@@ -1784,7 +1861,7 @@
       frontGroup.innerHTML = '';
       backGroup.innerHTML = '';
 
-      state.lesions.forEach((l, idx) => {
+      state.lesions.forEach((l) => {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('class', 'lesion-pin');
         g.setAttribute('transform', `translate(${l.x}, ${l.y})`);
@@ -1834,7 +1911,7 @@
         return;
       }
 
-      container.innerHTML = state.lesions.map((l, i) => `
+      container.innerHTML = state.lesions.map((l) => `
         <div class="bg-white border border-slate-200 rounded-lg p-2.5 shadow-sm">
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-1.5">
@@ -2036,7 +2113,7 @@
       protocol: 'adulte',
       targetComp: 30,
       breathSeconds: 5,
-      phase: 'compressions', // 'initial_breaths' | 'compressions' | 'breaths'
+      phase: 'compressions',
       compCount: 0,
       initialBreathCount: 0,
       breathCountdown: 5,
@@ -2322,34 +2399,32 @@
     // =========================================================
     // 8. STRUCTURED SUMMARY GENERATOR FOR CENTRE 15
     // =========================================================
-    function formatVitalLine(label, val, unit, statusText) {
+    function formatAbnormalVital(label, val, unit, statusText, extra = '') {
       if (!val) return null;
-      const tag = (statusText && statusText !== '✓ NORMAL') ? ` [${statusText.replace('▼ ', '').replace('▲ ', '')}]` : '';
-      return `${label} ${val}${unit}${tag}`;
+      const isAbnormal = statusText && statusText !== '✓ NORMAL';
+      const tag = isAbnormal ? ` [${statusText.replace('▼ ', '').replace('▲ ', '')}]` : '';
+      return `${label} ${val}${unit}${extra ? ' (' + extra + ')' : ''}${tag}`;
     }
 
     function generateSummary() {
       const nom = (document.getElementById('vicNom').value || '').toUpperCase();
       const prenom = document.getElementById('vicPrenom').value || '';
       const age = document.getElementById('vicAgeTexte').value || '';
-      const sexe = document.getElementById('vicSexe').value;
-      const cat = VITAL_NORMS[document.getElementById('ageCategory').value].label;
-      const heure = document.getElementById('heureBilan').value || '--:--';
 
-      // 1. IDENTITÉ VICTIME
-      const identiteStr = [nom, prenom, age].filter(Boolean).join(' ') || 'Non renseignée';
+      // 1. Identité victime : Nom, Prénom, Âge.
+      const identiteStr = [nom, prenom, age].filter(Boolean).join(', ') || 'Non renseignée';
 
-      // 2. CIRCONSTANCIEL
+      // 2. Bilan circonstanciel : Nature, sécurité et mécanisme.
       let nat = document.getElementById('r1Nature').value;
       if (nat === 'Autre') {
         const prec = document.getElementById('r1NatureAutre').value.trim();
         nat = prec ? `Autre : ${prec}` : 'Autre';
       }
-      const sec = document.getElementById('r1Securite').value || 'Zone sécurisée';
-      const circ = document.getElementById('r1Circonstances').value || 'Non précisées';
+      const sec = document.getElementById('r1Securite').value || 'Sécurité non précisée';
+      const circ = document.getElementById('r1Circonstances').value || 'Mécanisme non précisé';
       const renf = document.getElementById('r1Renforts').value;
 
-      // 3. 2E REGARD — UNIQUEMENT SI PRÉSENCE DE SIGNES DE DÉTRESSE VITALE (SINON NÉANT)
+      // 3. 2e Regard : Détresses vitales uniquement (ou Néant).
       const hemo = document.getElementById('r2Hemorragie').value;
       const hemoDet = document.getElementById('r2HemoDetail').value;
       const va = document.getElementById('r2VA').value;
@@ -2361,20 +2436,20 @@
 
       const r2Detresses = [];
       if (hemo !== 'Non') {
-        r2Detresses.push(`• Hémorragie externe : ${hemo}${hemoDet ? ' (' + hemoDet + ')' : ''}`);
+        r2Detresses.push(`Hémorragie externe : ${hemo}${hemoDet ? ' (' + hemoDet + ')' : ''}`);
       }
       if (va !== 'Libres') {
-        r2Detresses.push(`• Voies aériennes : ${va}${vaDet ? ' (' + vaDet + ')' : ''}`);
+        r2Detresses.push(`Voies aériennes : ${va}${vaDet ? ' (' + vaDet + ')' : ''}`);
       }
       if (!consc.startsWith('E —')) {
-        r2Detresses.push(`• Conscience / Respiration : ${consc}${respDet ? ' (' + respDet + ')' : ''}`);
+        r2Detresses.push(`Conscience / Respiration : ${consc}${respDet ? ' (' + respDet + ')' : ''}`);
       }
       if (rachis !== 'Non nécessaire') {
-        r2Detresses.push(`• Stabilisation du rachis : ${rachis}${rachisDet ? ' (' + rachisDet + ')' : ''}`);
+        r2Detresses.push(`Rachis : ${rachis}${rachisDet ? ' (' + rachisDet + ')' : ''}`);
       }
-      const r2Output = r2Detresses.length > 0 ? r2Detresses.join('\n') : 'Néant';
+      const r2Output = r2Detresses.length > 0 ? r2Detresses.join(' ; ') : 'Néant';
 
-      // 4. PQRST + MHTAF
+      // 4. Interrogatoire : PQRST & MHTAF.
       const pqrstItems = [
         document.getElementById('pqrstP').value ? `P: ${document.getElementById('pqrstP').value}` : '',
         document.getElementById('pqrstQ').value ? `Q: ${document.getElementById('pqrstQ').value}` : '',
@@ -2391,92 +2466,75 @@
         document.getElementById('mhtafF').value ? `F: ${document.getElementById('mhtafF').value}` : ''
       ].filter(Boolean);
 
-      // 5. DONNÉES DES MESURES, O2, LÉSIONS & SCORES
-      const vLines = [
-        formatVitalLine('FV', document.getElementById('valFR').value, '/min', document.getElementById('statusFR').textContent),
-        formatVitalLine('SpO₂', document.getElementById('valSpO2').value, '%', document.getElementById('statusSpO2').textContent),
-        formatVitalLine('FC', document.getElementById('valFC').value, 'bpm', document.getElementById('statusFC').textContent),
-        (document.getElementById('valPAS').value || document.getElementById('valPAD').value)
-          ? `TA ${document.getElementById('valPAS').value || '?'}/${document.getElementById('valPAD').value || '?'} mmHg`
-          : null,
-        formatVitalLine('TRC', document.getElementById('valTRC').value, 's', document.getElementById('statusTRC').textContent),
-        formatVitalLine('Temp', document.getElementById('valTemp').value, '°C', document.getElementById('statusTemp').textContent),
-        formatVitalLine('Glycémie', document.getElementById('valGly').value, 'g/L', document.getElementById('statusGly').textContent)
-      ].filter(Boolean);
+      // 5. Mesures & Scores : Constantes anormales signalées, O2, lésions et scores.
+      const frVal = document.getElementById('valFR').value;
+      const frSt = document.getElementById('statusFR').textContent;
+      const frExtra = `${document.getElementById('mesFrAmplitude').value}, ${document.getElementById('mesFrRegularite').value}`;
 
-      // Oxygène au 3e regard
+      const fcVal = document.getElementById('valFC').value;
+      const fcSt = document.getElementById('statusFC').textContent;
+      const fcExtra = `${document.getElementById('mesFcAmplitude').value}, ${document.getElementById('mesFcRegularite').value}`;
+
+      const pasVal = document.getElementById('valPAS').value;
+      const padVal = document.getElementById('valPAD').value;
+      const pasSt = document.getElementById('statusPAS').textContent;
+      const padSt = document.getElementById('statusPAD').textContent;
+
+      const abnormalConstantes = [];
+      const frLine = formatAbnormalVital('FR', frVal, '/min', frSt, frExtra);
+      if (frLine) abnormalConstantes.push(frLine);
+
+      const spo2Line = formatAbnormalVital('SpO₂', document.getElementById('valSpO2').value, '%', document.getElementById('statusSpO2').textContent);
+      if (spo2Line) abnormalConstantes.push(spo2Line);
+
+      const fcLine = formatAbnormalVital('FC', fcVal, 'bpm', fcSt, fcExtra);
+      if (fcLine) abnormalConstantes.push(fcLine);
+
+      if (pasVal || padVal) {
+        const taAbn = [pasSt, padSt].filter(s => s && s !== '✓ NORMAL').map(s => s.replace('▼ ', '').replace('▲ ', ''));
+        abnormalConstantes.push(`TA ${pasVal || '?'}/${padVal || '?'} mmHg${taAbn.length ? ' [' + taAbn.join(' / ') + ']' : ''}`);
+      }
+
+      const trcLine = formatAbnormalVital('TRC', document.getElementById('valTRC').value, 's', document.getElementById('statusTRC').textContent);
+      if (trcLine) abnormalConstantes.push(trcLine);
+
+      const tempLine = formatAbnormalVital('T°', document.getElementById('valTemp').value, '°C', document.getElementById('statusTemp').textContent);
+      if (tempLine) abnormalConstantes.push(tempLine);
+
+      const glyLine = formatAbnormalVital('Glycémie', document.getElementById('valGly').value, 'g/L', document.getElementById('statusGly').textContent);
+      if (glyLine) abnormalConstantes.push(glyLine);
+
       const o2Disp = document.getElementById('r3O2Dispositif').value;
       const o2Deb = document.getElementById('r3O2Debit').value;
       const o2H = document.getElementById('r3O2Heure').value;
       const o2Str = o2Disp !== 'Non'
         ? `${o2Disp}${o2Deb ? ' à ' + o2Deb + ' L/min' : ''}${o2H ? ' (' + o2H + ')' : ''}`
-        : null;
-
-      // 3e regard anomalies notables
-      const fastList = [];
-      if (document.getElementById('fastFace').checked) fastList.push('Face');
-      if (document.getElementById('fastArm').checked) fastList.push('Arm');
-      if (document.getElementById('fastSpeech').checked) fastList.push('Speech');
-      const fastTime = document.getElementById('fastTime').value;
-
-      const r3Vent = `RAR 15s (${document.getElementById('r3VentRapidite').value}, ${document.getElementById('r3VentAmplitude').value}, ${document.getElementById('r3VentRegularite').value}) | Bruits: ${document.getElementById('r3VentBruits').value} | Cyanose: ${document.getElementById('r3VentCyanose').value}`;
-      const r3Circ = `Pouls 15s (${document.getElementById('r3CircRapidite').value}, ${document.getElementById('r3CircAmplitude').value}, ${document.getElementById('r3CircRegularite').value}) | Peau: ${document.getElementById('r3CircColoration').value}, ${document.getElementById('r3CircPeau').value}`;
-      const r3Neuro = `${document.getElementById('r3NeuroOrientation').value} | ${document.getElementById('r3NeuroPCI').value} | Motricité: ${document.getElementById('r3NeuroMotricite').value} | Pupilles: ${document.getElementById('r3NeuroPupilles').value}${fastList.length ? ' | FAST+: ' + fastList.join('/') + (fastTime ? ' (' + fastTime + ')' : '') : ''}`;
+        : 'Non';
 
       const lesionsStr = state.lesions.length > 0
         ? state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; ')
-        : 'Aucune lésion signalée';
+        : 'Aucune lésion';
 
       const douleur = document.getElementById('scoreDouleurRange').value;
       const autreScore = document.getElementById('r4AutreScore').value;
-      const gestes = document.getElementById('r4Gestes').value;
+      const scoresStr = `Glasgow ${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m}), Douleur EN ${douleur}/10, Wallace ${state.wallaceTotal}%${autreScore ? ', ' + autreScore : ''}`;
+
       const regDec = document.getElementById('regulationDecision').value;
       const regNote = document.getElementById('regulationNotes').value;
 
-      let lines = [
-        `==================================================`,
-        `TRANSMISSION BILAN SECOURISTE — CENTRE 15 (${heure})`,
-        `==================================================`,
+      const lines = [
+        `1. Identité victime : ${identiteStr}.`,
         ``,
-        `1. IDENTITÉ VICTIME`,
-        `   ${identiteStr} (${sexe} — ${cat})`,
+        `2. Bilan circonstanciel : ${nat} ; Sécurité : ${sec}${renf ? ' (Renforts : ' + renf + ')' : ''} ; Mécanisme : ${circ}.`,
         ``,
-        `2. BILAN CIRCONSTANCIEL`,
-        `   • Nature : ${nat}`,
-        `   • Circonstances : ${circ}`,
-        `   • Sécurité : ${sec}${renf ? ' | Renforts : ' + renf : ''}`,
+        `3. 2e Regard : ${r2Output}.`,
         ``,
-        `3. 2e REGARD — DÉTRESSES VITALES`,
-        `   ${r2Output.replace(/\n/g, '\n   ')}`,
+        `4. Interrogatoire : PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`,
         ``,
-        `4. INTERROGATOIRE (PQRST & MHTAF)`,
-        `   • PQRST : ${pqrstItems.length ? pqrstItems.join(' | ') : 'Néant'}`,
-        `   • MHTAF : ${mhtafItems.length ? mhtafItems.join(' | ') : 'Néant'}`,
+        `5. Mesures & Scores : Constantes [${abnormalConstantes.length ? abnormalConstantes.join(' ; ') : 'Non renseignées'}] ; O₂ : ${o2Str} ; Lésions : ${lesionsStr} ; Scores : ${scoresStr}.`,
         ``,
-        `5. MESURES, FONCTIONS VITALES & SCORES`,
-        `   • Paramètres : ${vLines.length ? vLines.join(' | ') : 'Aucune mesure renseignée'}`,
-        `   • Oxygénothérapie : ${o2Str || 'Non'}`,
-        `   • Scores : Glasgow ${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m}) | Douleur EN ${douleur}/10 | Wallace ${state.wallaceTotal}%${autreScore ? ' | ' + autreScore : ''}`,
-        `   • Examen lésionnel : ${lesionsStr}`,
-        `   • 3e Regard (clinique) :`,
-        `     - Ventilatoire : ${r3Vent}`,
-        `     - Circulatoire : ${r3Circ}`,
-        `     - Neurologique : ${r3Neuro}`
+        `Décision / Régulation : ${regDec}${regNote ? ' (' + regNote + ')' : ''}`
       ];
-
-      if (gestes) {
-        lines.push(`   • Gestes effectués : ${gestes}`);
-      }
-
-      if (rcp.totalSeconds > 0 || rcp.shocks > 0 || rcp.logs.length > 0) {
-        lines.push(``);
-        lines.push(`6. RÉANIMATION CARDIO-PULMONAIRE (RCP / DAE)`);
-        lines.push(`   • Durée RCP : ${formatMMSS(rcp.totalSeconds)} | Compression : ${formatMMSS(rcp.compSeconds)} | Cycles : ${rcp.cycles} | Chocs DAE : ${rcp.shocks}`);
-      }
-
-      lines.push(``);
-      lines.push(`DÉCISION / RÉGULATION : ${regDec}${regNote ? ' (' + regNote + ')' : ''}`);
-      lines.push(`==================================================`);
 
       document.getElementById('summaryOutput').value = lines.join('\n');
     }
@@ -2650,13 +2708,13 @@
 
     function saveArchivesToStorage() {
       try {
-        localStorage.setItem('bilan_pse_archives_v3', JSON.stringify(archives));
+        localStorage.setItem('bilan_pse_archives_v4', JSON.stringify(archives));
       } catch (e) { /* Ignore */ }
     }
 
     function loadArchivesFromStorage() {
       try {
-        const raw = localStorage.getItem('bilan_pse_archives_v3');
+        const raw = localStorage.getItem('bilan_pse_archives_v4');
         if (raw) archives = JSON.parse(raw);
       } catch (e) { /* Ignore */ }
     }
@@ -2674,7 +2732,10 @@
       'r3NeuroOrientation', 'r3NeuroPCI', 'r3NeuroMotricite', 'r3NeuroPupilles', 'fastTime',
       'pqrstP', 'pqrstQ', 'pqrstR', 'pqrstS', 'pqrstT',
       'mhtafM', 'mhtafH', 'mhtafT', 'mhtafA', 'mhtafF',
-      'r4ExamenNote', 'valFR', 'valSpO2', 'valFC', 'valPAS', 'valPAD', 'valTRC', 'valTemp', 'valGly',
+      'r4ExamenNote',
+      'valFR', 'mesFrAmplitude', 'mesFrRegularite',
+      'valFC', 'mesFcAmplitude', 'mesFcRegularite',
+      'valPAS', 'valPAD', 'valSpO2', 'valTRC', 'valTemp', 'valGly',
       'scoreDouleurRange', 'r4AutreScore', 'r4Gestes', 'regulationDecision', 'regulationNotes'
     ];
 
@@ -2718,13 +2779,13 @@
     function saveAndSync() {
       try {
         const payload = captureFormSnapshot();
-        localStorage.setItem('bilan_pse_v3', JSON.stringify(payload));
+        localStorage.setItem('bilan_pse_v4', JSON.stringify(payload));
       } catch (e) { /* Ignore quota issues */ }
     }
 
     function loadFromStorage() {
       try {
-        const raw = localStorage.getItem('bilan_pse_v3');
+        const raw = localStorage.getItem('bilan_pse_v4');
         if (!raw) return;
         const payload = JSON.parse(raw);
         applyFormSnapshot(payload);
@@ -2732,7 +2793,7 @@
     }
 
     function clearCurrentFormFields() {
-      localStorage.removeItem('bilan_pse_v3');
+      localStorage.removeItem('bilan_pse_v4');
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
