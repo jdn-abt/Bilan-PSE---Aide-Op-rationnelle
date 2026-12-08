@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bilan PSE — Aide Secourisme & Régulation 15</title>
+  <link rel="icon" type="image/png" href="logo_bilan_pse.png" />
+  <link rel="apple-touch-icon" href="logo_bilan_pse.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
@@ -157,8 +159,9 @@
   <header class="bg-slate-950 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-2 rounded-lg shadow flex items-center justify-center" title="Retour à l'accueil">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-1 rounded-xl shadow flex items-center justify-center overflow-hidden w-11 h-11 shrink-0" title="Retour à l'accueil">
+          <img src="logo_bilan_pse.png" alt="Logo Bilan PSE" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <svg class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
         </button>
