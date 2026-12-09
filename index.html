@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bilan PSE — Aide Secourisme</title>
+  <title>Bilan PSE — Aide Secourisme & Régulation 15</title>
   <link rel="icon" type="image/png" href="logo_bilan_pse.png" />
   <link rel="apple-touch-icon" href="logo_bilan_pse.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -396,7 +396,7 @@
   <header id="mainHeader" class="bg-slate-950 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800 no-print">
     <div id="topHeaderRow" class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-1 rounded-xl shadow flex items-center justify-center overflow-hidden w-11 h-11 shrink-0" title="Retour à l'accueil">
+        <button type="button" onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-1 rounded-xl shadow flex items-center justify-center overflow-hidden w-11 h-11 shrink-0" title="Retour à l'accueil">
           <img src="logo_bilan_pse.png" alt="Logo Bilan PSE" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <svg class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
@@ -418,43 +418,43 @@
         </div>
 
         <!-- THEME SWITCHER (CLAIR / TACTIQUE SOMBRE) -->
-        <button onclick="toggleTheme()" id="btnThemeToggle" class="text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5" title="Basculer entre thème clair et thème tactique sombre">
+        <button type="button" onclick="toggleTheme()" id="btnThemeToggle" class="text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5" title="Basculer entre thème clair et thème tactique sombre">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel" class="hidden sm:inline">Tactique sombre</span>
         </button>
 
         <div class="bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-700 mono text-xs text-emerald-400" id="liveClock">--:--:--</div>
-        <button id="btnHeaderHome" onclick="goHome()" class="hidden text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+        <button type="button" id="btnHeaderHome" onclick="goHome()" class="hidden text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
           <span>↩</span><span class="hidden sm:inline">Accueil</span>
         </button>
-        <button id="btnHeaderCloseFiche" onclick="openArchiveModal()" class="hidden text-xs bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg font-bold transition shadow">✓ Clôturer fiche</button>
-        <button id="btnHeaderReset" onclick="resetAllData()" class="hidden text-xs bg-rose-950/90 hover:bg-rose-900 border border-rose-800 text-rose-200 px-2.5 py-1.5 rounded-lg font-semibold transition">Nouvelle fiche</button>
+        <button type="button" id="btnHeaderCloseFiche" onclick="openArchiveModal()" class="hidden text-xs bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg font-bold transition shadow">✓ Clôturer fiche</button>
+        <button type="button" id="btnHeaderReset" onclick="resetAllData()" class="hidden text-xs bg-rose-950/90 hover:bg-rose-900 border border-rose-800 text-rose-200 px-2.5 py-1.5 rounded-lg font-semibold transition">Nouvelle fiche</button>
       </div>
     </div>
 
     <!-- NAVIGATION TABS (Visible UNIQUEMENT en mode bilan victime) -->
     <nav id="mainNav" class="hidden bg-slate-900/95 overflow-x-auto">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 min-w-max">
-        <button onclick="goHome()" id="btnNavHome" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="goHome()" id="btnNavHome" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5 shrink-0">
           <span>🏠</span>
           <span>Accueil</span>
         </button>
-        <button onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           <span id="tab1TitleLabel">1. Bilan initial</span>
         </button>
-        <button onclick="switchTab('schema')" id="btn-schema" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('schema')" id="btn-schema" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           2. Schéma Lésionnel <span id="lesionCountBadge" class="ml-1 bg-slate-700 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
-        <button onclick="switchTab('outils')" id="btn-outils" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('outils')" id="btn-outils" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           3. Scores & Calculateurs (O₂ / Glycémie)
         </button>
-        <button onclick="switchTab('rcp')" id="btn-rcp" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('rcp')" id="btn-rcp" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           4. Moniteur RCP & DAE
         </button>
-        <button onclick="switchTab('synthese')" id="btn-synthese" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('synthese')" id="btn-synthese" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           5. Bilan Centre 15
         </button>
-        <button onclick="switchTab('historique')" id="btn-historique" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+        <button type="button" onclick="switchTab('historique')" id="btn-historique" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           6. Historique & Bilan Poste <span id="archiveCountBadge" class="ml-1 bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
       </div>
@@ -468,7 +468,7 @@
         <span class="bg-indigo-900 px-2 py-0.5 rounded text-indigo-200 uppercase text-[10px] font-bold">Navigation Bilan</span>
         <span id="returnToBilanLabel">Vous consultez cet outil depuis le bilan</span>
       </div>
-      <button onclick="returnToBilanOrigin()" class="bg-white text-indigo-800 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+      <button type="button" onclick="returnToBilanOrigin()" class="bg-white text-indigo-800 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
         <span>↩ Retour au Bilan</span>
       </button>
     </div>
@@ -478,7 +478,7 @@
   <div id="standaloneBanner" class="hidden bg-slate-800 text-slate-200 border-b border-slate-700 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
       <span id="standaloneBannerText" class="text-xs sm:text-sm font-semibold">Mode consultation isolée (hors bilan victime)</span>
-      <button onclick="goHome()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+      <button type="button" onclick="goHome()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
         <span>🏠</span>
         <span>Terminer et revenir à l'accueil</span>
       </button>
@@ -495,7 +495,7 @@
       <div class="pse-card rounded-2xl border p-6 sm:p-8">
         <div class="max-w-3xl">
           <span class="inline-block bg-red-600/15 text-red-500 border border-red-500/30 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">Poste de Secours & Intervention</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE & Régulation 15</h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
             Choisissez d'ouvrir une fiche bilan pour la prise en charge d'une victime, ou de consulter ponctuellement les outils ou l'historique avec retour direct à l'accueil.
           </p>
@@ -516,10 +516,10 @@
               </p>
             </div>
             <div class="mt-5 space-y-2">
-              <button onclick="startNewVictime(false)" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow transition">
+              <button type="button" onclick="startNewVictime(false)" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow transition cursor-pointer">
                 + Nouvelle fiche victime
               </button>
-              <button id="btnResumeDraft" onclick="resumeCurrentVictime()" class="hidden w-full py-2 px-4 bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/50 font-bold rounded-xl text-xs transition">
+              <button type="button" id="btnResumeDraft" onclick="resumeCurrentVictime()" class="hidden w-full py-2 px-4 bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/50 font-bold rounded-xl text-xs transition cursor-pointer">
                 ▶ Reprendre la fiche en cours (<span id="draftVictimName">Victime</span>)
               </button>
             </div>
@@ -537,10 +537,10 @@
               </p>
             </div>
             <div class="mt-5 grid grid-cols-2 gap-2">
-              <button onclick="openStandaloneTool('outils')" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition">
+              <button type="button" onclick="openStandaloneTool('outils')" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition cursor-pointer">
                 Scores & O₂
               </button>
-              <button onclick="openStandaloneTool('rcp')" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition border border-slate-600">
+              <button type="button" onclick="openStandaloneTool('rcp')" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition border border-slate-600 cursor-pointer">
                 Moniteur RCP
               </button>
             </div>
@@ -561,7 +561,7 @@
               </p>
             </div>
             <div class="mt-5">
-              <button onclick="openStandaloneTool('historique')" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition">
+              <button type="button" onclick="openStandaloneTool('historique')" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition cursor-pointer">
                 Consulter l'historique & fin de poste
               </button>
             </div>
@@ -699,6 +699,11 @@
                 </div>
 
                 <div class="mt-2.5">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Sécurité & Dangers persistants</label>
+                  <input type="text" id="r1Securite" placeholder="Zone sécurisée, balisage, risques..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()" />
+                </div>
+
+                <div class="mt-2.5">
                   <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Circonstances & Mécanisme</label>
                   <textarea id="r1Circonstances" rows="2" placeholder="Cinétique, hauteur, contexte..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()"></textarea>
                 </div>
@@ -772,7 +777,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2 mb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-blue-600 flex items-center gap-2">
                   <span class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">3e REGARD</span>
-                  Appréciation fonctions vitales
+                  APPRÉCIER LES FONCTIONS VITALES
                 </h2>
                 <span class="text-[11px] font-semibold text-blue-600 bg-blue-500/10 border border-blue-500/30 px-2 py-0.5 rounded-full">Sans mesure</span>
               </div>
@@ -795,8 +800,9 @@
                         <option value="Lente">Lente</option>
                       </select>
                       <select id="r3VentAmplitude" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
-                        <option value="Normale" selected>Ample</option>
+                        <option value="Normale" selected>Normale</option>
                         <option value="Superficielle">Superf.</option>
+                        <option value="Ample">Ample</option>
                       </select>
                       <select id="r3VentRegularite" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
                         <option value="Régulière" selected>Régulier</option>
@@ -997,7 +1003,7 @@
           <div class="space-y-2.5">
             <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
-              Phase Interroger
+              Phase Interroger : PQRST & MHTAF
             </h3>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
@@ -1071,7 +1077,7 @@
             </h3>
             <p class="text-xs text-slate-600" id="examinerSummaryText">Aucune lésion reportée sur le schéma corporel pour le moment.</p>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <button onclick="goToToolFromBilan('schema', 'bilan-phase-examiner', 'Phase Examiner')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+              <button type="button" onclick="goToToolFromBilan('schema', 'bilan-phase-examiner', 'Phase Examiner')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
                 <span>Ouvrir le Schéma Lésionnel</span>
                 <span>→</span>
               </button>
@@ -1098,7 +1104,7 @@
               <div class="fars-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Ventilatoire</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Cartouche FARS</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
                   </div>
                   <span class="text-[10px] font-bold bg-sky-600/90 text-white px-2 py-0.5 rounded">FARS</span>
@@ -1123,8 +1129,9 @@
                     <span class="block text-xs font-bold">A — Amplitude</span>
                     <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
-                      <option value="Normale">Ample</option>
+                      <option value="Normale">Normale</option>
                       <option value="Superficielle">Superficielle</option>
+                      <option value="Ample">Ample</option>
                     </select>
                   </div>
 
@@ -1180,7 +1187,7 @@
               <div class="fartt-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Circulatoire</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Cartouche FARTT</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
                   </div>
                   <span class="text-[10px] font-bold bg-rose-600/90 text-white px-2 py-0.5 rounded">FARTT</span>
@@ -1392,7 +1399,7 @@
                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">4</span>
                 Phase Scorer : Échelles & Scores
               </h3>
-              <button onclick="goToToolFromBilan('outils', 'bilan-phase-scorer', 'Phase Scorer')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition">
+              <button type="button" onclick="goToToolFromBilan('outils', 'bilan-phase-scorer', 'Phase Scorer')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition">
                 Calculateurs Glasgow / Wallace →
               </button>
             </div>
@@ -1476,9 +1483,9 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">Silhouette :</span>
               <div class="pse-subtle inline-flex rounded-lg p-1 border">
-                <button onclick="setBodyModel('adulte')" id="body-btn-adulte" class="px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-white">Adulte</button>
-                <button onclick="setBodyModel('enfant')" id="body-btn-enfant" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Enfant</button>
-                <button onclick="setBodyModel('nourrisson')" id="body-btn-nourrisson" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Nourrisson</button>
+                <button type="button" onclick="setBodyModel('adulte')" id="body-btn-adulte" class="px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-white">Adulte</button>
+                <button type="button" onclick="setBodyModel('enfant')" id="body-btn-enfant" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Enfant</button>
+                <button type="button" onclick="setBodyModel('nourrisson')" id="body-btn-nourrisson" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">Nourrisson</button>
               </div>
             </div>
           </div>
@@ -1487,25 +1494,25 @@
           <div class="mb-4">
             <span class="block text-xs font-bold text-slate-700 mb-2">Sélectionner le symbole lésionnel à placer :</span>
             <div class="flex flex-wrap gap-2" id="lesionPalette">
-              <button onclick="selectLesionType('Plaie', '#dc2626', 'P')" data-type="Plaie" class="lesion-tool-btn ring-2 ring-offset-1 ring-red-600 bg-red-50 border border-red-300 text-red-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Plaie', '#dc2626', 'P')" data-type="Plaie" class="lesion-tool-btn ring-2 ring-offset-1 ring-red-600 bg-red-50 border border-red-300 text-red-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">P</span> Plaie / Saignement
               </button>
-              <button onclick="selectLesionType('Brûlure', '#ea580c', 'B')" data-type="Brûlure" class="lesion-tool-btn bg-orange-50 border border-orange-300 text-orange-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Brûlure', '#ea580c', 'B')" data-type="Brûlure" class="lesion-tool-btn bg-orange-50 border border-orange-300 text-orange-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-orange-600 text-white text-[10px] flex items-center justify-center">B</span> Brûlure
               </button>
-              <button onclick="selectLesionType('Fracture / Déformation', '#7c3aed', 'F')" data-type="Fracture / Déformation" class="lesion-tool-btn bg-purple-50 border border-purple-300 text-purple-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Fracture / Déformation', '#7c3aed', 'F')" data-type="Fracture / Déformation" class="lesion-tool-btn bg-purple-50 border border-purple-300 text-purple-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center">F</span> Fracture / Déformation
               </button>
-              <button onclick="selectLesionType('Contusion / Hématome', '#2563eb', 'C')" data-type="Contusion / Hématome" class="lesion-tool-btn bg-blue-50 border border-blue-300 text-blue-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Contusion / Hématome', '#2563eb', 'C')" data-type="Contusion / Hématome" class="lesion-tool-btn bg-blue-50 border border-blue-300 text-blue-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center">C</span> Contusion / Hématome
               </button>
-              <button onclick="selectLesionType('Douleur localisée', '#d97706', 'D')" data-type="Douleur localisée" class="lesion-tool-btn bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Douleur localisée', '#d97706', 'D')" data-type="Douleur localisée" class="lesion-tool-btn bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] flex items-center justify-center">D</span> Douleur
               </button>
-              <button onclick="selectLesionType('Hémorragie / Garrot', '#991b1b', 'H')" data-type="Hémorragie / Garrot" class="lesion-tool-btn bg-rose-100 border border-rose-400 text-rose-950 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Hémorragie / Garrot', '#991b1b', 'H')" data-type="Hémorragie / Garrot" class="lesion-tool-btn bg-rose-100 border border-rose-400 text-rose-950 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-rose-900 text-white text-[10px] flex items-center justify-center">H</span> Hémorragie / Garrot
               </button>
-              <button onclick="selectLesionType('Gonflement / Œdème', '#0d9488', 'G')" data-type="Gonflement / Œdème" class="lesion-tool-btn bg-teal-50 border border-teal-300 text-teal-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <button type="button" onclick="selectLesionType('Gonflement / Œdème', '#0d9488', 'G')" data-type="Gonflement / Œdème" class="lesion-tool-btn bg-teal-50 border border-teal-300 text-teal-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded-full bg-teal-600 text-white text-[10px] flex items-center justify-center">G</span> Gonflement / Œdème
               </button>
             </div>
@@ -1541,7 +1548,7 @@
             <div class="pse-subtle border rounded-xl p-4 lg:col-span-4">
               <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 mb-3">
                 <h3 class="text-sm font-extrabold">Lésions relevées (<span id="lesionListCount">0</span>)</h3>
-                <button onclick="clearLesions()" class="text-xs text-red-500 hover:underline font-semibold">Tout effacer</button>
+                <button type="button" onclick="clearLesions()" class="text-xs text-red-500 hover:underline font-semibold">Tout effacer</button>
               </div>
               <div id="lesionsListContainer" class="space-y-2 max-h-[340px] overflow-y-auto text-xs">
                 <p class="text-slate-400 italic">Cliquez sur une silhouette pour placer un marqueur lésionnel.</p>
@@ -1625,7 +1632,7 @@
             <div id="wallaceGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
             <div class="mt-3 flex justify-between items-center">
               <span class="text-[11px] text-slate-500">Paume de la main victime ≈ 1 %</span>
-              <button onclick="resetWallace()" class="text-xs text-orange-500 font-semibold hover:underline">Réinitialiser</button>
+              <button type="button" onclick="resetWallace()" class="text-xs text-orange-500 font-semibold hover:underline">Réinitialiser</button>
             </div>
           </div>
 
@@ -1698,7 +1705,7 @@
               <div class="text-slate-500">
                 Seuils : <span class="text-blue-500 font-bold">&lt; 0,60 g/L (Hypo)</span> • <span class="text-emerald-500 font-bold">0,70–1,26 g/L (Normal)</span> • <span class="text-red-500 font-bold">&gt; 1,80 g/L (Hyper)</span>
               </div>
-              <button id="btnApplyGlyToBilan" onclick="applyGlyToBilan()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-3 py-1.5 rounded-lg transition border border-slate-600">
+              <button type="button" id="btnApplyGlyToBilan" onclick="applyGlyToBilan()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-3 py-1.5 rounded-lg transition border border-slate-600">
                 Reporter au Bilan →
               </button>
             </div>
@@ -1742,7 +1749,7 @@
               </div>
 
               <!-- SKIP INITIAL BREATHS BUTTON (NEWBORN) -->
-              <button id="btnSkipInitialBreaths" onclick="skipNewbornInitialPhase()" class="hidden mt-1 bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
+              <button type="button" id="btnSkipInitialBreaths" onclick="skipNewbornInitialPhase()" class="hidden mt-1 bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
                 Passer directement aux cycles 3 : 5s →
               </button>
 
@@ -1757,10 +1764,10 @@
 
               <!-- START / STOP CONTROLS -->
               <div class="flex gap-3 mt-4 w-full">
-                <button id="btnToggleRcp" onclick="toggleRcp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm transition">
+                <button type="button" id="btnToggleRcp" onclick="toggleRcp()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm transition">
                   ▶ DÉMARRER RCP
                 </button>
-                <button onclick="resetRcp()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-3 rounded-xl text-sm transition">
+                <button type="button" onclick="resetRcp()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-3 rounded-xl text-sm transition">
                   RAZ
                 </button>
               </div>
@@ -1793,22 +1800,22 @@
               <div class="pse-subtle border rounded-xl p-4">
                 <span class="block text-xs font-extrabold uppercase mb-2.5">Actions DAE & Événements horodatés</span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  <button onclick="logDaeEvent('Pose électrodes DAE')" class="bg-white border font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                  <button type="button" onclick="logDaeEvent('Pose électrodes DAE')" class="bg-white border font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
                     ⚡ Pose électrodes DAE
                   </button>
-                  <button onclick="logDaeEvent('Analyse DAE en cours (arrêt massage)')" class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                  <button type="button" onclick="logDaeEvent('Analyse DAE en cours (arrêt massage)')" class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
                     🔍 Analyse DAE
                   </button>
-                  <button onclick="triggerDaeShock()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                  <button type="button" onclick="triggerDaeShock()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-3 rounded-lg text-xs shadow-sm">
                     ⚡ CHOC DÉLIVRÉ (+1)
                   </button>
-                  <button onclick="logDaeEvent('Choc non conseillé par DAE')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-3 rounded-lg text-xs">
+                  <button type="button" onclick="logDaeEvent('Choc non conseillé par DAE')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-3 rounded-lg text-xs">
                     🚫 Choc non conseillé
                   </button>
-                  <button onclick="logDaeEvent('Reprise activité circulatoire (RACS)')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
+                  <button type="button" onclick="logDaeEvent('Reprise activité circulatoire (RACS)')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm">
                     ❤️ Reprise pouls (RACS)
                   </button>
-                  <button onclick="logDaeEvent('Relais masseur effectué')" class="bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-900 font-bold py-2.5 px-3 rounded-lg text-xs">
+                  <button type="button" onclick="logDaeEvent('Relais masseur effectué')" class="bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-900 font-bold py-2.5 px-3 rounded-lg text-xs">
                     🔄 Relais masseur
                   </button>
                 </div>
@@ -1818,7 +1825,7 @@
               <div>
                 <div class="flex justify-between items-center mb-1">
                   <span class="text-xs font-bold">Journal chronologique RCP / DAE</span>
-                  <button onclick="clearRcpLog()" class="text-[11px] text-slate-500 hover:underline">Effacer journal</button>
+                  <button type="button" onclick="clearRcpLog()" class="text-[11px] text-slate-500 hover:underline">Effacer journal</button>
                 </div>
                 <div id="rcpEventLog" class="bg-slate-950 text-emerald-400 mono text-xs rounded-xl p-3 h-36 overflow-y-auto space-y-1 border border-slate-800">
                   <div class="text-slate-500">--:--:-- | En attente de démarrage RCP...</div>
@@ -1844,13 +1851,13 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 no-print">
-              <button onclick="openComplementFromSynthese()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow transition">
+              <button type="button" onclick="openComplementFromSynthese()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow transition">
                 + Réaliser un bilan complémentaire
               </button>
-              <button onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
+              <button type="button" onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
                 ✓ Clôturer & Archiver
               </button>
-              <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
+              <button type="button" onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
                 🖨️ Imprimer / PDF
               </button>
             </div>
@@ -1915,10 +1922,10 @@
               <p class="text-xs text-slate-500">Consultez les fiches clôturées, rechargez une fiche ou exportez le récapitulatif complet du poste de secours</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="copyPosteReport()" id="btnCopyPoste" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
+              <button type="button" onclick="copyPosteReport()" id="btnCopyPoste" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
                 📋 Copier le bilan de fin de poste
               </button>
-              <button onclick="clearArchives()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-3 py-2 rounded-lg">
+              <button type="button" onclick="clearArchives()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-3 py-2 rounded-lg">
                 Vider l'historique
               </button>
             </div>
@@ -1971,7 +1978,7 @@
     <div class="pse-card rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4 border">
       <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
         <h3 class="text-base font-extrabold">Clôturer et archiver la fiche bilan</h3>
-        <button onclick="closeArchiveModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+        <button type="button" onclick="closeArchiveModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
@@ -1993,8 +2000,8 @@
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeArchiveModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-500/10">Annuler</button>
-        <button onclick="confirmArchiveFiche()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow">✓ Confirmer et Archiver</button>
+        <button type="button" onclick="closeArchiveModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-500/10">Annuler</button>
+        <button type="button" onclick="confirmArchiveFiche()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow">✓ Confirmer et Archiver</button>
       </div>
     </div>
   </div>
@@ -3037,7 +3044,7 @@
               <span class="w-5 h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background:${l.color}">${l.code}</span>
               <span class="font-bold">${l.type}</span>
             </div>
-            <button onclick="removeLesion(${l.id})" class="text-red-500 hover:text-red-700 font-bold text-xs px-1">✕</button>
+            <button type="button" onclick="removeLesion(${l.id})" class="text-red-500 hover:text-red-700 font-bold text-xs px-1">✕</button>
           </div>
           <div class="text-[11px] text-slate-500 mb-1.5">Zone : <strong>${l.zone}</strong></div>
           <input type="text" value="${l.note}" placeholder="Précision (ex: plaie 4cm propre...)" class="w-full rounded border px-2 py-1 text-xs" oninput="updateLesionNote(${l.id}, this.value)" />
@@ -3925,8 +3932,8 @@
               <div class="text-[11px] font-bold text-emerald-500 mt-0.5">Devenir : ${a.devenir}</div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="loadArchivedFiche(${a.id})" class="bg-white border text-xs font-bold px-2.5 py-1.5 rounded-lg">Recharger</button>
-              <button onclick="deleteArchive(${a.id})" class="text-rose-500 hover:bg-rose-500/10 text-xs font-bold px-2 py-1.5 rounded-lg">✕</button>
+              <button type="button" onclick="loadArchivedFiche(${a.id})" class="bg-white border text-xs font-bold px-2.5 py-1.5 rounded-lg">Recharger</button>
+              <button type="button" onclick="deleteArchive(${a.id})" class="text-rose-500 hover:bg-rose-500/10 text-xs font-bold px-2 py-1.5 rounded-lg">✕</button>
             </div>
           </div>
         `).join('');
@@ -4080,19 +4087,33 @@
     }
 
     function clearCurrentFormFields() {
-      localStorage.removeItem('bilan_pse_v6');
+      try {
+        localStorage.removeItem('bilan_pse_v6');
+      } catch (e) {}
+
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         if (el.tagName === 'SELECT') el.selectedIndex = 0;
         else el.value = '';
       });
-      document.getElementById('fastFace').checked = false;
-      document.getElementById('fastArm').checked = false;
-      document.getElementById('fastSpeech').checked = false;
-      document.getElementById('scoreDouleurRange').value = 0;
-      syncDouleur(0);
-      document.getElementById('heureBilan').value = new Date().toTimeString().slice(0, 5);
+
+      const fFace = document.getElementById('fastFace');
+      const fArm = document.getElementById('fastArm');
+      const fSpeech = document.getElementById('fastSpeech');
+      if (fFace) fFace.checked = false;
+      if (fArm) fArm.checked = false;
+      if (fSpeech) fSpeech.checked = false;
+
+      const painRange = document.getElementById('scoreDouleurRange');
+      if (painRange) {
+        painRange.value = 0;
+        syncDouleur(0);
+      }
+
+      const heureEl = document.getElementById('heureBilan');
+      if (heureEl) heureEl.value = new Date().toTimeString().slice(0, 5);
+
       state.lesions = [];
       state.vitalsHistory = [];
       state.wallaceSelected = {};
@@ -4102,6 +4123,7 @@
       state.initialBaseline = null;
       state.lockedInitialSummaryData = null;
       state.surveillanceEntries = [];
+
       resetRcp();
       onNatureChange();
       onAgeCategoryChange();
