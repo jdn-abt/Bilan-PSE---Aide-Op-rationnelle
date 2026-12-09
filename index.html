@@ -2257,17 +2257,21 @@
 
     function startNewVictime(skipConfirm) {
       if (!skipConfirm) {
-        const nom = document.getElementById('vicNom').value.trim();
-        const prenom = document.getElementById('vicPrenom').value.trim();
-        const circ = document.getElementById('r1Circonstances').value.trim();
+        const nom = (document.getElementById('vicNom')?.value || '').trim();
+        const prenom = (document.getElementById('vicPrenom')?.value || '').trim();
+        const circ = (document.getElementById('r1Circonstances')?.value || '').trim();
         if (nom || prenom || circ || state.lesions.length > 0 || state.bilanValidated) {
           if (!confirm('Une fiche est déjà en cours. Voulez-vous l\'effacer pour démarrer une nouvelle victime ?')) {
             return;
           }
         }
       }
-      clearCurrentFormFields();
       enterBilanMode('bilan');
+      try {
+        clearCurrentFormFields();
+      } catch (e) {
+        console.error('Erreur lors de la réinitialisation :', e);
+      }
     }
 
     function resumeCurrentVictime() {
