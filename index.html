@@ -94,7 +94,7 @@
       border-color: #fecdd3;
     }
     .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
-    .fartt-field-box select {
+    .fartt-field-box select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       background-color: #ffffff;
       border-color: #fda4af;
       color: #0f172a;
@@ -129,7 +129,7 @@
       border-color: #4c1d2c;
     }
     [data-theme="dark"] .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
-    [data-theme="dark"] .fartt-field-box select {
+    [data-theme="dark"] .fartt-field-box select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       background-color: #090e1a;
       border-color: #6b2439;
       color: #f8fafc;
@@ -241,7 +241,7 @@
     .cartouche-alert-high,
     .cartouche-alert-high label,
     .cartouche-alert-high span:not(.alert-pill-high),
-    .cartouche-alert-high select {
+    .cartouche-alert-high select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       color: #b91c1c !important;
       font-weight: 700 !important;
     }
@@ -259,7 +259,7 @@
     .cartouche-alert-low,
     .cartouche-alert-low label,
     .cartouche-alert-low span:not(.alert-pill-low),
-    .cartouche-alert-low select {
+    .cartouche-alert-low select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       color: #1d4ed8 !important;
       font-weight: 700 !important;
     }
@@ -276,7 +276,7 @@
     [data-theme="dark"] .cartouche-alert-high,
     [data-theme="dark"] .cartouche-alert-high label,
     [data-theme="dark"] .cartouche-alert-high span:not(.alert-pill-high),
-    [data-theme="dark"] .cartouche-alert-high select {
+    [data-theme="dark"] .cartouche-alert-high select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       color: #fca5a5 !important;
       font-weight: 700 !important;
     }
@@ -289,7 +289,7 @@
     [data-theme="dark"] .cartouche-alert-low,
     [data-theme="dark"] .cartouche-alert-low label,
     [data-theme="dark"] .cartouche-alert-low span:not(.alert-pill-low),
-    [data-theme="dark"] .cartouche-alert-low select {
+    [data-theme="dark"] .cartouche-alert-low select:not(.vital-normal):not(.vital-high):not(.vital-low) {
       color: #93c5fd !important;
       font-weight: 700 !important;
     }
@@ -495,7 +495,7 @@
       <div class="pse-card rounded-2xl border p-6 sm:p-8">
         <div class="max-w-3xl">
           <span class="inline-block bg-red-600/15 text-red-500 border border-red-500/30 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">Poste de Secours & Intervention</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE & Régulation 15</h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
             Choisissez d'ouvrir une fiche bilan pour la prise en charge d'une victime, ou de consulter ponctuellement les outils ou l'historique avec retour direct à l'accueil.
           </p>
@@ -777,7 +777,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2 mb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-blue-600 flex items-center gap-2">
                   <span class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">3e REGARD</span>
-                  Appréciation fonctions vitales
+                  APPRÉCIER LES FONCTIONS VITALES
                 </h2>
                 <span class="text-[11px] font-semibold text-blue-600 bg-blue-500/10 border border-blue-500/30 px-2 py-0.5 rounded-full">Sans mesure</span>
               </div>
@@ -800,8 +800,9 @@
                         <option value="Lente">Lente</option>
                       </select>
                       <select id="r3VentAmplitude" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
-                        <option value="Normale" selected>Ample</option>
+                        <option value="Normale" selected>Normale</option>
                         <option value="Superficielle">Superf.</option>
+                        <option value="Ample">Ample</option>
                       </select>
                       <select id="r3VentRegularite" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
                         <option value="Régulière" selected>Régulier</option>
@@ -1103,7 +1104,7 @@
               <div class="fars-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Ventilatoire</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Cartouche FARS</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
                   </div>
                   <span class="text-[10px] font-bold bg-sky-600/90 text-white px-2 py-0.5 rounded">FARS</span>
@@ -1226,16 +1227,20 @@
                     </select>
                   </div>
 
-                  <!-- T : TRC -->
+                  <!-- T : TRC (< 2 sec : Oui / Non) -->
                   <div id="cardTRC" class="fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
-                        <label class="cartouche-title text-xs font-bold">T — TRC</label>
+                        <label for="valTRC" class="cartouche-title text-xs font-bold">T — TRC</label>
                         <span id="badgeAlertTRC"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500">&lt; 3 sec</span>
+                      <span class="text-[10px] text-slate-500">&lt; 2 sec</span>
                     </div>
-                    <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
+                    <select id="valTRC" class="w-full rounded border px-2 py-1.5 text-xs font-semibold" onchange="evaluateVitals()">
+                      <option value="">— Sélectionner —</option>
+                      <option value="Oui">Oui (&lt; 2 sec)</option>
+                      <option value="Non">Non (≥ 2 sec)</option>
+                    </select>
                     <span id="statusTRC" class="text-[10px] font-extrabold block h-3.5"></span>
                   </div>
 
@@ -1457,7 +1462,7 @@
                 <span>🕒 Horodater un bilan de surveillance</span>
               </button>
               <button type="button" onclick="goToSyntheseFromBilan()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
-                <span>📋 Bilan Centre 15</span>
+                <span>📋 Accéder au Bilan Centre 15</span>
                 <span>→</span>
               </button>
             </div>
@@ -1548,6 +1553,13 @@
                 <p class="text-slate-400 italic">Cliquez sur une silhouette pour placer un marqueur lésionnel.</p>
               </div>
             </div>
+          </div>
+
+          <!-- BOUTON RETOUR AU BILAN EN BAS DE PAGE -->
+          <div class="mt-5 pt-4 border-t border-slate-200/60 flex justify-end no-print">
+            <button type="button" onclick="returnToSchemaOrigin()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+              <span>↩ Retour au bilan</span>
+            </button>
           </div>
         </div>
       </section>
@@ -2327,6 +2339,15 @@
       }
     }
 
+    function returnToSchemaOrigin() {
+      if (bilanReturnOrigin) {
+        returnToBilanOrigin();
+      } else {
+        switchTab('bilan');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     function onNatureChange() {
       const val = document.getElementById('r1Nature').value;
       const box = document.getElementById('r1NatureAutreBox');
@@ -2424,7 +2445,7 @@
         pasStatus: document.getElementById('statusPAS').textContent,
         pad: document.getElementById('valPAD').value.trim(),
         padStatus: document.getElementById('statusPAD').textContent,
-        trc: document.getElementById('valTRC').value.trim(),
+        trc: document.getElementById('valTRC').value,
         trcStatus: document.getElementById('statusTRC').textContent,
         coloration: document.getElementById('farttColoration').value,
         peau: document.getElementById('farttPeau').value,
@@ -2594,8 +2615,12 @@
             plain: `FARTT — Tension (TA) : ${current.pas || '?'}/${current.pad || '?'} mmHg${tag}`
           });
         }
-        if (current.trc !== prev.trc || current.trcStatus !== prev.trcStatus) {
-          diffs.push(formatDiffItemWithAlert('FARTT — TRC', current.trc, ' s', current.trcStatus));
+        if (current.trc !== prev.trc) {
+          const abn = current.trc === 'Non';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}FARTT — TRC &lt; 2s : ${current.trc || '—'}</span>`,
+            plain: `${abn ? '⚠ ' : ''}FARTT — TRC < 2s : ${current.trc || '—'}`
+          });
         }
         if (current.coloration !== prev.coloration) {
           const abn = current.coloration && current.coloration !== 'Normale (rosée)';
@@ -2743,6 +2768,35 @@
       }
     }
 
+    function evaluateTrcField() {
+      const selectEl = document.getElementById('valTRC');
+      const statusEl = document.getElementById('statusTRC');
+      const cardEl = document.getElementById('cardTRC');
+      const badgeEl = document.getElementById('badgeAlertTRC');
+
+      selectEl.classList.remove('vital-normal', 'vital-high', 'vital-low');
+      cardEl.classList.remove('cartouche-alert-high', 'cartouche-alert-low');
+      statusEl.textContent = '';
+      statusEl.className = 'text-[10px] font-extrabold block mt-1 h-3.5';
+      badgeEl.innerHTML = '';
+
+      if (!selectEl.value) return 'non_mesure';
+
+      if (selectEl.value === 'Oui') {
+        selectEl.classList.add('vital-normal');
+        statusEl.textContent = '✓ NORMAL (< 2s)';
+        statusEl.classList.add('text-emerald-700');
+        return 'normal';
+      } else {
+        selectEl.classList.add('vital-high');
+        statusEl.textContent = '⚠ ≥ 2 SEC';
+        statusEl.classList.add('text-red-700');
+        cardEl.classList.add('cartouche-alert-high');
+        badgeEl.innerHTML = '<span class="alert-pill-high">⚠ ≥ 2S</span>';
+        return 'eleve';
+      }
+    }
+
     function applyVitalColor(inputEl, statusEl, value, min, max) {
       inputEl.classList.remove('vital-normal', 'vital-high', 'vital-low');
       statusEl.textContent = '';
@@ -2778,14 +2832,13 @@
       const stFC   = applyVitalColor(document.getElementById('valFC'),   document.getElementById('statusFC'),   document.getElementById('valFC').value,   norm.fc[0],   norm.fc[1]);
       const stPAS  = applyVitalColor(document.getElementById('valPAS'),  document.getElementById('statusPAS'),  document.getElementById('valPAS').value,  norm.pas[0],  norm.pas[1]);
       const stPAD  = applyVitalColor(document.getElementById('valPAD'),  document.getElementById('statusPAD'),  document.getElementById('valPAD').value,  norm.pad[0],  norm.pad[1]);
-      const stTRC  = applyVitalColor(document.getElementById('valTRC'),  document.getElementById('statusTRC'),  document.getElementById('valTRC').value,  0,            2.9);
+      evaluateTrcField();
       const stTemp = applyVitalColor(document.getElementById('valTemp'), document.getElementById('statusTemp'), document.getElementById('valTemp').value, 36.5,         37.8);
       const stGly  = applyVitalColor(document.getElementById('valGly'),  document.getElementById('statusGly'),  document.getElementById('valGly').value,  0.70,         1.26);
 
       setCartoucheAlert(document.getElementById('cardFR'), document.getElementById('badgeAlertFR'), stFR);
       setCartoucheAlert(document.getElementById('cardSpO2'), document.getElementById('badgeAlertSpO2'), stSpO2);
       setCartoucheAlert(document.getElementById('cardFC'), document.getElementById('badgeAlertFC'), stFC);
-      setCartoucheAlert(document.getElementById('cardTRC'), document.getElementById('badgeAlertTRC'), stTRC);
       setCartoucheAlert(document.getElementById('cardTemp'), document.getElementById('badgeAlertTemp'), stTemp);
       setCartoucheAlert(document.getElementById('cardGly'), document.getElementById('badgeAlertGly'), stGly);
 
@@ -2878,14 +2931,15 @@
 
     function detectBodyZone(x, y, view) {
       const side = x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian');
+      const chestThreshold = state.bodyModel === 'adulte' ? 125 : (state.bodyModel === 'enfant' ? 132 : 155);
 
       if (y < 75) return `Tête / Face (${view})`;
       if (y < 95) return `Cou / Nuque (${view})`;
-      if (y < 150) {
+      if (y <= chestThreshold) {
         if (x < 75 || x > 145) return `Bras / Épaule ${side}`;
         return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
       }
-      if (y < 200) {
+      if (y < 205) {
         if (x < 75 || x > 145) return `Avant-bras / Main ${side}`;
         return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
       }
@@ -3458,7 +3512,7 @@
     // =========================================================
     function getVitalStatusKind(statusText) {
       if (!statusText) return 'none';
-      if (statusText.includes('ÉLEVÉ')) return 'high';
+      if (statusText.includes('ÉLEVÉ') || statusText.includes('≥ 2')) return 'high';
       if (statusText.includes('BAS')) return 'low';
       return 'normal';
     }
@@ -3560,7 +3614,13 @@
       const pasSt = document.getElementById('statusPAS').textContent;
       const padSt = document.getElementById('statusPAD').textContent;
       const trcVal = document.getElementById('valTRC').value;
-      const trcSt = document.getElementById('statusTRC').textContent;
+      const trcAbn = trcVal === 'Non';
+      const trcHtml = trcVal
+        ? `<span class="${trcAbn ? 'tx-anom-high' : 'font-semibold'}">T — TRC &lt; 2s : ${trcVal}${trcAbn ? ' ⚠' : ''}</span>`
+        : `<span class="text-slate-400 italic">T — TRC &lt; 2s : —</span>`;
+      const trcPlain = trcVal
+        ? `T — TRC < 2s: ${trcVal}${trcAbn ? ' [⚠]' : ''}`
+        : 'T — TRC < 2s: —';
 
       const taKind = (getVitalStatusKind(pasSt) === 'high' || getVitalStatusKind(padSt) === 'high') ? 'high'
         : ((getVitalStatusKind(pasSt) === 'low' || getVitalStatusKind(padSt) === 'low') ? 'low' : 'normal');
@@ -3575,7 +3635,7 @@
         `<span>A : ${fcAmp}</span>`,
         `<span>R : ${fcReg}</span>`,
         taHtml,
-        formatTxBadge('T — TRC', trcVal, ' s', trcSt)
+        trcHtml
       ].join(' • ');
 
       const farttPlain = [
@@ -3583,7 +3643,7 @@
         `A: ${fcAmp}`,
         `R: ${fcReg}`,
         (pasVal || padVal) ? `T — TA ${pasVal || '?'}/${padVal || '?'} mmHg${taKind !== 'normal' ? ' [⚠ ' + taKind.toUpperCase() + ']' : ''}` : 'T — TA: —',
-        formatPlainBadge('T — TRC', trcVal, ' s', trcSt)
+        trcPlain
       ].join(' | ');
 
       const tempVal = document.getElementById('valTemp').value;
@@ -3655,7 +3715,7 @@
       const structuredBlocks = [
         { num: '1', title: 'Identité victime', content: `<span>${initData.identiteStr}.</span>` },
         { num: '2', title: 'Bilan circonstanciel', content: `<span>${initData.circStr}</span>` },
-        { num: '3', title: 'Urgence vitale', content: `<span>${initData.r2Output}.</span>` },
+        { num: '3', title: '2e Regard', content: `<span>${initData.r2Output}.</span>` },
         { num: '4', title: 'Interrogatoire', content: `<span>${initData.interroStr}</span>` },
         {
           num: '5',
