@@ -1,0 +1,26 @@
+{
+  "name": "Bilan PSE — Aide Secourisme",
+  "short_name": "Bilan PSE",
+  "description": "Assistant au bilan secouriste, schéma lésionnel, constantes et synthèse Centre 15.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f6",
+  "theme_color": "#020617",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "logo_bilan_pse.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo_bilan_pse.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
