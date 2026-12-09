@@ -322,19 +322,18 @@
       position: fixed;
       left: 0;
       right: 0;
-      top: 98px;
+      top: 44px;
       z-index: 35;
       background-color: var(--bg-card);
       border-color: var(--border-card);
       box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.14);
     }
-    @media (min-width: 640px) {
-      .quick-access-fixed {
-        top: 106px;
-      }
-    }
 
-    .step-pill { transition: all 0.15s ease; }
+    .step-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
     .step-pill:hover { transform: translateY(-1px); }
 
     /* Tab transitions */
@@ -370,9 +369,9 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOP HEADER -->
+  <!-- TOP HEADER (Masquée lors d'un bilan actif) -->
   <header id="mainHeader" class="bg-slate-950 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800 no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div id="topHeaderRow" class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-1 rounded-xl shadow flex items-center justify-center overflow-hidden w-11 h-11 shrink-0" title="Retour à l'accueil">
           <img src="logo_bilan_pse.png" alt="Logo Bilan PSE" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
@@ -411,24 +410,28 @@
     </div>
 
     <!-- NAVIGATION TABS (Visible UNIQUEMENT en mode bilan victime) -->
-    <nav id="mainNav" class="hidden bg-slate-900/95 border-t border-slate-800 overflow-x-auto">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex gap-1.5 min-w-max">
-        <button onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
-          <span id="tab1TitleLabel">1. Bilan 4 Regards</span>
+    <nav id="mainNav" class="hidden bg-slate-900/95 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 min-w-max">
+        <button onclick="goHome()" id="btnNavHome" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5 shrink-0">
+          <span>🏠</span>
+          <span>Accueil</span>
         </button>
-        <button onclick="switchTab('schema')" id="btn-schema" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        <button onclick="switchTab('bilan')" id="btn-bilan" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
+          <span id="tab1TitleLabel">1. Bilan initial</span>
+        </button>
+        <button onclick="switchTab('schema')" id="btn-schema" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           2. Schéma Lésionnel <span id="lesionCountBadge" class="ml-1 bg-slate-700 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
-        <button onclick="switchTab('outils')" id="btn-outils" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        <button onclick="switchTab('outils')" id="btn-outils" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           3. Scores & Calculateurs (O₂ / Glycémie)
         </button>
-        <button onclick="switchTab('rcp')" id="btn-rcp" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        <button onclick="switchTab('rcp')" id="btn-rcp" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           4. Moniteur RCP & DAE
         </button>
-        <button onclick="switchTab('synthese')" id="btn-synthese" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        <button onclick="switchTab('synthese')" id="btn-synthese" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           5. Bilan Centre 15
         </button>
-        <button onclick="switchTab('historique')" id="btn-historique" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        <button onclick="switchTab('historique')" id="btn-historique" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-800 shrink-0">
           6. Historique & Bilan Poste <span id="archiveCountBadge" class="ml-1 bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
       </div>
@@ -550,25 +553,21 @@
     <!-- ========================================================= -->
     <div id="workspaceContainer" class="hidden">
 
-      <!-- TAB 1: BILAN INITIAL / SURVEILLANCE                      -->
+      <!-- TAB 1: BILAN INITIAL / BILAN COMPLÉMENTAIRE (SURVEILLANCE) -->
       <section id="tab-bilan" class="space-y-4">
 
-        <!-- BANDEAU FIXE D'ACCÈS RAPIDE DES ÉTAPES DU BILAN -->
+        <!-- BANDEAU FIXE D'ACCÈS RAPIDE DES ÉTAPES DU BILAN (SCROLL HORIZONTAL SANS CHEVAUCHEMENT) -->
         <div id="quickAccessBar" class="hidden quick-access-fixed no-print border-b">
-          <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0 mr-1">Accès rapide :</span>
-              <span id="quickInitialLinks" class="flex items-center gap-1.5">
-                <button type="button" onclick="scrollToBilanSection('sec-identite')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 hover:border-slate-500">Identité</button>
-                <button type="button" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">1er Regard</button>
-                <button type="button" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">2e Regard</button>
-                <button type="button" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">3e Regard</button>
-              </span>
-              <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">4e Regard</button>
-              <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Mesurer (FARS/FARTT)</button>
-              <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Scores</button>
-            </div>
-            <button type="button" id="btnReopenInitial" onclick="reopenInitialBilan()" class="hidden text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 border border-amber-500/40 px-2.5 py-1 rounded-lg shrink-0">
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0">Accès rapide :</span>
+            <button type="button" id="qaIdentite" onclick="scrollToBilanSection('sec-identite')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg hover:border-slate-500">Identité</button>
+            <button type="button" id="qaRegard1" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">1er Regard</button>
+            <button type="button" id="qaRegard2" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">2e Regard</button>
+            <button type="button" id="qaRegard3" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">3e Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">4e Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg">Mesurer (FARS/FARTT)</button>
+            <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg">Scores</button>
+            <button type="button" id="btnReopenInitial" onclick="reopenInitialBilan()" class="step-pill hidden text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 border border-amber-500/40 px-2.5 py-1 rounded-lg">
               ✎ Modifier bilan initial
             </button>
           </div>
@@ -576,13 +575,18 @@
         <!-- Spacer for fixed quick access bar -->
         <div class="h-11 no-print"></div>
 
-        <!-- BANNIÈRE MODE SURVEILLANCE ACTIF -->
+        <!-- BANNIÈRE MODE SURVEILLANCE / BILAN COMPLÉMENTAIRE -->
         <div id="surveillanceModeBanner" class="hidden bg-cyan-700 text-white rounded-xl p-3.5 shadow flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="bg-cyan-950 text-cyan-200 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">Mode Surveillance</span>
-            <span class="text-xs sm:text-sm font-bold">Bilan initial validé — Évaluation continue (4e Regard)</span>
+            <span class="bg-cyan-950 text-cyan-200 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">Bilan complémentaire</span>
+            <span class="text-xs sm:text-sm font-bold">Surveillance active — 4e Regard uniquement</span>
           </div>
-          <span class="text-xs text-cyan-100" id="surveillanceValidatedInfo"></span>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-cyan-100" id="surveillanceValidatedInfo"></span>
+            <button type="button" onclick="reopenInitialBilan()" class="text-xs bg-white text-cyan-900 hover:bg-cyan-50 font-extrabold px-3 py-1 rounded-lg shadow transition">
+              ✎ Revenir au bilan initial
+            </button>
+          </div>
         </div>
 
         <!-- BLOCS DU BILAN INITIAL (MASQUÉS EN MODE SURVEILLANCE) -->
@@ -1312,27 +1316,10 @@
             </div>
           </div>
 
-          <!-- JOURNAL DE SURVEILLANCE & GESTES -->
-          <div class="border-t border-slate-200/60 pt-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <h3 class="text-xs sm:text-sm font-extrabold">Surveillance continue & Gestes effectués</h3>
-              <button onclick="recordVitalSnapshot()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">
-                + Horodater les constantes actuelles
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Gestes de secours, immobilisation, position</label>
-                <textarea id="r4Gestes" rows="2" placeholder="LVA, collier cervical, immobilisation, couverture..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()"></textarea>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Historique horodaté des paramètres</label>
-                <div id="vitalsHistoryList" class="pse-subtle border rounded-lg p-2 h-20 overflow-y-auto text-xs space-y-1 mono">
-                  <p class="text-slate-400 italic font-sans text-[11px]">Aucun relevé horodaté.</p>
-                </div>
-              </div>
-            </div>
+          <!-- OBSERVATIONS -->
+          <div class="border-t border-slate-200/60 pt-3.5 space-y-1.5">
+            <label for="r4Gestes" class="block text-xs sm:text-sm font-extrabold">Observations</label>
+            <textarea id="r4Gestes" rows="3" placeholder="Saisir les observations..." class="w-full rounded-lg border px-3 py-2 text-xs sm:text-sm" oninput="saveAndSync()"></textarea>
           </div>
 
           <!-- ACTIONS BAS DE FICHE : VALIDER BILAN INITIAL / HORODATER SURVEILLANCE / BILAN CENTRE 15 -->
@@ -1961,7 +1948,7 @@
       bilanValidatedAt: null,
       surveillanceMode: false,
       initialBaseline: null,
-      surveillanceEntries: [] // { time, isUnchanged, diffsHtml, diffsPlain }
+      surveillanceEntries: []
     };
 
     let archives = [];
@@ -2015,7 +2002,7 @@
     function scrollToBilanSection(sectionId) {
       const el = document.getElementById(sectionId);
       if (!el) return;
-      const headerHeight = document.getElementById('mainHeader')?.offsetHeight || 104;
+      const headerHeight = document.getElementById('mainHeader')?.offsetHeight || 44;
       const quickBarHeight = document.getElementById('quickAccessBar')?.offsetHeight || 44;
       const offset = headerHeight + quickBarHeight + 12;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
@@ -2025,6 +2012,7 @@
     function goHome() {
       appMode = 'home';
       bilanReturnOrigin = null;
+      document.getElementById('topHeaderRow').classList.remove('hidden');
       document.getElementById('returnToBilanBar').classList.add('hidden');
       document.getElementById('standaloneBanner').classList.add('hidden');
       document.getElementById('quickAccessBar').classList.add('hidden');
@@ -2061,17 +2049,13 @@
     function enterBilanMode(targetTab) {
       appMode = 'bilan';
       bilanReturnOrigin = null;
+      document.getElementById('topHeaderRow').classList.add('hidden');
       document.getElementById('view-home').classList.add('hidden');
       document.getElementById('workspaceContainer').classList.remove('hidden');
       document.getElementById('mainNav').classList.remove('hidden');
       document.getElementById('standaloneBanner').classList.add('hidden');
       document.getElementById('returnToBilanBar').classList.add('hidden');
 
-      document.getElementById('modeBadge').textContent = state.surveillanceMode ? 'Surveillance' : 'Bilan victime';
-      document.getElementById('ageBadgeContainer').classList.remove('hidden');
-      document.getElementById('btnHeaderHome').classList.remove('hidden');
-      document.getElementById('btnHeaderCloseFiche').classList.remove('hidden');
-      document.getElementById('btnHeaderReset').classList.remove('hidden');
       document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
 
       syncSurveillanceUI();
@@ -2082,6 +2066,7 @@
     function openStandaloneTool(tabName) {
       appMode = 'consultation';
       bilanReturnOrigin = null;
+      document.getElementById('topHeaderRow').classList.remove('hidden');
       document.getElementById('view-home').classList.add('hidden');
       document.getElementById('workspaceContainer').classList.remove('hidden');
       document.getElementById('mainNav').classList.add('hidden');
@@ -2164,6 +2149,7 @@
     function goToToolFromBilan(tabName, originElementId, originLabel) {
       appMode = 'bilan';
       bilanReturnOrigin = { targetId: originElementId, label: originLabel };
+      document.getElementById('topHeaderRow').classList.add('hidden');
       document.getElementById('returnToBilanLabel').textContent = `Vous consultez cet outil depuis le bilan (${originLabel})`;
       document.getElementById('returnToBilanBar').classList.remove('hidden');
       document.getElementById('standaloneBanner').classList.add('hidden');
@@ -2280,7 +2266,10 @@
     function syncSurveillanceUI() {
       const initBlocks = document.getElementById('initialBilanBlocks');
       const survBanner = document.getElementById('surveillanceModeBanner');
-      const initLinks = document.getElementById('quickInitialLinks');
+      const qaIdentite = document.getElementById('qaIdentite');
+      const qaRegard1 = document.getElementById('qaRegard1');
+      const qaRegard2 = document.getElementById('qaRegard2');
+      const qaRegard3 = document.getElementById('qaRegard3');
       const btnReopen = document.getElementById('btnReopenInitial');
       const initFooter = document.getElementById('initialFooterActions');
       const survFooter = document.getElementById('surveillanceFooterActions');
@@ -2297,28 +2286,28 @@
       if (state.surveillanceMode) {
         initBlocks.classList.add('hidden');
         survBanner.classList.remove('hidden');
-        initLinks.classList.add('hidden');
+        qaIdentite.classList.add('hidden');
+        qaRegard1.classList.add('hidden');
+        qaRegard2.classList.add('hidden');
+        qaRegard3.classList.add('hidden');
         btnReopen.classList.remove('hidden');
         initFooter.classList.add('hidden');
         survFooter.classList.remove('hidden');
-        tab1Label.textContent = '1. Surveillance (4e Regard)';
+        tab1Label.textContent = '1. Bilan complémentaire';
         document.getElementById('surveillanceValidatedInfo').textContent = state.bilanValidatedAt
           ? `Initial validé à ${state.bilanValidatedAt}`
           : '';
-        if (appMode === 'bilan') {
-          document.getElementById('modeBadge').textContent = 'Surveillance';
-        }
       } else {
         initBlocks.classList.remove('hidden');
         survBanner.classList.add('hidden');
-        initLinks.classList.remove('hidden');
+        qaIdentite.classList.remove('hidden');
+        qaRegard1.classList.remove('hidden');
+        qaRegard2.classList.remove('hidden');
+        qaRegard3.classList.remove('hidden');
         btnReopen.classList.add('hidden');
         initFooter.classList.remove('hidden');
         survFooter.classList.add('hidden');
-        tab1Label.textContent = '1. Bilan 4 Regards';
-        if (appMode === 'bilan') {
-          document.getElementById('modeBadge').textContent = 'Bilan victime';
-        }
+        tab1Label.textContent = '1. Bilan initial';
       }
       setTimeout(positionQuickAccessBar, 20);
     }
@@ -2375,7 +2364,7 @@
           diffs.push(`Examen : ${current.lesions || 'Aucune lésion'}${current.examenNote ? ' — ' + current.examenNote : ''}`);
         }
         if (current.gestes !== prev.gestes && current.gestes) {
-          diffs.push(`Gestes : ${current.gestes}`);
+          diffs.push(`Observations : ${current.gestes}`);
         }
       }
 
@@ -2492,38 +2481,6 @@
     function syncDouleur(val) {
       document.getElementById('scoreDouleurVal').textContent = `${val}/10`;
       saveAndSync();
-    }
-
-    function recordVitalSnapshot() {
-      const now = new Date().toTimeString().slice(0, 5);
-      const fr = document.getElementById('valFR').value || '-';
-      const frAmp = document.getElementById('mesFrAmplitude').value;
-      const frReg = document.getElementById('mesFrRegularite').value;
-      const spo2 = document.getElementById('valSpO2').value || '-';
-
-      const fc = document.getElementById('valFC').value || '-';
-      const fcAmp = document.getElementById('mesFcAmplitude').value;
-      const fcReg = document.getElementById('mesFcRegularite').value;
-      const pas = document.getElementById('valPAS').value || '-';
-      const pad = document.getElementById('valPAD').value || '-';
-      const trc = document.getElementById('valTRC').value || '-';
-
-      const temp = document.getElementById('valTemp').value || '-';
-      const gly = document.getElementById('valGly').value || '-';
-
-      const entry = `[${now}] FARS(F:${fr}/m, A:${frAmp}, R:${frReg}, S:${spo2}%) | FARTT(F:${fc}bpm, A:${fcAmp}, R:${fcReg}, T:${pas}/${pad}, T:${trc}s) | T°:${temp}°C | Gly:${gly}g/L`;
-      state.vitalsHistory.unshift(entry);
-      renderVitalsHistory();
-      saveAndSync();
-    }
-
-    function renderVitalsHistory() {
-      const box = document.getElementById('vitalsHistoryList');
-      if (state.vitalsHistory.length === 0) {
-        box.innerHTML = '<p class="text-slate-400 italic font-sans text-[11px]">Aucun relevé horodaté.</p>';
-        return;
-      }
-      box.innerHTML = state.vitalsHistory.map(item => `<div class="pse-card px-2 py-1 rounded border text-[11px]">${item}</div>`).join('');
     }
 
     // =========================================================
@@ -3345,6 +3302,7 @@
       const lesionsStr = state.lesions.length > 0
         ? state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; ')
         : 'Aucune lésion';
+      const obsText = document.getElementById('r4Gestes').value.trim();
 
       const regDec = document.getElementById('regulationDecision').value;
       const regNote = document.getElementById('regulationNotes').value;
@@ -3388,6 +3346,7 @@
             <div class="mt-2 text-xs space-y-0.5">
               <div><strong>Douleur EN :</strong> ${douleur}/10${autreScore ? ' • <strong>Autre score :</strong> ' + autreScore : ''}</div>
               <div><strong>O₂ :</strong> ${o2Str} • <strong>Lésions :</strong> ${lesionsStr}</div>
+              ${obsText ? `<div><strong>Observations :</strong> ${obsText}</div>` : ''}
             </div>
           `
         }
@@ -3431,7 +3390,7 @@
         `2. Bilan circonstanciel : ${circStr}`,
         `3. 2e Regard : ${r2Output}.`,
         `4. Interrogatoire : ${interroStr}`,
-        `5. Mesures & Scores : [FARS: ${farsPlain}] | [FARTT: ${farttPlain}] | [${tempPlain}] | [${glyPlain}] | [${gcsPlain}] | [${wallacePlain}] ; Douleur EN ${douleur}/10${autreScore ? ' ; ' + autreScore : ''} ; O₂ : ${o2Str} ; Lésions : ${lesionsStr}.`
+        `5. Mesures & Scores : [FARS: ${farsPlain}] | [FARTT: ${farttPlain}] | [${tempPlain}] | [${glyPlain}] | [${gcsPlain}] | [${wallacePlain}] ; Douleur EN ${douleur}/10${autreScore ? ' ; ' + autreScore : ''} ; O₂ : ${o2Str} ; Lésions : ${lesionsStr}${obsText ? ' ; Observations : ' + obsText : ''}.`
       ];
 
       state.surveillanceEntries.forEach((s, idx) => {
@@ -3678,7 +3637,6 @@
       syncDouleur(document.getElementById('scoreDouleurRange').value);
       renderLesionPins();
       renderLesionsList();
-      renderVitalsHistory();
       renderWallaceGrid();
       evaluateVitals();
       generateSummary();
@@ -3729,7 +3687,6 @@
       syncSurveillanceUI();
       renderLesionPins();
       renderLesionsList();
-      renderVitalsHistory();
       renderWallaceGrid();
       evaluateVitals();
       generateSummary();
