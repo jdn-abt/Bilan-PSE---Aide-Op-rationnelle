@@ -2408,18 +2408,18 @@
     function buildEvalSnapshot() {
       return {
         pqrst: [
-          document.getElementById('pqrstProvoqué par').value.trim(),
-          document.getElementById('pqrstQualité').value.trim(),
-          document.getElementById('pqrstRégion').value.trim(),
-          document.getElementById('pqrstSévérité').value.trim(),
-          document.getElementById('pqrstTemps').value.trim()
+          document.getElementById('pqrstP').value.trim(),
+          document.getElementById('pqrstQ').value.trim(),
+          document.getElementById('pqrstR').value.trim(),
+          document.getElementById('pqrstS').value.trim(),
+          document.getElementById('pqrstT').value.trim()
         ].join(' | '),
         mhtaf: [
-          document.getElementById('mhtafMaladie').value.trim(),
-          document.getElementById('mhtafHospitalisation').value.trim(),
-          document.getElementById('mhtafTraitement').value.trim(),
-          document.getElementById('mhtafAllergie').value.trim(),
-          document.getElementById('mhtafFacteurs aggravants').value.trim()
+          document.getElementById('mhtafM').value.trim(),
+          document.getElementById('mhtafH').value.trim(),
+          document.getElementById('mhtafT').value.trim(),
+          document.getElementById('mhtafA').value.trim(),
+          document.getElementById('mhtafF').value.trim()
         ].join(' | '),
         examenNote: document.getElementById('r4ExamenNote').value.trim(),
         lesions: state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; '),
@@ -4091,12 +4091,10 @@
         else el.value = '';
       });
 
-      const fFace = document.getElementById('fastFace');
-      const fArm = document.getElementById('fastArm');
-      const fSpeech = document.getElementById('fastSpeech');
-      if (fFace) fFace.checked = false;
-      if (fArm) fArm.checked = false;
-      if (fSpeech) fSpeech.checked = false;
+      ['fastFace', 'fastArm', 'fastSpeech'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
 
       const painRange = document.getElementById('scoreDouleurRange');
       if (painRange) {
