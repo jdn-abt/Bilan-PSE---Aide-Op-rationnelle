@@ -612,7 +612,7 @@
           </div>
         </div>
 
-        <!-- BLOCS DU BILAN INITIAL (CONSERVÉS À L'IDENTIQUE EN MODE INITIAL, MASQUÉS EN BILAN COMPLÉMENTAIRE) -->
+        <!-- BLOCS DU BILAN INITIAL -->
         <div id="initialBilanBlocks" class="space-y-4">
 
           <!-- IDENTIFICATION VICTIME -->
@@ -915,7 +915,7 @@
 
                   <div>
                     <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Orientation (T/E/P)</label>
-                    <select id="r3NeuroOrientation" class="w-full rounded border px-2 py-1 text-[11px]" onchange="syncFromComplementTwin('farttOrientation', this.value)">
+                    <select id="r3NeuroOrientation" class="w-full rounded border px-2 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroOrientation', this.value)">
                       <option value="Orientée (Temps/Espace/Pers.)">Orientée (T/E/P)</option>
                       <option value="Désorientée / Confuse">Désorientée / Confuse</option>
                       <option value="Somnolente / Ralentie">Somnolente / Ralentie</option>
@@ -937,7 +937,7 @@
                   <div class="grid grid-cols-2 gap-1.5">
                     <div>
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Sensibilité / Motricité</label>
-                      <select id="r3NeuroMotricite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('farttMotricite', this.value)">
+                      <select id="r3NeuroMotricite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroMotricite', this.value)">
                         <option value="Conservée aux 4 membres">4 membres OK</option>
                         <option value="Déficit membre(s) supérieur(s)">Déficit MS</option>
                         <option value="Déficit membre(s) inférieur(s)">Déficit MI</option>
@@ -947,7 +947,7 @@
                     </div>
                     <div>
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
-                      <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('farttPupilles', this.value)">
+                      <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroPupilles', this.value)">
                         <option value="Isocores et réactives">Isocores/réact.</option>
                         <option value="Anisocorie (asymétriques)">Anisocorie</option>
                         <option value="Myosis serré">Myosis</option>
@@ -962,15 +962,15 @@
                     <div class="text-[10px] font-extrabold text-purple-900 mb-1">FAST :</div>
                     <div class="grid grid-cols-3 gap-1 text-[10px]">
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastFace" class="rounded text-purple-600" onchange="syncFastTwin('farttFastFace', this.checked)" />
+                        <input type="checkbox" id="fastFace" class="rounded text-purple-600" onchange="syncFastTwin('neuroFastFace', this.checked)" />
                         <span><b>F</b>ace</span>
                       </label>
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastArm" class="rounded text-purple-600" onchange="syncFastTwin('farttFastArm', this.checked)" />
+                        <input type="checkbox" id="fastArm" class="rounded text-purple-600" onchange="syncFastTwin('neuroFastArm', this.checked)" />
                         <span><b>A</b>rm</span>
                       </label>
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastSpeech" class="rounded text-purple-600" onchange="syncFastTwin('farttFastSpeech', this.checked)" />
+                        <input type="checkbox" id="fastSpeech" class="rounded text-purple-600" onchange="syncFastTwin('neuroFastSpeech', this.checked)" />
                         <span><b>S</b>peech</span>
                       </label>
                     </div>
@@ -1087,7 +1087,7 @@
             </div>
           </div>
 
-          <!-- PHASE 3 : MESURER (FARS & FARTT ; EN MODE COMPLÉMENTAIRE : + ÉLÉMENTS DANS FARS/FARTT + CARTOUCHE NEUROLOGIQUE VIOLET) -->
+          <!-- PHASE 3 : MESURER -->
           <div id="sec-mesurer" class="space-y-3 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
@@ -1097,7 +1097,7 @@
               <span class="text-[11px] text-slate-500">Normes appliquées : <strong id="normesLabel" class="font-bold">Adulte</strong></span>
             </div>
 
-            <!-- CARTOUCHES FARS & FARTT (ET NEUROLOGIQUE VIOLET EN BILAN COMPLÉMENTAIRE) -->
+            <!-- CARTOUCHES FARS, FARTT & NEUROLOGIQUE (EN MODE BILAN COMPLÉMENTAIRE) -->
             <div id="mesurerCartouchesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
               <!-- CARTOUCHE FARS -->
@@ -1890,7 +1890,7 @@
                 <div class="font-bold text-slate-700">Repères de lecture :</div>
                 <p>• Les constantes et scores anormaux sont mis en évidence en <strong>gras coloré</strong> avec <strong>⚠</strong>.</p>
                 <p>• Le 2e Regard indique uniquement les détresses présentes, ou <strong>Néant</strong>.</p>
-                <p>• Chaque bilan de surveillance horodaté ajoute un cartouche dédié (ou <em>Inchangé</em> si identique).</p>
+                <p>• Les bilans complémentaires ne modifient pas le bilan initial figé et ajoutent un cartouche <strong>Surveillance</strong> horodaté.</p>
               </div>
             </div>
           </div>
@@ -2070,6 +2070,7 @@
       bilanValidatedAt: null,
       surveillanceMode: false,
       initialBaseline: null,
+      lockedInitialSummaryData: null,
       surveillanceEntries: []
     };
 
@@ -2271,6 +2272,12 @@
     }
 
     function openComplementFromSynthese() {
+      if (!state.bilanValidated) {
+        state.lockedInitialSummaryData = buildTransmissionInitialData();
+        state.initialBaseline = buildEvalSnapshot();
+        state.bilanValidated = true;
+        state.bilanValidatedAt = new Date().toTimeString().slice(0, 5);
+      }
       state.surveillanceMode = true;
       syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
@@ -2391,17 +2398,23 @@
         examenNote: document.getElementById('r4ExamenNote').value.trim(),
         lesions: state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; '),
         fr: document.getElementById('valFR').value.trim(),
+        frStatus: document.getElementById('statusFR').textContent,
         frAmp: document.getElementById('mesFrAmplitude').value,
         frReg: document.getElementById('mesFrRegularite').value,
         spo2: document.getElementById('valSpO2').value.trim(),
+        spo2Status: document.getElementById('statusSpO2').textContent,
         bruits: document.getElementById('farsBruits').value,
         cyanose: document.getElementById('farsCyanose').value,
         fc: document.getElementById('valFC').value.trim(),
+        fcStatus: document.getElementById('statusFC').textContent,
         fcAmp: document.getElementById('mesFcAmplitude').value,
         fcReg: document.getElementById('mesFcRegularite').value,
         pas: document.getElementById('valPAS').value.trim(),
+        pasStatus: document.getElementById('statusPAS').textContent,
         pad: document.getElementById('valPAD').value.trim(),
+        padStatus: document.getElementById('statusPAD').textContent,
         trc: document.getElementById('valTRC').value.trim(),
+        trcStatus: document.getElementById('statusTRC').textContent,
         coloration: document.getElementById('farttColoration').value,
         peau: document.getElementById('farttPeau').value,
         orientation: document.getElementById('neuroOrientation').value,
@@ -2413,9 +2426,13 @@
           document.getElementById('neuroFastSpeech').checked ? 'S' : ''
         ].filter(Boolean).join('+'),
         temp: document.getElementById('valTemp').value.trim(),
+        tempStatus: document.getElementById('statusTemp').textContent,
         gly: document.getElementById('valGly').value.trim(),
+        glyStatus: document.getElementById('statusGly').textContent,
         douleur: document.getElementById('scoreDouleurRange').value,
+        glasgowTotal: state.glasgow.total,
         glasgow: `${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m})`,
+        wallaceTotal: state.wallaceTotal,
         wallace: `${state.wallaceTotal}%`,
         autreScore: document.getElementById('r4AutreScore').value.trim(),
         gestes: document.getElementById('r4Gestes').value.trim()
@@ -2428,6 +2445,7 @@
       state.bilanValidatedAt = nowStr;
       state.surveillanceMode = true;
       state.initialBaseline = buildEvalSnapshot();
+      state.lockedInitialSummaryData = buildTransmissionInitialData();
 
       generateSummary();
       syncCartoucheClinicalFromBase();
@@ -2511,6 +2529,18 @@
       setTimeout(positionQuickAccessBar, 20);
     }
 
+    function formatDiffItemWithAlert(label, val, unit, statusText, extra = '') {
+      const kind = getVitalStatusKind(statusText);
+      const alertLabel = kind === 'high' ? ' ⚠ TROP ÉLEVÉ' : (kind === 'low' ? ' ⚠ TROP BAS' : '');
+      const cls = kind === 'high' ? 'tx-anom-high' : (kind === 'low' ? 'tx-anom-low' : 'font-semibold');
+      const displayVal = val ? `${val}${unit}` : '—';
+      const extraStr = extra ? ` (${extra})` : '';
+      return {
+        html: `<span class="${cls}">${label} : ${displayVal}${extraStr}${alertLabel}</span>`,
+        plain: `${label} : ${displayVal}${extraStr}${alertLabel}`
+      };
+    }
+
     function recordSurveillanceBilan() {
       const nowStr = new Date().toTimeString().slice(0, 5);
       const current = buildEvalSnapshot();
@@ -2520,74 +2550,128 @@
 
       const diffs = [];
       if (prev) {
-        if (current.fr !== prev.fr || current.frAmp !== prev.frAmp || current.frReg !== prev.frReg) {
-          diffs.push(`FARS FR : ${current.fr || '-'} /min (${current.frAmp}, ${current.frReg})`);
+        if (current.fr !== prev.fr || current.frStatus !== prev.frStatus || current.frAmp !== prev.frAmp || current.frReg !== prev.frReg) {
+          diffs.push(formatDiffItemWithAlert('FARS — Fréquence (FR)', current.fr, ' /min', current.frStatus, `${current.frAmp}, ${current.frReg}`));
         }
-        if (current.spo2 !== prev.spo2) {
-          diffs.push(`FARS SpO₂ : ${current.spo2 || '-'} %`);
+        if (current.spo2 !== prev.spo2 || current.spo2Status !== prev.spo2Status) {
+          diffs.push(formatDiffItemWithAlert('FARS — SpO₂', current.spo2, ' %', current.spo2Status));
         }
         if (current.bruits !== prev.bruits) {
-          diffs.push(`FARS Bruits ventilatoires : ${current.bruits}`);
+          const abn = current.bruits && current.bruits !== 'Aucun bruit anormal';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}FARS — Bruits ventilatoires : ${current.bruits}</span>`,
+            plain: `${abn ? '⚠ ' : ''}FARS — Bruits ventilatoires : ${current.bruits}`
+          });
         }
         if (current.cyanose !== prev.cyanose) {
-          diffs.push(`FARS Cyanose : ${current.cyanose}`);
+          const abn = current.cyanose && current.cyanose !== 'Absente';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}FARS — Cyanose : ${current.cyanose}</span>`,
+            plain: `${abn ? '⚠ ' : ''}FARS — Cyanose : ${current.cyanose}`
+          });
         }
-        if (current.fc !== prev.fc || current.fcAmp !== prev.fcAmp || current.fcReg !== prev.fcReg) {
-          diffs.push(`FARTT FC : ${current.fc || '-'} bpm (${current.fcAmp}, ${current.fcReg})`);
+        if (current.fc !== prev.fc || current.fcStatus !== prev.fcStatus || current.fcAmp !== prev.fcAmp || current.fcReg !== prev.fcReg) {
+          diffs.push(formatDiffItemWithAlert('FARTT — Fréquence (FC)', current.fc, ' bpm', current.fcStatus, `${current.fcAmp}, ${current.fcReg}`));
         }
-        if (current.pas !== prev.pas || current.pad !== prev.pad) {
-          diffs.push(`FARTT TA : ${current.pas || '?'}/${current.pad || '?'} mmHg`);
+        if (current.pas !== prev.pas || current.pad !== prev.pad || current.pasStatus !== prev.pasStatus || current.padStatus !== prev.padStatus) {
+          const taKind = (getVitalStatusKind(current.pasStatus) === 'high' || getVitalStatusKind(current.padStatus) === 'high') ? 'high'
+            : ((getVitalStatusKind(current.pasStatus) === 'low' || getVitalStatusKind(current.padStatus) === 'low') ? 'low' : 'normal');
+          const tag = taKind === 'high' ? ' ⚠ TROP ÉLEVÉ' : (taKind === 'low' ? ' ⚠ TROP BAS' : '');
+          const cls = taKind === 'high' ? 'tx-anom-high' : (taKind === 'low' ? 'tx-anom-low' : 'font-semibold');
+          diffs.push({
+            html: `<span class="${cls}">FARTT — Tension (TA) : ${current.pas || '?'}/${current.pad || '?'} mmHg${tag}</span>`,
+            plain: `FARTT — Tension (TA) : ${current.pas || '?'}/${current.pad || '?'} mmHg${tag}`
+          });
         }
-        if (current.trc !== prev.trc) {
-          diffs.push(`FARTT TRC : ${current.trc || '-'} s`);
+        if (current.trc !== prev.trc || current.trcStatus !== prev.trcStatus) {
+          diffs.push(formatDiffItemWithAlert('FARTT — TRC', current.trc, ' s', current.trcStatus));
         }
         if (current.coloration !== prev.coloration) {
-          diffs.push(`FARTT Coloration : ${current.coloration}`);
+          const abn = current.coloration && current.coloration !== 'Normale (rosée)';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}FARTT — Coloration : ${current.coloration}</span>`,
+            plain: `${abn ? '⚠ ' : ''}FARTT — Coloration : ${current.coloration}`
+          });
         }
         if (current.peau !== prev.peau) {
-          diffs.push(`FARTT Peau : ${current.peau}`);
+          const abn = current.peau && current.peau !== 'Chaude et sèche (normale)';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}FARTT — Peau : ${current.peau}</span>`,
+            plain: `${abn ? '⚠ ' : ''}FARTT — Peau : ${current.peau}`
+          });
         }
         if (current.orientation !== prev.orientation) {
-          diffs.push(`Neurologique Orientation : ${current.orientation}`);
+          const abn = current.orientation && !current.orientation.startsWith('Orientée');
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Neurologique — Orientation : ${current.orientation}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Neurologique — Orientation : ${current.orientation}`
+          });
         }
         if (current.motricite !== prev.motricite) {
-          diffs.push(`Neurologique Sensibilité/Motricité : ${current.motricite}`);
+          const abn = current.motricite && current.motricite !== 'Conservée aux 4 membres';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Neurologique — Sensibilité/Motricité : ${current.motricite}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Neurologique — Sensibilité/Motricité : ${current.motricite}`
+          });
         }
         if (current.pupilles !== prev.pupilles) {
-          diffs.push(`Neurologique Pupilles : ${current.pupilles}`);
+          const abn = current.pupilles && current.pupilles !== 'Isocores et réactives';
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Neurologique — Pupilles : ${current.pupilles}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Neurologique — Pupilles : ${current.pupilles}`
+          });
         }
         if (current.fast !== prev.fast) {
-          diffs.push(`Neurologique FAST : ${current.fast || 'Aucun signe'}`);
+          const abn = Boolean(current.fast);
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Neurologique — FAST : ${current.fast || 'Négatif'}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Neurologique — FAST : ${current.fast || 'Négatif'}`
+          });
         }
-        if (current.temp !== prev.temp) {
-          diffs.push(`Température : ${current.temp || '-'} °C`);
+        if (current.temp !== prev.temp || current.tempStatus !== prev.tempStatus) {
+          diffs.push(formatDiffItemWithAlert('Température', current.temp, ' °C', current.tempStatus));
         }
-        if (current.gly !== prev.gly) {
-          diffs.push(`Glycémie : ${current.gly || '-'} g/L`);
+        if (current.gly !== prev.gly || current.glyStatus !== prev.glyStatus) {
+          diffs.push(formatDiffItemWithAlert('Glycémie', current.gly, ' g/L', current.glyStatus));
         }
         if (current.glasgow !== prev.glasgow) {
-          diffs.push(`Glasgow : ${current.glasgow}`);
+          const abn = current.glasgowTotal < 15;
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Glasgow : ${current.glasgow}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Glasgow : ${current.glasgow}`
+          });
         }
         if (current.wallace !== prev.wallace) {
-          diffs.push(`Wallace : ${current.wallace}`);
+          const abn = current.wallaceTotal >= 10;
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Wallace : ${current.wallace}</span>`,
+            plain: `${abn ? '⚠ ' : ''}Wallace : ${current.wallace}`
+          });
         }
         if (current.douleur !== prev.douleur) {
-          diffs.push(`Douleur EN : ${current.douleur}/10`);
+          const abn = parseInt(current.douleur, 10) >= 6;
+          diffs.push({
+            html: `<span class="${abn ? 'tx-anom-high' : ''}">${abn ? '⚠ ' : ''}Douleur EN : ${current.douleur}/10</span>`,
+            plain: `${abn ? '⚠ ' : ''}Douleur EN : ${current.douleur}/10`
+          });
         }
         if (current.autreScore !== prev.autreScore && current.autreScore) {
-          diffs.push(`Score : ${current.autreScore}`);
+          diffs.push({ html: `<span>Autre score : ${current.autreScore}</span>`, plain: `Autre score : ${current.autreScore}` });
         }
         if (current.pqrst !== prev.pqrst && current.pqrst) {
-          diffs.push(`PQRST : ${current.pqrst}`);
+          diffs.push({ html: `<span>PQRST : ${current.pqrst}</span>`, plain: `PQRST : ${current.pqrst}` });
         }
         if (current.mhtaf !== prev.mhtaf && current.mhtaf) {
-          diffs.push(`MHTAF : ${current.mhtaf}`);
+          diffs.push({ html: `<span>MHTAF : ${current.mhtaf}</span>`, plain: `MHTAF : ${current.mhtaf}` });
         }
         if (current.lesions !== prev.lesions || current.examenNote !== prev.examenNote) {
-          diffs.push(`Examen : ${current.lesions || 'Aucune lésion'}${current.examenNote ? ' — ' + current.examenNote : ''}`);
+          diffs.push({
+            html: `<span>Examen : ${current.lesions || 'Aucune lésion'}${current.examenNote ? ' — ' + current.examenNote : ''}</span>`,
+            plain: `Examen : ${current.lesions || 'Aucune lésion'}${current.examenNote ? ' — ' + current.examenNote : ''}`
+          });
         }
         if (current.gestes !== prev.gestes && current.gestes) {
-          diffs.push(`Observations : ${current.gestes}`);
+          diffs.push({ html: `<span>Observations : ${current.gestes}</span>`, plain: `Observations : ${current.gestes}` });
         }
       }
 
@@ -3359,7 +3443,7 @@
     }
 
     // =========================================================
-    // 8. STRUCTURED TRANSMISSION SUMMARY (CARTOUCHES + SURVEILLANCE)
+    // 8. STRUCTURED TRANSMISSION SUMMARY (LOCKED INITIAL + SURVEILLANCE)
     // =========================================================
     function getVitalStatusKind(statusText) {
       if (!statusText) return 'none';
@@ -3385,7 +3469,7 @@
       return `${label} ${val}${unit}${extra ? ' (' + extra + ')' : ''}${alertLabel}`;
     }
 
-    function generateSummary() {
+    function buildTransmissionInitialData() {
       const nom = (document.getElementById('vicNom').value || '').toUpperCase();
       const prenom = document.getElementById('vicPrenom').value || '';
       const age = document.getElementById('vicAgeTexte').value || '';
@@ -3435,38 +3519,27 @@
 
       const interroStr = `PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`;
 
-      // FARS values + clinical
       const frVal = document.getElementById('valFR').value;
       const frSt = document.getElementById('statusFR').textContent;
       const frAmp = document.getElementById('mesFrAmplitude').value;
       const frReg = document.getElementById('mesFrRegularite').value;
       const spo2Val = document.getElementById('valSpO2').value;
       const spo2St = document.getElementById('statusSpO2').textContent;
-      const bruitsVal = document.getElementById('farsBruits').value;
-      const cyanoseVal = document.getElementById('farsCyanose').value;
-
-      const bruitsAbn = bruitsVal && bruitsVal !== 'Aucun bruit anormal';
-      const cyanoseAbn = cyanoseVal && cyanoseVal !== 'Absente';
 
       const farsHtml = [
         formatTxBadge('F — FR', frVal, '/min', frSt),
         `<span>A : ${frAmp}</span>`,
         `<span>R : ${frReg}</span>`,
-        formatTxBadge('S — SpO₂', spo2Val, '%', spo2St),
-        `<span class="${bruitsAbn ? 'tx-anom-high' : ''}">${bruitsAbn ? '⚠ ' : ''}Bruits : ${bruitsVal}</span>`,
-        `<span class="${cyanoseAbn ? 'tx-anom-high' : ''}">${cyanoseAbn ? '⚠ ' : ''}Cyanose : ${cyanoseVal}</span>`
+        formatTxBadge('S — SpO₂', spo2Val, '%', spo2St)
       ].join(' • ');
 
       const farsPlain = [
         formatPlainBadge('F — FR', frVal, '/min', frSt),
         `A: ${frAmp}`,
         `R: ${frReg}`,
-        formatPlainBadge('S — SpO₂', spo2Val, '%', spo2St),
-        `${bruitsAbn ? '⚠ ' : ''}Bruits: ${bruitsVal}`,
-        `${cyanoseAbn ? '⚠ ' : ''}Cyanose: ${cyanoseVal}`
+        formatPlainBadge('S — SpO₂', spo2Val, '%', spo2St)
       ].join(' | ');
 
-      // FARTT values + clinical
       const fcVal = document.getElementById('valFC').value;
       const fcSt = document.getElementById('statusFC').textContent;
       const fcAmp = document.getElementById('mesFcAmplitude').value;
@@ -3477,24 +3550,6 @@
       const padSt = document.getElementById('statusPAD').textContent;
       const trcVal = document.getElementById('valTRC').value;
       const trcSt = document.getElementById('statusTRC').textContent;
-
-      const colorationVal = document.getElementById('farttColoration').value;
-      const peauVal = document.getElementById('farttPeau').value;
-      const orientVal = document.getElementById('neuroOrientation').value;
-      const motriciteVal = document.getElementById('neuroMotricite').value;
-      const pupillesVal = document.getElementById('neuroPupilles').value;
-      const fastList = [
-        document.getElementById('neuroFastFace').checked ? 'Face' : '',
-        document.getElementById('neuroFastArm').checked ? 'Arm' : '',
-        document.getElementById('neuroFastSpeech').checked ? 'Speech' : ''
-      ].filter(Boolean);
-
-      const colAbn = colorationVal && colorationVal !== 'Normale (rosée)';
-      const peauAbn = peauVal && peauVal !== 'Chaude et sèche (normale)';
-      const orientAbn = orientVal && !orientVal.startsWith('Orientée');
-      const motAbn = motriciteVal && motriciteVal !== 'Conservée aux 4 membres';
-      const pupAbn = pupillesVal && pupillesVal !== 'Isocores et réactives';
-      const fastAbn = fastList.length > 0;
 
       const taKind = (getVitalStatusKind(pasSt) === 'high' || getVitalStatusKind(padSt) === 'high') ? 'high'
         : ((getVitalStatusKind(pasSt) === 'low' || getVitalStatusKind(padSt) === 'low') ? 'low' : 'normal');
@@ -3509,16 +3564,7 @@
         `<span>A : ${fcAmp}</span>`,
         `<span>R : ${fcReg}</span>`,
         taHtml,
-        formatTxBadge('T — TRC', trcVal, ' s', trcSt),
-        `<span class="${colAbn ? 'tx-anom-high' : ''}">${colAbn ? '⚠ ' : ''}Coloration : ${colorationVal}</span>`,
-        `<span class="${peauAbn ? 'tx-anom-high' : ''}">${peauAbn ? '⚠ ' : ''}Peau : ${peauVal}</span>`
-      ].join(' • ');
-
-      const neuroHtml = [
-        `<span class="${orientAbn ? 'tx-anom-high' : ''}">${orientAbn ? '⚠ ' : ''}Orientation : ${orientVal}</span>`,
-        `<span class="${motAbn ? 'tx-anom-high' : ''}">${motAbn ? '⚠ ' : ''}Sens./Motr. : ${motriciteVal}</span>`,
-        `<span class="${pupAbn ? 'tx-anom-high' : ''}">${pupAbn ? '⚠ ' : ''}Pupilles : ${pupillesVal}</span>`,
-        `<span class="${fastAbn ? 'tx-anom-high' : ''}">${fastAbn ? '⚠ ' : ''}FAST : ${fastAbn ? fastList.join(', ') : 'Négatif'}</span>`
+        formatTxBadge('T — TRC', trcVal, ' s', trcSt)
       ].join(' • ');
 
       const farttPlain = [
@@ -3526,19 +3572,9 @@
         `A: ${fcAmp}`,
         `R: ${fcReg}`,
         (pasVal || padVal) ? `T — TA ${pasVal || '?'}/${padVal || '?'} mmHg${taKind !== 'normal' ? ' [⚠ ' + taKind.toUpperCase() + ']' : ''}` : 'T — TA: —',
-        formatPlainBadge('T — TRC', trcVal, ' s', trcSt),
-        `${colAbn ? '⚠ ' : ''}Coloration: ${colorationVal}`,
-        `${peauAbn ? '⚠ ' : ''}Peau: ${peauVal}`
+        formatPlainBadge('T — TRC', trcVal, ' s', trcSt)
       ].join(' | ');
 
-      const neuroPlain = [
-        `${orientAbn ? '⚠ ' : ''}Orientation: ${orientVal}`,
-        `${motAbn ? '⚠ ' : ''}Sens./Motr.: ${motriciteVal}`,
-        `${pupAbn ? '⚠ ' : ''}Pupilles: ${pupillesVal}`,
-        `${fastAbn ? '⚠ ' : ''}FAST: ${fastAbn ? fastList.join(', ') : 'Négatif'}`
-      ].join(' | ');
-
-      // Temp & Glycémie
       const tempVal = document.getElementById('valTemp').value;
       const tempSt = document.getElementById('statusTemp').textContent;
       const tempHtml = formatTxBadge('T°', tempVal, ' °C', tempSt);
@@ -3549,7 +3585,6 @@
       const glyHtml = formatTxBadge('Glycémie', glyVal, ' g/L', glySt);
       const glyPlain = formatPlainBadge('Glycémie', glyVal, ' g/L', glySt);
 
-      // Glasgow & Wallace
       const gcsAbn = state.glasgow.total < 15;
       const gcsHtml = gcsAbn
         ? `<span class="tx-anom-high">⚠ Glasgow ${state.glasgow.total}/15 (Y${state.glasgow.y} V${state.glasgow.v} M${state.glasgow.m})</span>`
@@ -3572,15 +3607,46 @@
         : 'Aucune lésion';
       const obsText = document.getElementById('r4Gestes').value.trim();
 
+      return {
+        identiteStr,
+        circStr,
+        r2Output,
+        interroStr,
+        farsHtml,
+        farttHtml,
+        tempHtml,
+        glyHtml,
+        gcsHtml,
+        wallaceHtml,
+        douleur,
+        autreScore,
+        o2Str,
+        lesionsStr,
+        obsText,
+        farsPlain,
+        farttPlain,
+        tempPlain,
+        glyPlain,
+        gcsPlain,
+        wallacePlain
+      };
+    }
+
+    function generateSummary() {
+      // Les données initiales figées ne sont pas modifiées par les bilans complémentaires
+      const initData = (state.bilanValidated && state.lockedInitialSummaryData)
+        ? state.lockedInitialSummaryData
+        : buildTransmissionInitialData();
+
       const regDec = document.getElementById('regulationDecision').value;
       const regNote = document.getElementById('regulationNotes').value;
       const regStr = `${regDec}${regNote ? ' (' + regNote + ')' : ''}`;
 
       const structuredBlocks = [
-        { num: '1', title: 'Identité victime', content: `<span>${identiteStr}.</span>` },
-        { num: '2', title: 'Bilan circonstanciel', content: `<span>${circStr}</span>` },
-        { num: '3', title: '2e Regard', content: `<span>${r2Output}.</span>` },
-        { num: '4', title: 'Interrogatoire', content: `<span>${interroStr}</span>` },
+        { num: '1', title: 'Identité victime', content: `<span>${initData.identiteStr}.</span>` },
+        { num: '2', title: 'Bilan circonstanciel', content: `<span>${initData.circStr}</span>` },
+        { num: '3', title: '2e Regard', content: `<span>${initData.r2Output}.</span>` },
+        { num: '4', title: 'Interrogatoire', content: `<span>${initData.interroStr}</span>` },
         {
           num: '5',
           title: 'Mesures & Scores',
@@ -3588,43 +3654,38 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5 text-xs">
               <div class="fars-field-box border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider mb-0.5">FARS</div>
-                <div class="leading-relaxed">${farsHtml}</div>
+                <div class="leading-relaxed">${initData.farsHtml}</div>
               </div>
               <div class="fartt-field-box border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider mb-0.5">FARTT</div>
-                <div class="leading-relaxed">${farttHtml}</div>
-              </div>
-              <div class="sm:col-span-2 neuro-complement-box border rounded-lg p-2">
-                <div class="font-extrabold text-[10px] uppercase tracking-wider text-purple-800 mb-0.5">NEUROLOGIQUE</div>
-                <div class="leading-relaxed">${neuroHtml}</div>
+                <div class="leading-relaxed">${initData.farttHtml}</div>
               </div>
               <div class="pse-subtle border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider text-slate-500 mb-0.5">T°</div>
-                <div>${tempHtml}</div>
+                <div>${initData.tempHtml}</div>
               </div>
               <div class="pse-subtle border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider text-slate-500 mb-0.5">GLYCÉMIE</div>
-                <div>${glyHtml}</div>
+                <div>${initData.glyHtml}</div>
               </div>
               <div class="pse-subtle border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider text-slate-500 mb-0.5">GLASGOW</div>
-                <div>${gcsHtml}</div>
+                <div>${initData.gcsHtml}</div>
               </div>
               <div class="pse-subtle border rounded-lg p-2">
                 <div class="font-extrabold text-[10px] uppercase tracking-wider text-slate-500 mb-0.5">WALLACE</div>
-                <div>${wallaceHtml}</div>
+                <div>${initData.wallaceHtml}</div>
               </div>
             </div>
             <div class="mt-2 text-xs space-y-0.5">
-              <div><strong>Douleur EN :</strong> ${douleur}/10${autreScore ? ' • <strong>Autre score :</strong> ' + autreScore : ''}</div>
-              <div><strong>O₂ :</strong> ${o2Str} • <strong>Lésions :</strong> ${lesionsStr}</div>
-              ${obsText ? `<div><strong>Observations :</strong> ${obsText}</div>` : ''}
+              <div><strong>Douleur EN :</strong> ${initData.douleur}/10${initData.autreScore ? ' • <strong>Autre score :</strong> ' + initData.autreScore : ''}</div>
+              <div><strong>O₂ :</strong> ${initData.o2Str} • <strong>Lésions :</strong> ${initData.lesionsStr}</div>
+              ${initData.obsText ? `<div><strong>Observations :</strong> ${initData.obsText}</div>` : ''}
             </div>
           `
         }
       ];
 
-      // Cartouches de surveillance horodatés
       const survCardsHtml = state.surveillanceEntries.map((s, idx) => `
         <div class="pse-card border-2 border-cyan-500/50 rounded-xl p-3 shadow-xs">
           <div class="flex items-center justify-between mb-1">
@@ -3635,7 +3696,7 @@
           </div>
           ${s.isUnchanged
             ? '<div class="text-xs italic text-slate-500">Inchangé</div>'
-            : `<ul class="text-xs space-y-1 list-disc pl-4 font-medium">${s.diffs.map(d => `<li>${d}</li>`).join('')}</ul>`
+            : `<ul class="text-xs space-y-1 list-disc pl-4 font-medium">${s.diffs.map(d => `<li>${typeof d === 'string' ? d : d.html}</li>`).join('')}</ul>`
           }
         </div>
       `).join('');
@@ -3658,18 +3719,19 @@
       }
 
       const plainLines = [
-        `1. Identité victime : ${identiteStr}.`,
-        `2. Bilan circonstanciel : ${circStr}`,
-        `3. 2e Regard : ${r2Output}.`,
-        `4. Interrogatoire : ${interroStr}`,
-        `5. Mesures & Scores : [FARS: ${farsPlain}] | [FARTT: ${farttPlain}] | [Neurologique: ${neuroPlain}] | [${tempPlain}] | [${glyPlain}] | [${gcsPlain}] | [${wallacePlain}] ; Douleur EN ${douleur}/10${autreScore ? ' ; ' + autreScore : ''} ; O₂ : ${o2Str} ; Lésions : ${lesionsStr}${obsText ? ' ; Observations : ' + obsText : ''}.`
+        `1. Identité victime : ${initData.identiteStr}.`,
+        `2. Bilan circonstanciel : ${initData.circStr}`,
+        `3. 2e Regard : ${initData.r2Output}.`,
+        `4. Interrogatoire : ${initData.interroStr}`,
+        `5. Mesures & Scores : [FARS: ${initData.farsPlain}] | [FARTT: ${initData.farttPlain}] | [${initData.tempPlain}] | [${initData.glyPlain}] | [${initData.gcsPlain}] | [${initData.wallacePlain}] ; Douleur EN ${initData.douleur}/10${initData.autreScore ? ' ; ' + initData.autreScore : ''} ; O₂ : ${initData.o2Str} ; Lésions : ${initData.lesionsStr}${initData.obsText ? ' ; Observations : ' + initData.obsText : ''}.`
       ];
 
       state.surveillanceEntries.forEach((s, idx) => {
         if (s.isUnchanged) {
           plainLines.push(`Surveillance #${idx + 1} (${s.time}) : Inchangé.`);
         } else {
-          plainLines.push(`Surveillance #${idx + 1} (${s.time}) : ${s.diffs.join(' ; ')}.`);
+          const plainDiffs = s.diffs.map(d => typeof d === 'string' ? d : d.plain);
+          plainLines.push(`Surveillance #${idx + 1} (${s.time}) : ${plainDiffs.join(' ; ')}.`);
         }
       });
 
@@ -3952,6 +4014,7 @@
       state.bilanValidatedAt = null;
       state.surveillanceMode = false;
       state.initialBaseline = null;
+      state.lockedInitialSummaryData = null;
       state.surveillanceEntries = [];
       resetRcp();
       onNatureChange();
