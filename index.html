@@ -564,8 +564,7 @@
             <button type="button" id="qaRegard1" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">1er Regard</button>
             <button type="button" id="qaRegard2" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">2e Regard</button>
             <button type="button" id="qaRegard3" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">3e Regard</button>
-            <button type="button" id="qaComplementClinique" onclick="scrollToBilanSection('sec-complement-clinique')" class="step-pill hidden bg-sky-500/15 text-sky-600 border border-sky-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">Clinique</button>
-            <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">Évaluation</button>
+            <button type="button" onclick="scrollToBilanSection('sec-evaluation')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg">Évaluation</button>
             <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg">Mesurer (FARS/FARTT)</button>
             <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg">Scores</button>
             <button type="button" id="btnReopenInitial" onclick="reopenInitialBilan()" class="step-pill hidden text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 border border-amber-500/40 px-2.5 py-1 rounded-lg">
@@ -792,7 +791,7 @@
 
                   <div>
                     <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Bruits ventilatoires</label>
-                    <select id="r3VentBruits" class="w-full rounded border px-2 py-1 text-xs" onchange="saveAndSync()">
+                    <select id="r3VentBruits" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplementTwin('survVentBruits', this.value)">
                       <option value="Aucun bruit anormal">Aucun bruit anormal</option>
                       <option value="Sifflements (asthme/bronchospasme)">Sifflements</option>
                       <option value="Ronflements (chute de langue)">Ronflements</option>
@@ -804,7 +803,7 @@
 
                   <div>
                     <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cyanose</label>
-                    <select id="r3VentCyanose" class="w-full rounded border px-2 py-1 text-xs" onchange="saveAndSync()">
+                    <select id="r3VentCyanose" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplementTwin('survVentCyanose', this.value)">
                       <option value="Absente">Absente</option>
                       <option value="Présente — Extrémités / Lèvres">Présente — Extrémités / Lèvres</option>
                       <option value="Présente — Généralisée">Présente — Généralisée</option>
@@ -863,7 +862,7 @@
 
                   <div>
                     <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Coloration cutanée / muqueuses</label>
-                    <select id="r3CircColoration" class="w-full rounded border px-2 py-1 text-xs" onchange="saveAndSync()">
+                    <select id="r3CircColoration" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplementTwin('survCircColoration', this.value)">
                       <option value="Normale (rosée)">Normale (rosée)</option>
                       <option value="Pâleur cutanée / conjonctives pâles">Pâleur / conjonctives pâles</option>
                       <option value="Marbrures (genoux / membres)">Marbrures</option>
@@ -874,7 +873,7 @@
 
                   <div>
                     <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sensation peau au toucher</label>
-                    <select id="r3CircPeau" class="w-full rounded border px-2 py-1 text-xs" onchange="saveAndSync()">
+                    <select id="r3CircPeau" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplementTwin('survCircPeau', this.value)">
                       <option value="Chaude et sèche (normale)">Chaude et sèche (normale)</option>
                       <option value="Froide et moite (sueurs froides)">Froide et moite (sueurs)</option>
                       <option value="Froide et sèche">Froide et sèche</option>
@@ -893,7 +892,7 @@
 
                   <div>
                     <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Orientation (T/E/P)</label>
-                    <select id="r3NeuroOrientation" class="w-full rounded border px-2 py-1 text-[11px]" onchange="saveAndSync()">
+                    <select id="r3NeuroOrientation" class="w-full rounded border px-2 py-1 text-[11px]" onchange="syncFromComplementTwin('survNeuroOrientation', this.value)">
                       <option value="Orientée (Temps/Espace/Pers.)">Orientée (T/E/P)</option>
                       <option value="Désorientée / Confuse">Désorientée / Confuse</option>
                       <option value="Somnolente / Ralentie">Somnolente / Ralentie</option>
@@ -915,7 +914,7 @@
                   <div class="grid grid-cols-2 gap-1.5">
                     <div>
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Sensibilité / Motricité</label>
-                      <select id="r3NeuroMotricite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+                      <select id="r3NeuroMotricite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('survNeuroMotricite', this.value)">
                         <option value="Conservée aux 4 membres">4 membres OK</option>
                         <option value="Déficit membre(s) supérieur(s)">Déficit MS</option>
                         <option value="Déficit membre(s) inférieur(s)">Déficit MI</option>
@@ -925,7 +924,7 @@
                     </div>
                     <div>
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
-                      <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
+                      <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('survNeuroPupilles', this.value)">
                         <option value="Isocores et réactives">Isocores/réact.</option>
                         <option value="Anisocorie (asymétriques)">Anisocorie</option>
                         <option value="Myosis serré">Myosis</option>
@@ -940,15 +939,15 @@
                     <div class="text-[10px] font-extrabold text-purple-900 mb-1">FAST :</div>
                     <div class="grid grid-cols-3 gap-1 text-[10px]">
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastFace" class="rounded text-purple-600" onchange="saveAndSync()" />
+                        <input type="checkbox" id="fastFace" class="rounded text-purple-600" onchange="syncFastTwin('survFastFace', this.checked)" />
                         <span><b>F</b>ace</span>
                       </label>
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastArm" class="rounded text-purple-600" onchange="saveAndSync()" />
+                        <input type="checkbox" id="fastArm" class="rounded text-purple-600" onchange="syncFastTwin('survFastArm', this.checked)" />
                         <span><b>A</b>rm</span>
                       </label>
                       <label class="flex items-center gap-1 cursor-pointer">
-                        <input type="checkbox" id="fastSpeech" class="rounded text-purple-600" onchange="saveAndSync()" />
+                        <input type="checkbox" id="fastSpeech" class="rounded text-purple-600" onchange="syncFastTwin('survFastSpeech', this.checked)" />
                         <span><b>S</b>peech</span>
                       </label>
                     </div>
@@ -962,121 +961,8 @@
 
         </div><!-- END #initialBilanBlocks -->
 
-        <!-- ÉLÉMENTS CLINIQUES COMPLÉMENTAIRES EN MODE BILAN COMPLÉMENTAIRE (SANS MENTION DE 3E REGARD) -->
-        <div id="sec-complement-clinique" class="hidden pse-card rounded-xl border p-3.5 sm:p-4 space-y-3 scroll-mt-32">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2">
-            <h2 class="text-sm sm:text-base font-extrabold">Éléments cliniques complémentaires</h2>
-            <span class="text-[11px] text-slate-500">Ventilatoire • Circulatoire • Neurologique</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- VENTILATOIRE : BRUITS & CYANOSE -->
-            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-2">
-              <h3 class="text-xs font-extrabold text-sky-900 uppercase">Ventilatoire</h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Bruits ventilatoires</label>
-                <select id="survVentBruits" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplement('r3VentBruits', this.value)">
-                  <option value="Aucun bruit anormal">Aucun bruit anormal</option>
-                  <option value="Sifflements (asthme/bronchospasme)">Sifflements</option>
-                  <option value="Ronflements (chute de langue)">Ronflements</option>
-                  <option value="Gargouillements (encombrement)">Gargouillements</option>
-                  <option value="Crépitements (OAP)">Crépitements</option>
-                  <option value="Stridor / Tirage">Stridor / Tirage</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cyanose</label>
-                <select id="survVentCyanose" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplement('r3VentCyanose', this.value)">
-                  <option value="Absente">Absente</option>
-                  <option value="Présente — Extrémités / Lèvres">Présente — Extrémités / Lèvres</option>
-                  <option value="Présente — Généralisée">Présente — Généralisée</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- CIRCULATOIRE : COLORATION & SENSATION PEAU -->
-            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-2">
-              <h3 class="text-xs font-extrabold text-rose-900 uppercase">Circulatoire</h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Coloration cutanée / muqueuses</label>
-                <select id="survCircColoration" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplement('r3CircColoration', this.value)">
-                  <option value="Normale (rosée)">Normale (rosée)</option>
-                  <option value="Pâleur cutanée / conjonctives pâles">Pâleur / conjonctives pâles</option>
-                  <option value="Marbrures (genoux / membres)">Marbrures</option>
-                  <option value="Rougeur / Érythème">Rougeur / Érythème</option>
-                  <option value="Ictère (jaunisse)">Ictère</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sensation peau au toucher</label>
-                <select id="survCircPeau" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplement('r3CircPeau', this.value)">
-                  <option value="Chaude et sèche (normale)">Chaude et sèche (normale)</option>
-                  <option value="Froide et moite (sueurs froides)">Froide et moite (sueurs)</option>
-                  <option value="Froide et sèche">Froide et sèche</option>
-                  <option value="Chaude et moite / Sueurs profuses">Chaude et moite / Sueurs</option>
-                  <option value="Très chaude / Brûlante">Très chaude / Brûlante</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- NEUROLOGIQUE : ORIENTATION, SENSIBILITÉ/MOTRICITÉ, PUPILLES, FAST -->
-            <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-3 space-y-2">
-              <h3 class="text-xs font-extrabold text-purple-900 uppercase">Neurologique</h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Orientation (T/E/P)</label>
-                <select id="survNeuroOrientation" class="w-full rounded border px-2 py-1 text-xs" onchange="syncFromComplement('r3NeuroOrientation', this.value)">
-                  <option value="Orientée (Temps/Espace/Pers.)">Orientée (T/E/P)</option>
-                  <option value="Désorientée / Confuse">Désorientée / Confuse</option>
-                  <option value="Somnolente / Ralentie">Somnolente / Ralentie</option>
-                  <option value="Agitée">Agitée</option>
-                  <option value="Non évaluable (inconsciente)">Non évaluable</option>
-                </select>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Sensibilité / Motricité</label>
-                  <select id="survNeuroMotricite" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplement('r3NeuroMotricite', this.value)">
-                    <option value="Conservée aux 4 membres">4 membres OK</option>
-                    <option value="Déficit membre(s) supérieur(s)">Déficit MS</option>
-                    <option value="Déficit membre(s) inférieur(s)">Déficit MI</option>
-                    <option value="Hémiplégie / Hémiparésie">Hémiplégie</option>
-                    <option value="Paresthésies (fourmillements)">Paresthésies</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
-                  <select id="survNeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplement('r3NeuroPupilles', this.value)">
-                    <option value="Isocores et réactives">Isocores/réact.</option>
-                    <option value="Anisocorie (asymétriques)">Anisocorie</option>
-                    <option value="Myosis serré">Myosis</option>
-                    <option value="Mydriase bilatérale">Mydriase</option>
-                    <option value="Aréactives">Aréactives</option>
-                  </select>
-                </div>
-              </div>
-              <div class="bg-white border border-purple-200/80 rounded-lg p-2">
-                <div class="text-[10px] font-extrabold text-purple-900 mb-1">FAST :</div>
-                <div class="grid grid-cols-3 gap-1 text-[10px]">
-                  <label class="flex items-center gap-1 cursor-pointer">
-                    <input type="checkbox" id="survFastFace" class="rounded text-purple-600" onchange="syncFastFromComplement('fastFace', this.checked)" />
-                    <span><b>F</b>ace</span>
-                  </label>
-                  <label class="flex items-center gap-1 cursor-pointer">
-                    <input type="checkbox" id="survFastArm" class="rounded text-purple-600" onchange="syncFastFromComplement('fastArm', this.checked)" />
-                    <span><b>A</b>rm</span>
-                  </label>
-                  <label class="flex items-center gap-1 cursor-pointer">
-                    <input type="checkbox" id="survFastSpeech" class="rounded text-purple-600" onchange="syncFastFromComplement('fastSpeech', this.checked)" />
-                    <span><b>S</b>peech</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ÉVALUATION (4 PHASES — SANS MENTION "4e REGARD") -->
-        <div id="sec-regard4" class="pse-card rounded-xl border-l-4 border-l-emerald-600 border p-3.5 sm:p-5 space-y-5 scroll-mt-32">
+        <!-- ÉVALUATION (SANS MENTION DE 4E REGARD) -->
+        <div id="sec-evaluation" class="pse-card rounded-xl border-l-4 border-l-emerald-600 border p-3.5 sm:p-5 space-y-5 scroll-mt-32">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2.5">
             <h2 class="text-sm sm:text-base font-extrabold text-emerald-600 flex items-center gap-2">
               <span class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">ÉVALUATION</span>
@@ -1177,7 +1063,7 @@
             </div>
           </div>
 
-          <!-- PHASE 3 : MESURER (SANS CARTOUCHE INTERPRÉTATION AUTO) -->
+          <!-- PHASE 3 : MESURER (FARS & FARTT AVEC ÉLÉMENTS CLINIQUES INTÉGRÉS) -->
           <div id="sec-mesurer" class="space-y-3 scroll-mt-32">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
@@ -1190,7 +1076,7 @@
             <!-- CARTOUCHES FARS & FARTT -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-              <!-- CARTOUCHE FARS -->
+              <!-- CARTOUCHE FARS : F / A / R / S + Bruits ventilatoires & Cyanose -->
               <div class="fars-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
@@ -1248,10 +1134,33 @@
                     <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusSpO2" class="text-[10px] font-extrabold block h-3.5"></span>
                   </div>
+
+                  <!-- Bruits ventilatoires (intégré FARS) -->
+                  <div class="fars-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farsBruits" class="block text-xs font-bold">Bruits ventilatoires</label>
+                    <select id="farsBruits" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3VentBruits', this.value)">
+                      <option value="Aucun bruit anormal">Aucun bruit anormal</option>
+                      <option value="Sifflements (asthme/bronchospasme)">Sifflements</option>
+                      <option value="Ronflements (chute de langue)">Ronflements</option>
+                      <option value="Gargouillements (encombrement)">Gargouillements</option>
+                      <option value="Crépitements (OAP)">Crépitements</option>
+                      <option value="Stridor / Tirage">Stridor / Tirage</option>
+                    </select>
+                  </div>
+
+                  <!-- Cyanose (intégré FARS) -->
+                  <div class="fars-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farsCyanose" class="block text-xs font-bold">Cyanose</label>
+                    <select id="farsCyanose" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3VentCyanose', this.value)">
+                      <option value="Absente">Absente</option>
+                      <option value="Présente — Extrémités / Lèvres">Présente — Extrémités / Lèvres</option>
+                      <option value="Présente — Généralisée">Présente — Généralisée</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
-              <!-- CARTOUCHE FARTT -->
+              <!-- CARTOUCHE FARTT : F / A / R / T / T + Coloration, Sensation peau, Orientation, Sensibilité/Motricité, Pupilles, FAST -->
               <div class="fartt-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
@@ -1329,6 +1238,85 @@
                         <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
                         <span id="statusPAD" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Coloration cutanée / muqueuses (intégré FARTT) -->
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farttColoration" class="block text-xs font-bold">Coloration cutanée / muqueuses</label>
+                    <select id="farttColoration" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3CircColoration', this.value)">
+                      <option value="Normale (rosée)">Normale (rosée)</option>
+                      <option value="Pâleur cutanée / conjonctives pâles">Pâleur / conjonctives pâles</option>
+                      <option value="Marbrures (genoux / membres)">Marbrures</option>
+                      <option value="Rougeur / Érythème">Rougeur / Érythème</option>
+                      <option value="Ictère (jaunisse)">Ictère</option>
+                    </select>
+                  </div>
+
+                  <!-- Sensation peau au toucher (intégré FARTT) -->
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farttPeau" class="block text-xs font-bold">Sensation peau au toucher</label>
+                    <select id="farttPeau" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3CircPeau', this.value)">
+                      <option value="Chaude et sèche (normale)">Chaude et sèche (normale)</option>
+                      <option value="Froide et moite (sueurs froides)">Froide et moite (sueurs)</option>
+                      <option value="Froide et sèche">Froide et sèche</option>
+                      <option value="Chaude et moite / Sueurs profuses">Chaude et moite / Sueurs</option>
+                      <option value="Très chaude / Brûlante">Très chaude / Brûlante</option>
+                    </select>
+                  </div>
+
+                  <!-- Orientation (intégré FARTT) -->
+                  <div class="sm:col-span-2 fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farttOrientation" class="block text-xs font-bold">Orientation (T/E/P)</label>
+                    <select id="farttOrientation" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroOrientation', this.value)">
+                      <option value="Orientée (Temps/Espace/Pers.)">Orientée (T/E/P)</option>
+                      <option value="Désorientée / Confuse">Désorientée / Confuse</option>
+                      <option value="Somnolente / Ralentie">Somnolente / Ralentie</option>
+                      <option value="Agitée">Agitée</option>
+                      <option value="Non évaluable (inconsciente)">Non évaluable</option>
+                    </select>
+                  </div>
+
+                  <!-- Sensibilité / Motricité (intégré FARTT) -->
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farttMotricite" class="block text-xs font-bold">Sensibilité / Motricité</label>
+                    <select id="farttMotricite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroMotricite', this.value)">
+                      <option value="Conservée aux 4 membres">4 membres OK</option>
+                      <option value="Déficit membre(s) supérieur(s)">Déficit MS</option>
+                      <option value="Déficit membre(s) inférieur(s)">Déficit MI</option>
+                      <option value="Hémiplégie / Hémiparésie">Hémiplégie</option>
+                      <option value="Paresthésies (fourmillements)">Paresthésies</option>
+                    </select>
+                  </div>
+
+                  <!-- Pupilles (intégré FARTT) -->
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <label for="farttPupilles" class="block text-xs font-bold">Pupilles</label>
+                    <select id="farttPupilles" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroPupilles', this.value)">
+                      <option value="Isocores et réactives">Isocores/réact.</option>
+                      <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                      <option value="Myosis serré">Myosis</option>
+                      <option value="Mydriase bilatérale">Mydriase</option>
+                      <option value="Aréactives">Aréactives</option>
+                    </select>
+                  </div>
+
+                  <!-- FAST (intégré FARTT) -->
+                  <div class="sm:col-span-2 fartt-field-box p-2.5 rounded-lg border space-y-1">
+                    <span class="block text-xs font-bold">FAST</span>
+                    <div class="grid grid-cols-3 gap-2 text-xs pt-0.5">
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="farttFastFace" class="rounded text-rose-600" onchange="syncFastTwin('fastFace', this.checked)" />
+                        <span><b>F</b>ace</span>
+                      </label>
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="farttFastArm" class="rounded text-rose-600" onchange="syncFastTwin('fastArm', this.checked)" />
+                        <span><b>A</b>rm</span>
+                      </label>
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="farttFastSpeech" class="rounded text-rose-600" onchange="syncFastTwin('fastSpeech', this.checked)" />
+                        <span><b>S</b>peech</span>
+                      </label>
                     </div>
                   </div>
                 </div>
@@ -1423,7 +1411,7 @@
             <textarea id="r4Gestes" rows="3" placeholder="Saisir les observations..." class="w-full rounded-lg border px-3 py-2 text-xs sm:text-sm" oninput="saveAndSync()"></textarea>
           </div>
 
-          <!-- ACTIONS BAS DE FICHE : VALIDER BILAN INITIAL / HORODATER SURVEILLANCE / BILAN CENTRE 15 -->
+          <!-- ACTIONS BAS DE FICHE -->
           <div class="pt-3.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-3">
             <div id="initialFooterActions" class="flex flex-wrap items-center gap-2.5">
               <button type="button" onclick="validateInitialBilan()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
@@ -1816,16 +1804,13 @@
               <p class="text-xs text-slate-500">Message bâti selon la structure de transmission pour une lecture claire au médecin régulateur</p>
             </div>
             <div class="flex flex-wrap gap-2 no-print">
-              <button onclick="generateSummary()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                🔄 Actualiser
+              <button onclick="openComplementFromSynthese()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow transition">
+                + Réaliser un bilan complémentaire
               </button>
-              <button onclick="copySummary()" id="btnCopySummary" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
-                📋 Copier le bilan
-              </button>
-              <button onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow">
+              <button onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
                 ✓ Clôturer & Archiver
               </button>
-              <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">
+              <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
                 🖨️ Imprimer / PDF
               </button>
             </div>
@@ -1834,7 +1819,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <!-- CARTOUCHE STRUCTURE DE TRANSMISSION (MESSAGE STRUCTURÉ PRINCIPAL) -->
             <div class="lg:col-span-8 bg-amber-50/75 border-2 border-amber-300/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-              <div class="flex items-center justify-between border-b border-amber-300/80 pb-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/80 pb-2.5">
                 <div class="flex items-center gap-2">
                   <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-2">
                     <span>📡</span>
@@ -1842,7 +1827,12 @@
                   </h3>
                   <span id="initialValidatedBadge" class="hidden text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded">Bilan initial validé</span>
                 </div>
-                <span class="text-[11px] font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-full">Centre 15</span>
+                <div class="flex items-center gap-2 no-print">
+                  <button type="button" onclick="copySummary()" id="btnCopySummary" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-3 py-1 rounded-lg shadow transition">
+                    📋 Copier le bilan
+                  </button>
+                  <span class="text-[11px] font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-full">Centre 15</span>
+                </div>
               </div>
 
               <div id="transmissionStructuredCards" class="space-y-2.5 text-xs sm:text-sm"></div>
@@ -2075,7 +2065,7 @@
       loadArchivesFromStorage();
       loadFromStorage();
       updateO2HintOnly();
-      syncComplementFieldsFromState();
+      syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
       renderSilhouettes();
       renderWallaceGrid();
@@ -2160,7 +2150,7 @@
 
       document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
 
-      syncComplementFieldsFromState();
+      syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
       showOnlyTab(targetTab);
       setTimeout(positionQuickAccessBar, 20);
@@ -2249,6 +2239,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openComplementFromSynthese() {
+      state.surveillanceMode = true;
+      syncCartoucheClinicalFromBase();
+      syncSurveillanceUI();
+      saveAndSync();
+      switchTab('bilan');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function goToToolFromBilan(tabName, originElementId, originLabel) {
       appMode = 'bilan';
       bilanReturnOrigin = { targetId: originElementId, label: originLabel };
@@ -2307,36 +2306,36 @@
     // =========================================================
     // 3B. VALIDATION BILAN INITIAL & SURVEILLANCE WORKFLOW
     // =========================================================
-    function syncComplementFieldsFromState() {
-      const map = [
-        ['survVentBruits', 'r3VentBruits'],
-        ['survVentCyanose', 'r3VentCyanose'],
-        ['survCircColoration', 'r3CircColoration'],
-        ['survCircPeau', 'r3CircPeau'],
-        ['survNeuroOrientation', 'r3NeuroOrientation'],
-        ['survNeuroMotricite', 'r3NeuroMotricite'],
-        ['survNeuroPupilles', 'r3NeuroPupilles']
+    function syncCartoucheClinicalFromBase() {
+      const pairs = [
+        ['farsBruits', 'r3VentBruits'],
+        ['farsCyanose', 'r3VentCyanose'],
+        ['farttColoration', 'r3CircColoration'],
+        ['farttPeau', 'r3CircPeau'],
+        ['farttOrientation', 'r3NeuroOrientation'],
+        ['farttMotricite', 'r3NeuroMotricite'],
+        ['farttPupilles', 'r3NeuroPupilles']
       ];
-      map.forEach(([survId, baseId]) => {
-        const sEl = document.getElementById(survId);
+      pairs.forEach(([cartId, baseId]) => {
+        const cEl = document.getElementById(cartId);
         const bEl = document.getElementById(baseId);
-        if (sEl && bEl) sEl.value = bEl.value;
+        if (cEl && bEl) cEl.value = bEl.value;
       });
-      const fFace = document.getElementById('survFastFace');
-      const fArm = document.getElementById('survFastArm');
-      const fSpeech = document.getElementById('survFastSpeech');
+      const fFace = document.getElementById('farttFastFace');
+      const fArm = document.getElementById('farttFastArm');
+      const fSpeech = document.getElementById('farttFastSpeech');
       if (fFace) fFace.checked = document.getElementById('fastFace').checked;
       if (fArm) fArm.checked = document.getElementById('fastArm').checked;
       if (fSpeech) fSpeech.checked = document.getElementById('fastSpeech').checked;
     }
 
-    function syncFromComplement(baseId, value) {
+    function syncClinicalField(baseId, value) {
       const baseEl = document.getElementById(baseId);
       if (baseEl) baseEl.value = value;
       saveAndSync();
     }
 
-    function syncFastFromComplement(baseCheckId, checked) {
+    function syncFastTwin(baseCheckId, checked) {
       const baseEl = document.getElementById(baseCheckId);
       if (baseEl) baseEl.checked = checked;
       saveAndSync();
@@ -2364,12 +2363,24 @@
         frAmp: document.getElementById('mesFrAmplitude').value,
         frReg: document.getElementById('mesFrRegularite').value,
         spo2: document.getElementById('valSpO2').value.trim(),
+        bruits: document.getElementById('farsBruits').value,
+        cyanose: document.getElementById('farsCyanose').value,
         fc: document.getElementById('valFC').value.trim(),
         fcAmp: document.getElementById('mesFcAmplitude').value,
         fcReg: document.getElementById('mesFcRegularite').value,
         pas: document.getElementById('valPAS').value.trim(),
         pad: document.getElementById('valPAD').value.trim(),
         trc: document.getElementById('valTRC').value.trim(),
+        coloration: document.getElementById('farttColoration').value,
+        peau: document.getElementById('farttPeau').value,
+        orientation: document.getElementById('farttOrientation').value,
+        motricite: document.getElementById('farttMotricite').value,
+        pupilles: document.getElementById('farttPupilles').value,
+        fast: [
+          document.getElementById('farttFastFace').checked ? 'F' : '',
+          document.getElementById('farttFastArm').checked ? 'A' : '',
+          document.getElementById('farttFastSpeech').checked ? 'S' : ''
+        ].filter(Boolean).join('+'),
         temp: document.getElementById('valTemp').value.trim(),
         gly: document.getElementById('valGly').value.trim(),
         douleur: document.getElementById('scoreDouleurRange').value,
@@ -2388,7 +2399,7 @@
       state.initialBaseline = buildEvalSnapshot();
 
       generateSummary();
-      syncComplementFieldsFromState();
+      syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
       saveAndSync();
       switchTab('synthese');
@@ -2405,12 +2416,10 @@
     function syncSurveillanceUI() {
       const initBlocks = document.getElementById('initialBilanBlocks');
       const survBanner = document.getElementById('surveillanceModeBanner');
-      const compClinique = document.getElementById('sec-complement-clinique');
       const qaIdentite = document.getElementById('qaIdentite');
       const qaRegard1 = document.getElementById('qaRegard1');
       const qaRegard2 = document.getElementById('qaRegard2');
       const qaRegard3 = document.getElementById('qaRegard3');
-      const qaComp = document.getElementById('qaComplementClinique');
       const btnReopen = document.getElementById('btnReopenInitial');
       const initFooter = document.getElementById('initialFooterActions');
       const survFooter = document.getElementById('surveillanceFooterActions');
@@ -2427,12 +2436,10 @@
       if (state.surveillanceMode) {
         initBlocks.classList.add('hidden');
         survBanner.classList.remove('hidden');
-        compClinique.classList.remove('hidden');
         qaIdentite.classList.add('hidden');
         qaRegard1.classList.add('hidden');
         qaRegard2.classList.add('hidden');
         qaRegard3.classList.add('hidden');
-        qaComp.classList.remove('hidden');
         btnReopen.classList.remove('hidden');
         initFooter.classList.add('hidden');
         survFooter.classList.remove('hidden');
@@ -2443,12 +2450,10 @@
       } else {
         initBlocks.classList.remove('hidden');
         survBanner.classList.add('hidden');
-        compClinique.classList.add('hidden');
         qaIdentite.classList.remove('hidden');
         qaRegard1.classList.remove('hidden');
         qaRegard2.classList.remove('hidden');
         qaRegard3.classList.remove('hidden');
-        qaComp.classList.add('hidden');
         btnReopen.classList.add('hidden');
         initFooter.classList.remove('hidden');
         survFooter.classList.add('hidden');
@@ -2472,6 +2477,12 @@
         if (current.spo2 !== prev.spo2) {
           diffs.push(`FARS SpO₂ : ${current.spo2 || '-'} %`);
         }
+        if (current.bruits !== prev.bruits) {
+          diffs.push(`FARS Bruits ventilatoires : ${current.bruits}`);
+        }
+        if (current.cyanose !== prev.cyanose) {
+          diffs.push(`FARS Cyanose : ${current.cyanose}`);
+        }
         if (current.fc !== prev.fc || current.fcAmp !== prev.fcAmp || current.fcReg !== prev.fcReg) {
           diffs.push(`FARTT FC : ${current.fc || '-'} bpm (${current.fcAmp}, ${current.fcReg})`);
         }
@@ -2480,6 +2491,24 @@
         }
         if (current.trc !== prev.trc) {
           diffs.push(`FARTT TRC : ${current.trc || '-'} s`);
+        }
+        if (current.coloration !== prev.coloration) {
+          diffs.push(`FARTT Coloration : ${current.coloration}`);
+        }
+        if (current.peau !== prev.peau) {
+          diffs.push(`FARTT Peau : ${current.peau}`);
+        }
+        if (current.orientation !== prev.orientation) {
+          diffs.push(`FARTT Orientation : ${current.orientation}`);
+        }
+        if (current.motricite !== prev.motricite) {
+          diffs.push(`FARTT Sensibilité/Motricité : ${current.motricite}`);
+        }
+        if (current.pupilles !== prev.pupilles) {
+          diffs.push(`FARTT Pupilles : ${current.pupilles}`);
+        }
+        if (current.fast !== prev.fast) {
+          diffs.push(`FARTT FAST : ${current.fast || 'Aucun signe'}`);
         }
         if (current.temp !== prev.temp) {
           diffs.push(`Température : ${current.temp || '-'} °C`);
@@ -3357,29 +3386,38 @@
 
       const interroStr = `PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`;
 
-      // FARS values
+      // FARS values + clinical
       const frVal = document.getElementById('valFR').value;
       const frSt = document.getElementById('statusFR').textContent;
       const frAmp = document.getElementById('mesFrAmplitude').value;
       const frReg = document.getElementById('mesFrRegularite').value;
       const spo2Val = document.getElementById('valSpO2').value;
       const spo2St = document.getElementById('statusSpO2').textContent;
+      const bruitsVal = document.getElementById('farsBruits').value;
+      const cyanoseVal = document.getElementById('farsCyanose').value;
+
+      const bruitsAbn = bruitsVal && bruitsVal !== 'Aucun bruit anormal';
+      const cyanoseAbn = cyanoseVal && cyanoseVal !== 'Absente';
 
       const farsHtml = [
         formatTxBadge('F — FR', frVal, '/min', frSt),
         `<span>A : ${frAmp}</span>`,
         `<span>R : ${frReg}</span>`,
-        formatTxBadge('S — SpO₂', spo2Val, '%', spo2St)
+        formatTxBadge('S — SpO₂', spo2Val, '%', spo2St),
+        `<span class="${bruitsAbn ? 'tx-anom-high' : ''}">${bruitsAbn ? '⚠ ' : ''}Bruits : ${bruitsVal}</span>`,
+        `<span class="${cyanoseAbn ? 'tx-anom-high' : ''}">${cyanoseAbn ? '⚠ ' : ''}Cyanose : ${cyanoseVal}</span>`
       ].join(' • ');
 
       const farsPlain = [
         formatPlainBadge('F — FR', frVal, '/min', frSt),
         `A: ${frAmp}`,
         `R: ${frReg}`,
-        formatPlainBadge('S — SpO₂', spo2Val, '%', spo2St)
+        formatPlainBadge('S — SpO₂', spo2Val, '%', spo2St),
+        `${bruitsAbn ? '⚠ ' : ''}Bruits: ${bruitsVal}`,
+        `${cyanoseAbn ? '⚠ ' : ''}Cyanose: ${cyanoseVal}`
       ].join(' | ');
 
-      // FARTT values
+      // FARTT values + clinical
       const fcVal = document.getElementById('valFC').value;
       const fcSt = document.getElementById('statusFC').textContent;
       const fcAmp = document.getElementById('mesFcAmplitude').value;
@@ -3390,6 +3428,24 @@
       const padSt = document.getElementById('statusPAD').textContent;
       const trcVal = document.getElementById('valTRC').value;
       const trcSt = document.getElementById('statusTRC').textContent;
+
+      const colorationVal = document.getElementById('farttColoration').value;
+      const peauVal = document.getElementById('farttPeau').value;
+      const orientVal = document.getElementById('farttOrientation').value;
+      const motriciteVal = document.getElementById('farttMotricite').value;
+      const pupillesVal = document.getElementById('farttPupilles').value;
+      const fastList = [
+        document.getElementById('farttFastFace').checked ? 'Face' : '',
+        document.getElementById('farttFastArm').checked ? 'Arm' : '',
+        document.getElementById('farttFastSpeech').checked ? 'Speech' : ''
+      ].filter(Boolean);
+
+      const colAbn = colorationVal && colorationVal !== 'Normale (rosée)';
+      const peauAbn = peauVal && peauVal !== 'Chaude et sèche (normale)';
+      const orientAbn = orientVal && !orientVal.startsWith('Orientée');
+      const motAbn = motriciteVal && motriciteVal !== 'Conservée aux 4 membres';
+      const pupAbn = pupillesVal && pupillesVal !== 'Isocores et réactives';
+      const fastAbn = fastList.length > 0;
 
       const taKind = (getVitalStatusKind(pasSt) === 'high' || getVitalStatusKind(padSt) === 'high') ? 'high'
         : ((getVitalStatusKind(pasSt) === 'low' || getVitalStatusKind(padSt) === 'low') ? 'low' : 'normal');
@@ -3404,7 +3460,13 @@
         `<span>A : ${fcAmp}</span>`,
         `<span>R : ${fcReg}</span>`,
         taHtml,
-        formatTxBadge('T — TRC', trcVal, ' s', trcSt)
+        formatTxBadge('T — TRC', trcVal, ' s', trcSt),
+        `<span class="${colAbn ? 'tx-anom-high' : ''}">${colAbn ? '⚠ ' : ''}Coloration : ${colorationVal}</span>`,
+        `<span class="${peauAbn ? 'tx-anom-high' : ''}">${peauAbn ? '⚠ ' : ''}Peau : ${peauVal}</span>`,
+        `<span class="${orientAbn ? 'tx-anom-high' : ''}">${orientAbn ? '⚠ ' : ''}Orientation : ${orientVal}</span>`,
+        `<span class="${motAbn ? 'tx-anom-high' : ''}">${motAbn ? '⚠ ' : ''}Sens./Motr. : ${motriciteVal}</span>`,
+        `<span class="${pupAbn ? 'tx-anom-high' : ''}">${pupAbn ? '⚠ ' : ''}Pupilles : ${pupillesVal}</span>`,
+        `<span class="${fastAbn ? 'tx-anom-high' : ''}">${fastAbn ? '⚠ ' : ''}FAST : ${fastAbn ? fastList.join(', ') : 'Négatif'}</span>`
       ].join(' • ');
 
       const farttPlain = [
@@ -3412,7 +3474,13 @@
         `A: ${fcAmp}`,
         `R: ${fcReg}`,
         (pasVal || padVal) ? `T — TA ${pasVal || '?'}/${padVal || '?'} mmHg${taKind !== 'normal' ? ' [⚠ ' + taKind.toUpperCase() + ']' : ''}` : 'T — TA: —',
-        formatPlainBadge('T — TRC', trcVal, ' s', trcSt)
+        formatPlainBadge('T — TRC', trcVal, ' s', trcSt),
+        `${colAbn ? '⚠ ' : ''}Coloration: ${colorationVal}`,
+        `${peauAbn ? '⚠ ' : ''}Peau: ${peauVal}`,
+        `${orientAbn ? '⚠ ' : ''}Orientation: ${orientVal}`,
+        `${motAbn ? '⚠ ' : ''}Sens./Motr.: ${motriciteVal}`,
+        `${pupAbn ? '⚠ ' : ''}Pupilles: ${pupillesVal}`,
+        `${fastAbn ? '⚠ ' : ''}FAST: ${fastAbn ? fastList.join(', ') : 'Négatif'}`
       ].join(' | ');
 
       // Temp & Glycémie
@@ -3778,7 +3846,7 @@
       onNatureChange();
       onAgeCategoryChange();
       updateO2HintOnly();
-      syncComplementFieldsFromState();
+      syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
       syncDouleur(document.getElementById('scoreDouleurRange').value);
       renderLesionPins();
@@ -3830,7 +3898,7 @@
       onNatureChange();
       onAgeCategoryChange();
       updateO2HintOnly();
-      syncComplementFieldsFromState();
+      syncCartoucheClinicalFromBase();
       syncSurveillanceUI();
       renderLesionPins();
       renderLesionsList();
