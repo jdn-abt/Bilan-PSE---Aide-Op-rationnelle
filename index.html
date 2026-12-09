@@ -6,6 +6,10 @@
   <title>Bilan PSE — Aide Secourisme</title>
   <link rel="icon" type="image/png" href="logo_bilan_pse.png" />
   <link rel="apple-touch-icon" href="logo_bilan_pse.png" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap');
@@ -4150,6 +4154,17 @@
     function resetAllData() {
       if (!confirm('Effacer la fiche en cours et démarrer un nouveau bilan ?')) return;
       clearCurrentFormFields();
+    }
+
+    // =========================================================
+    // 11. PWA & OFFLINE SERVICE WORKER
+    // =========================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Enregistrement Service Worker impossible :', err);
+        });
+      });
     }
   </script>
 </body>
