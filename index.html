@@ -3513,19 +3513,19 @@
       const r2Output = r2Detresses.length > 0 ? r2Detresses.join(' ; ') : 'Néant';
 
       const pqrstItems = [
-        document.getElementById('pqrstP').value ? `P: ${document.getElementById('pqrstP').value}` : '',
-        document.getElementById('pqrstQ').value ? `Q: ${document.getElementById('pqrstQ').value}` : '',
-        document.getElementById('pqrstR').value ? `R: ${document.getElementById('pqrstR').value}` : '',
-        document.getElementById('pqrstS').value ? `S: ${document.getElementById('pqrstS').value}` : '',
-        document.getElementById('pqrstT').value ? `T: ${document.getElementById('pqrstT').value}` : ''
+        document.getElementById('pqrstP').value ? `Provoqué par: ${document.getElementById('pqrstP').value}` : '',
+        document.getElementById('pqrstQ').value ? `Qualité: ${document.getElementById('pqrstQ').value}` : '',
+        document.getElementById('pqrstR').value ? `Région: ${document.getElementById('pqrstR').value}` : '',
+        document.getElementById('pqrstS').value ? `Sévérité: ${document.getElementById('pqrstS').value}` : '',
+        document.getElementById('pqrstT').value ? `Temps: ${document.getElementById('pqrstT').value}` : ''
       ].filter(Boolean);
 
       const mhtafItems = [
-        document.getElementById('mhtafM').value ? `M: ${document.getElementById('mhtafM').value}` : '',
-        document.getElementById('mhtafH').value ? `H: ${document.getElementById('mhtafH').value}` : '',
-        document.getElementById('mhtafT').value ? `T: ${document.getElementById('mhtafT').value}` : '',
-        document.getElementById('mhtafA').value ? `A: ${document.getElementById('mhtafA').value}` : '',
-        document.getElementById('mhtafF').value ? `F: ${document.getElementById('mhtafF').value}` : ''
+        document.getElementById('mhtafM').value ? `Maladie: ${document.getElementById('mhtafM').value}` : '',
+        document.getElementById('mhtafH').value ? `Hospitalisation: ${document.getElementById('mhtafH').value}` : '',
+        document.getElementById('mhtafT').value ? `Traitement: ${document.getElementById('mhtafT').value}` : '',
+        document.getElementById('mhtafA').value ? `Allergie: ${document.getElementById('mhtafA').value}` : '',
+        document.getElementById('mhtafF').value ? `Facteur aggravant: ${document.getElementById('mhtafF').value}` : ''
       ].filter(Boolean);
 
       const interroStr = `PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`;
