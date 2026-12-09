@@ -516,10 +516,9 @@
               </p>
             </div>
             <div class="mt-5 space-y-2">
-              <button type="button" onclick="startNewVictime(false)" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow transition">
+              <button onclick="startNewVictime(false)" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow transition">
                 + Nouvelle fiche victime
               </button>
- 
               <button id="btnResumeDraft" onclick="resumeCurrentVictime()" class="hidden w-full py-2 px-4 bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/50 font-bold rounded-xl text-xs transition">
                 ▶ Reprendre la fiche en cours (<span id="draftVictimName">Victime</span>)
               </button>
@@ -672,7 +671,7 @@
                 <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 mb-3">
                   <h2 class="text-sm sm:text-base font-extrabold text-amber-600 flex items-center gap-2">
                     <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded">1er REGARD</span>
-                    Circonstanciel
+                    Circonstanciel & Sécurité
                   </h2>
                 </div>
 
@@ -693,18 +692,17 @@
                       <input type="text" id="r1NatureAutre" placeholder="Précisez la nature..." class="w-full rounded-lg border-amber-400 bg-amber-50/40 border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
                     </div>
                   </div>
-
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Circonstances & Mécanisme</label>
-                  <textarea id="r1Circonstances" rows="2" placeholder="Cinétique, hauteur, contexte..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()"></textarea>
-                  </div>
-                </div>
-                  
-                <div class="mt-2.5">
+                  <div>
                     <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Renforts / Moyens</label>
                     <input type="text" id="r1Renforts" placeholder="SMUR, FDO..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()" />
                   </div>
                 </div>
+
+                <div class="mt-2.5">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Circonstances & Mécanisme</label>
+                  <textarea id="r1Circonstances" rows="2" placeholder="Cinétique, hauteur, contexte..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()"></textarea>
+                </div>
+              </div>
 
               <!-- 2E REGARD : URGENCES VITALES & GESTES IMMÉDIATS -->
               <div id="sec-regard2" class="pse-card rounded-xl border-l-4 border-l-red-600 border p-3.5 sm:p-4 scroll-mt-32">
@@ -797,9 +795,8 @@
                         <option value="Lente">Lente</option>
                       </select>
                       <select id="r3VentAmplitude" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
-                        <option value="Normale" selected>Normale</option>
+                        <option value="Normale" selected>Ample</option>
                         <option value="Superficielle">Superf.</option>
-                        <option value="Ample">Ample</option>
                       </select>
                       <select id="r3VentRegularite" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
                         <option value="Régulière" selected>Régulier</option>
@@ -1000,7 +997,7 @@
           <div class="space-y-2.5">
             <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
-              Phase Interroger : PQRST & MHTAF
+              Phase Interroger
             </h3>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
@@ -1126,9 +1123,8 @@
                     <span class="block text-xs font-bold">A — Amplitude</span>
                     <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
-                      <option value="Normale">Normale</option>
+                      <option value="Normale">Ample</option>
                       <option value="Superficielle">Superficielle</option>
-                      <option value="Ample">Ample</option>
                     </select>
                   </div>
 
