@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bilan PSE — Aide Secourisme</title>
+  <title>Bilan PSE — Aide Secourisme & Régulation 15</title>
   <link rel="icon" type="image/png" href="logo_bilan_pse.png" />
   <link rel="apple-touch-icon" href="logo_bilan_pse.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -949,7 +949,7 @@
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
                       <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroPupilles', this.value)">
                         <option value="Isocores et réactives">Isocores/réact.</option>
-                        <option value="Anisocorie (asymétriques)">Asymétriques</option>
+                        <option value="Anisocorie (asymétriques)">Anisocorie</option>
                         <option value="Myosis serré">Myosis</option>
                         <option value="Mydriase bilatérale">Mydriase</option>
                         <option value="Aréactives">Aréactives</option>
@@ -1003,7 +1003,7 @@
           <div class="space-y-2.5">
             <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
-              Phase Interroger
+              Phase Interroger : PQRST & MHTAF
             </h3>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
@@ -1129,8 +1129,9 @@
                     <span class="block text-xs font-bold">A — Amplitude</span>
                     <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
-                      <option value="Normale">Ample</option>
+                      <option value="Normale">Normale</option>
                       <option value="Superficielle">Superficielle</option>
+                      <option value="Ample">Ample</option>
                     </select>
                   </div>
 
@@ -1186,7 +1187,7 @@
               <div class="fartt-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Circulatoire</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Cartouche FARTT</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
                   </div>
                   <span class="text-[10px] font-bold bg-rose-600/90 text-white px-2 py-0.5 rounded">FARTT</span>
@@ -1329,7 +1330,7 @@
                     <label for="neuroPupilles" class="block text-xs font-bold text-purple-950">Pupilles</label>
                     <select id="neuroPupilles" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroPupilles', this.value)">
                       <option value="Isocores et réactives">Isocores/réact.</option>
-                      <option value="Anisocorie (asymétriques)">Asymétriques</option>
+                      <option value="Anisocorie (asymétriques)">Anisocorie</option>
                       <option value="Myosis serré">Myosis</option>
                       <option value="Mydriase bilatérale">Mydriase</option>
                       <option value="Aréactives">Aréactives</option>
@@ -1519,11 +1520,11 @@
 
           <!-- BODY DIAGRAMS (FRONT & BACK) + LIST -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <!-- FRONT VIEW -->
+            <!-- FRONT VIEW (FACE : DROITE VICTIME À GAUCHE ÉCRAN, GAUCHE VICTIME À DROITE ÉCRAN) -->
             <div class="pse-subtle border rounded-xl p-3 lg:col-span-4 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider">Vue Avant (Face)</span>
-                <span class="text-[11px] font-bold text-slate-500">GAUCHE ◄ ► DROITE</span>
+                <span class="text-[11px] font-bold text-slate-500">DROITE ◄ ► GAUCHE (de la victime)</span>
               </div>
               <svg id="svgFront" viewBox="0 0 220 420" style="background-color: var(--svg-bg);" class="w-full max-w-[240px] h-auto cursor-crosshair select-none rounded-lg border shadow-inner" onclick="handleBodyClick(event, 'Avant')">
                 <g id="silhouetteFront" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
@@ -1535,7 +1536,7 @@
             <div class="pse-subtle border rounded-xl p-3 lg:col-span-4 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider">Vue Arrière (Dos)</span>
-                <span class="text-[11px] font-bold text-slate-500">GAUCHE ◄ ► DROITE</span>
+                <span class="text-[11px] font-bold text-slate-500">GAUCHE ◄ ► DROITE (de la victime)</span>
               </div>
               <svg id="svgBack" viewBox="0 0 220 420" style="background-color: var(--svg-bg);" class="w-full max-w-[240px] h-auto cursor-crosshair select-none rounded-lg border shadow-inner" onclick="handleBodyClick(event, 'Arrière')">
                 <g id="silhouetteBack" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
@@ -1863,13 +1864,13 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- CARTOUCHE STRUCTURE DE TRANSMISSION (MESSAGE STRUCTURÉ PRINCIPAL) -->
+            <!-- CARTOUCHE TRANSMISSION DU BILAN (MESSAGE STRUCTURÉ PRINCIPAL) -->
             <div class="lg:col-span-8 bg-amber-50/75 border-2 border-amber-300/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/80 pb-2.5">
                 <div class="flex items-center gap-2">
                   <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-2">
                     <span>📡</span>
-                    <span>Transmission du bilan</span>
+                    <span>TRANSMISSION DU BILAN</span>
                   </h3>
                   <span id="initialValidatedBadge" class="hidden text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded">Bilan initial validé</span>
                 </div>
@@ -1904,7 +1905,7 @@
               <div class="pse-subtle border rounded-xl p-3.5 text-xs text-slate-500 space-y-1">
                 <div class="font-bold text-slate-700">Repères de lecture :</div>
                 <p>• Les constantes et scores anormaux sont mis en évidence en <strong>gras coloré</strong> avec <strong>⚠</strong>.</p>
-                <p>• Le 2e Regard indique uniquement les détresses présentes, ou <strong>Néant</strong>.</p>
+                <p>• L'étape 3 (Urgences vitales) indique uniquement les détresses présentes, ou <strong>Néant</strong>.</p>
                 <p>• Les bilans complémentaires ne modifient pas le bilan initial figé et ajoutent un cartouche <strong>Surveillance</strong> horodaté.</p>
               </div>
             </div>
@@ -2871,8 +2872,8 @@
     }
 
     function getSilhouetteSVG(model, view) {
-      const labelLeft = 'G';
-      const labelRight = 'D';
+      const labelLeft = view === 'Avant' ? 'D' : 'G';
+      const labelRight = view === 'Avant' ? 'G' : 'D';
 
       if (model === 'adulte') {
         return `
@@ -2896,6 +2897,7 @@
           <path d="M142,96 L166,158 L174,208 L162,211 L152,162 L137,112 Z" />
           <path d="M83,195 L107,195 L105,285 L102,368 L86,368 L85,285 Z" />
           <path d="M113,195 L137,195 L135,285 L134,368 L118,368 L115,285 Z" />
+          <line x1="81" y1="132" x2="139" y2="132" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
           <text x="20" y="25" font-size="11" fill="#64748b" stroke="none" font-weight="bold">${labelLeft}</text>
           <text x="190" y="25" font-size="11" fill="#64748b" stroke="none" font-weight="bold">${labelRight}</text>
         `;
@@ -2907,6 +2909,7 @@
           <path d="M144,122 L172,168 L162,178 L138,138 Z" />
           <path d="M82,216 L70,278 L78,325 L94,322 L92,278 L104,218 Z" />
           <path d="M138,216 L150,278 L142,325 L126,322 L128,278 L116,218 Z" />
+          <line x1="79" y1="155" x2="141" y2="155" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
           <text x="20" y="25" font-size="11" fill="#64748b" stroke="none" font-weight="bold">${labelLeft}</text>
           <text x="190" y="25" font-size="11" fill="#64748b" stroke="none" font-weight="bold">${labelRight}</text>
         `;
@@ -2930,7 +2933,9 @@
     }
 
     function detectBodyZone(x, y, view) {
-      const side = x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian');
+      const side = view === 'Avant'
+        ? (x < 100 ? 'Droit(e)' : (x > 120 ? 'Gauche' : 'Médian'))
+        : (x < 100 ? 'Gauche' : (x > 120 ? 'Droit(e)' : 'Médian'));
       const chestThreshold = state.bodyModel === 'adulte' ? 125 : (state.bodyModel === 'enfant' ? 132 : 155);
 
       if (y < 75) return `Tête / Face (${view})`;
@@ -3566,23 +3571,40 @@
       if (rachis !== 'Non nécessaire') r2Detresses.push(`Rachis : ${rachis}${rachisDet ? ' (' + rachisDet + ')' : ''}`);
       const r2Output = r2Detresses.length > 0 ? r2Detresses.join(' ; ') : 'Néant';
 
-      const pqrstItems = [
-        document.getElementById('pqrstP').value ? `Provoqué par: ${document.getElementById('pqrstP').value}` : '',
-        document.getElementById('pqrstQ').value ? `Qualité: ${document.getElementById('pqrstQ').value}` : '',
-        document.getElementById('pqrstR').value ? `Région: ${document.getElementById('pqrstR').value}` : '',
-        document.getElementById('pqrstS').value ? `Sévérité: ${document.getElementById('pqrstS').value}` : '',
-        document.getElementById('pqrstT').value ? `Temps: ${document.getElementById('pqrstT').value}` : ''
-      ].filter(Boolean);
+      // PQRST avec mots entiers
+      const pqrstParts = [
+        { full: 'Provoqué / Palliatif', val: document.getElementById('pqrstP').value.trim() },
+        { full: 'Qualité', val: document.getElementById('pqrstQ').value.trim() },
+        { full: 'Région / Irradiation', val: document.getElementById('pqrstR').value.trim() },
+        { full: 'Sévérité', val: document.getElementById('pqrstS').value.trim() },
+        { full: 'Temps', val: document.getElementById('pqrstT').value.trim() }
+      ].filter(item => item.val);
 
-      const mhtafItems = [
-        document.getElementById('mhtafM').value ? `Maladie: ${document.getElementById('mhtafM').value}` : '',
-        document.getElementById('mhtafH').value ? `Hospitalisation: ${document.getElementById('mhtafH').value}` : '',
-        document.getElementById('mhtafT').value ? `Traitement: ${document.getElementById('mhtafT').value}` : '',
-        document.getElementById('mhtafA').value ? `Allergie: ${document.getElementById('mhtafA').value}` : '',
-        document.getElementById('mhtafF').value ? `Facteur aggravant: ${document.getElementById('mhtafF').value}` : ''
-      ].filter(Boolean);
+      // MHTAF avec mots entiers
+      const mhtafParts = [
+        { full: 'Maladies / Antécédents', val: document.getElementById('mhtafM').value.trim() },
+        { full: 'Hospitalisations', val: document.getElementById('mhtafH').value.trim() },
+        { full: 'Traitements', val: document.getElementById('mhtafT').value.trim() },
+        { full: 'Allergies', val: document.getElementById('mhtafA').value.trim() },
+        { full: 'Facteurs de risque / Contexte', val: document.getElementById('mhtafF').value.trim() }
+      ].filter(item => item.val);
 
-      const interroStr = `PQRST [${pqrstItems.length ? pqrstItems.join(' / ') : 'Néant'}] ; MHTAF [${mhtafItems.length ? mhtafItems.join(' / ') : 'Néant'}].`;
+      const pqrstFormatted = pqrstParts.length
+        ? pqrstParts.map(x => `<strong>${x.full} :</strong> ${x.val}`).join(' ; ')
+        : 'Néant';
+      const mhtafFormatted = mhtafParts.length
+        ? mhtafParts.map(x => `<strong>${x.full} :</strong> ${x.val}`).join(' ; ')
+        : 'Néant';
+
+      const pqrstPlain = pqrstParts.length
+        ? pqrstParts.map(x => `${x.full} : ${x.val}`).join(' ; ')
+        : 'Néant';
+      const mhtafPlain = mhtafParts.length
+        ? mhtafParts.map(x => `${x.full} : ${x.val}`).join(' ; ')
+        : 'Néant';
+
+      const interroHtml = `<div><strong>PQRST :</strong> ${pqrstFormatted}</div><div class="mt-1"><strong>MHTAF :</strong> ${mhtafFormatted}</div>`;
+      const interroStr = `PQRST [${pqrstPlain}] ; MHTAF [${mhtafPlain}].`;
 
       const frVal = document.getElementById('valFR').value;
       const frSt = document.getElementById('statusFR').textContent;
@@ -3682,6 +3704,7 @@
         identiteStr,
         circStr,
         r2Output,
+        interroHtml,
         interroStr,
         farsHtml,
         farttHtml,
@@ -3715,8 +3738,8 @@
       const structuredBlocks = [
         { num: '1', title: 'Identité victime', content: `<span>${initData.identiteStr}.</span>` },
         { num: '2', title: 'Bilan circonstanciel', content: `<span>${initData.circStr}</span>` },
-        { num: '3', title: '2e Regard', content: `<span>${initData.r2Output}.</span>` },
-        { num: '4', title: 'Interrogatoire', content: `<span>${initData.interroStr}</span>` },
+        { num: '3', title: 'Urgences vitales', content: `<span>${initData.r2Output}.</span>` },
+        { num: '4', title: 'Interrogatoire', content: `<div>${initData.interroHtml || initData.interroStr}</div>` },
         {
           num: '5',
           title: 'Mesures & Scores',
@@ -3791,7 +3814,7 @@
       const plainLines = [
         `1. Identité victime : ${initData.identiteStr}.`,
         `2. Bilan circonstanciel : ${initData.circStr}`,
-        `3. 2e Regard : ${initData.r2Output}.`,
+        `3. Urgences vitales : ${initData.r2Output}.`,
         `4. Interrogatoire : ${initData.interroStr}`,
         `5. Mesures & Scores : [FARS: ${initData.farsPlain}] | [FARTT: ${initData.farttPlain}] | [${initData.tempPlain}] | [${initData.glyPlain}] | [${initData.gcsPlain}] | [${initData.wallacePlain}] ; Douleur EN ${initData.douleur}/10${initData.autreScore ? ' ; ' + initData.autreScore : ''} ; O₂ : ${initData.o2Str} ; Lésions : ${initData.lesionsStr}${initData.obsText ? ' ; Observations : ' + initData.obsText : ''}.`
       ];
