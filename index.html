@@ -76,6 +76,73 @@
       border-color: var(--border-soft);
     }
 
+    /* FARS & FARTT cohesive field tints (Amplitude / Régularité palette applied to all fields in block) */
+    .fars-field-box {
+      background-color: #f0f9ff !important;
+      border-color: #7dd3fc !important;
+      color: #0c4a6e !important;
+    }
+    .fars-field-box label,
+    .fars-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
+      color: #0369a1 !important;
+    }
+    .fars-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
+    .fars-field-box select {
+      background-color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      color: #0c4a6e !important;
+      font-weight: 600;
+    }
+
+    .fartt-field-box {
+      background-color: #fff1f2 !important;
+      border-color: #fda4af !important;
+      color: #881337 !important;
+    }
+    .fartt-field-box label,
+    .fartt-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
+      color: #be123c !important;
+    }
+    .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
+    .fartt-field-box select {
+      background-color: #ffffff !important;
+      border-color: #fb7185 !important;
+      color: #881337 !important;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .fars-field-box {
+      background-color: rgba(14, 116, 144, 0.24) !important;
+      border-color: #0284c7 !important;
+      color: #e0f2fe !important;
+    }
+    [data-theme="dark"] .fars-field-box label,
+    [data-theme="dark"] .fars-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
+      color: #7dd3fc !important;
+    }
+    [data-theme="dark"] .fars-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
+    [data-theme="dark"] .fars-field-box select {
+      background-color: #091726 !important;
+      border-color: #0ea5e9 !important;
+      color: #f0f9ff !important;
+    }
+
+    [data-theme="dark"] .fartt-field-box {
+      background-color: rgba(190, 18, 60, 0.24) !important;
+      border-color: #e11d48 !important;
+      color: #ffe4e6 !important;
+    }
+    [data-theme="dark"] .fartt-field-box label,
+    [data-theme="dark"] .fartt-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
+      color: #fda4af !important;
+    }
+    [data-theme="dark"] .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
+    [data-theme="dark"] .fartt-field-box select {
+      background-color: #1f0912 !important;
+      border-color: #f43f5e !important;
+      color: #fff1f2 !important;
+    }
+
     input:not(.vital-normal):not(.vital-high):not(.vital-low),
     select:not(.vital-normal):not(.vital-high):not(.vital-low),
     textarea {
@@ -987,33 +1054,33 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
               <!-- CARTOUCHE FARS : F = Fréquence / A = Amplitude / R = Régularité / S = SpO2 -->
-              <div class="bg-sky-50/60 border-2 border-sky-200 rounded-xl p-3.5 space-y-3">
-                <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
+              <div class="fars-field-box border-2 rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-sky-300/70 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-black text-sky-950 uppercase tracking-wide">Cartouche FARS</h4>
-                    <p class="text-[10px] text-slate-600 font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
+                    <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide">Cartouche FARS</h4>
+                    <p class="text-[10px] font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
                   </div>
                   <span class="text-[11px] font-extrabold bg-sky-600 text-white px-2.5 py-0.5 rounded-md">FARS</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <!-- F : Fréquence (FR) -->
-                  <div id="cardFR" class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5 transition-all">
+                  <div id="cardFR" class="fars-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
                         <label class="cartouche-title text-xs font-extrabold">F — Fréquence (FR)</label>
                         <span id="badgeAlertFR"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500 font-semibold" id="refFR">12–20 /min</span>
+                      <span class="text-[10px] font-semibold" id="refFR">12–20 /min</span>
                     </div>
                     <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusFR" class="text-[10px] font-extrabold block h-3.5"></span>
                   </div>
 
                   <!-- A : Amplitude -->
-                  <div class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5">
-                    <span class="block text-xs font-extrabold text-sky-900">A — Amplitude</span>
-                    <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
+                  <div class="fars-field-box p-2.5 rounded-lg border space-y-1.5">
+                    <span class="block text-xs font-extrabold">A — Amplitude</span>
+                    <span class="text-[10px] block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Normale">Normale</option>
                       <option value="Superficielle">Superficielle</option>
@@ -1022,9 +1089,9 @@
                   </div>
 
                   <!-- R : Régularité -->
-                  <div class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5">
-                    <span class="block text-xs font-extrabold text-sky-900">R — Régularité</span>
-                    <span class="text-[10px] text-slate-500 block">Rythme ventilatoire</span>
+                  <div class="fars-field-box p-2.5 rounded-lg border space-y-1.5">
+                    <span class="block text-xs font-extrabold">R — Régularité</span>
+                    <span class="text-[10px] block">Rythme ventilatoire</span>
                     <select id="mesFrRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulière">Régulière</option>
                       <option value="Irrégulière">Irrégulière</option>
@@ -1033,13 +1100,13 @@
                   </div>
 
                   <!-- S : SpO2 -->
-                  <div id="cardSpO2" class="bg-white p-2.5 rounded-lg border border-sky-200 space-y-1.5 transition-all">
+                  <div id="cardSpO2" class="fars-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
                         <label class="cartouche-title text-xs font-extrabold">S — SpO₂</label>
                         <span id="badgeAlertSpO2"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500 font-semibold" id="refSpO2">≥ 94 %</span>
+                      <span class="text-[10px] font-semibold" id="refSpO2">≥ 94 %</span>
                     </div>
                     <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusSpO2" class="text-[10px] font-extrabold block h-3.5"></span>
@@ -1048,33 +1115,33 @@
               </div>
 
               <!-- CARTOUCHE FARTT : F = Fréquence / A = Amplitude / R = Régularité / T = Tension / T = TRC -->
-              <div class="bg-rose-50/60 border-2 border-rose-200 rounded-xl p-3.5 space-y-3">
-                <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
+              <div class="fartt-field-box border-2 rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-rose-300/70 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-black text-rose-950 uppercase tracking-wide">Cartouche FARTT</h4>
-                    <p class="text-[10px] text-slate-600 font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
+                    <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide">Cartouche FARTT</h4>
+                    <p class="text-[10px] font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
                   </div>
                   <span class="text-[11px] font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-md">FARTT</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <!-- F : Fréquence (FC) -->
-                  <div id="cardFC" class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                  <div id="cardFC" class="fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
                         <label class="cartouche-title text-xs font-extrabold">F — Fréquence (FC)</label>
                         <span id="badgeAlertFC"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500 font-semibold" id="refFC">60–100 bpm</span>
+                      <span class="text-[10px] font-semibold" id="refFC">60–100 bpm</span>
                     </div>
                     <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusFC" class="text-[10px] font-extrabold block h-3.5"></span>
                   </div>
 
                   <!-- A : Amplitude -->
-                  <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5">
-                    <span class="block text-xs font-extrabold text-rose-900">A — Amplitude</span>
-                    <span class="text-[10px] text-slate-500 block">Pouls perçu</span>
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1.5">
+                    <span class="block text-xs font-extrabold">A — Amplitude</span>
+                    <span class="text-[10px] block">Pouls perçu</span>
                     <select id="mesFcAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Bien frappé">Bien frappé</option>
                       <option value="Filant / Faible">Filant / Faible</option>
@@ -1083,9 +1150,9 @@
                   </div>
 
                   <!-- R : Régularité -->
-                  <div class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5">
-                    <span class="block text-xs font-extrabold text-rose-900">R — Régularité</span>
-                    <span class="text-[10px] text-slate-500 block">Régularité du pouls</span>
+                  <div class="fartt-field-box p-2.5 rounded-lg border space-y-1.5">
+                    <span class="block text-xs font-extrabold">R — Régularité</span>
+                    <span class="text-[10px] block">Régularité du pouls</span>
                     <select id="mesFcRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulier">Régulier</option>
                       <option value="Irrégulier">Irrégulier</option>
@@ -1093,35 +1160,35 @@
                   </div>
 
                   <!-- T : TRC -->
-                  <div id="cardTRC" class="bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                  <div id="cardTRC" class="fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
                         <label class="cartouche-title text-xs font-extrabold">T — TRC</label>
                         <span id="badgeAlertTRC"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500 font-semibold">&lt; 3 sec</span>
+                      <span class="text-[10px] font-semibold">&lt; 3 sec</span>
                     </div>
                     <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusTRC" class="text-[10px] font-extrabold block h-3.5"></span>
                   </div>
 
                   <!-- T : Tension Artérielle (PAS & PAD) -->
-                  <div id="cardTA" class="sm:col-span-2 bg-white p-2.5 rounded-lg border border-rose-200 space-y-1.5 transition-all">
+                  <div id="cardTA" class="sm:col-span-2 fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1.5 flex-wrap">
                         <label class="cartouche-title text-xs font-extrabold">T — Tension (TA)</label>
                         <span id="badgeAlertTA"></span>
                       </div>
-                      <span class="text-[10px] text-slate-500 font-semibold" id="refTA">100–140 / 60–90</span>
+                      <span class="text-[10px] font-semibold" id="refTA">100–140 / 60–90</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                       <div>
-                        <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Systolique (PAS)</span>
+                        <span class="block text-[10px] font-bold mb-0.5">Systolique (PAS)</span>
                         <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
                         <span id="statusPAS" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                       </div>
                       <div>
-                        <span class="block text-[10px] font-bold text-slate-600 mb-0.5">Diastolique (PAD)</span>
+                        <span class="block text-[10px] font-bold mb-0.5">Diastolique (PAD)</span>
                         <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
                         <span id="statusPAD" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                       </div>
@@ -2190,8 +2257,6 @@
       renderSilhouettes();
     }
 
-    // Face avant : gauche victime à gauche écran (G), droite victime à droite écran (D)
-    // Face arrière : gauche victime à gauche écran (G), droite victime à droite écran (D)
     function getSilhouetteSVG(model, view) {
       const labelLeft = 'G';
       const labelRight = 'D';
