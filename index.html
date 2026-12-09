@@ -76,71 +76,51 @@
       border-color: var(--border-soft);
     }
 
-    /* FARS & FARTT cohesive field tints (Amplitude / Régularité palette applied to all fields in block) */
+    /* Light & cohesive FARS / FARTT styling */
     .fars-field-box {
-      background-color: #f0f9ff !important;
-      border-color: #7dd3fc !important;
-      color: #0c4a6e !important;
-    }
-    .fars-field-box label,
-    .fars-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
-      color: #0369a1 !important;
+      background-color: rgba(240, 249, 255, 0.55);
+      border-color: #bae6fd;
     }
     .fars-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
     .fars-field-box select {
-      background-color: #ffffff !important;
-      border-color: #38bdf8 !important;
-      color: #0c4a6e !important;
-      font-weight: 600;
+      background-color: #ffffff;
+      border-color: #93c5fd;
+      color: #0f172a;
+      font-weight: 500;
     }
 
     .fartt-field-box {
-      background-color: #fff1f2 !important;
-      border-color: #fda4af !important;
-      color: #881337 !important;
-    }
-    .fartt-field-box label,
-    .fartt-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
-      color: #be123c !important;
+      background-color: rgba(255, 241, 242, 0.55);
+      border-color: #fecdd3;
     }
     .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
     .fartt-field-box select {
-      background-color: #ffffff !important;
-      border-color: #fb7185 !important;
-      color: #881337 !important;
-      font-weight: 600;
+      background-color: #ffffff;
+      border-color: #fda4af;
+      color: #0f172a;
+      font-weight: 500;
     }
 
     [data-theme="dark"] .fars-field-box {
-      background-color: rgba(14, 116, 144, 0.24) !important;
-      border-color: #0284c7 !important;
-      color: #e0f2fe !important;
-    }
-    [data-theme="dark"] .fars-field-box label,
-    [data-theme="dark"] .fars-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
-      color: #7dd3fc !important;
+      background-color: rgba(15, 23, 42, 0.75);
+      border-color: #1e3a5f;
     }
     [data-theme="dark"] .fars-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
     [data-theme="dark"] .fars-field-box select {
-      background-color: #091726 !important;
-      border-color: #0ea5e9 !important;
-      color: #f0f9ff !important;
+      background-color: #090e1a;
+      border-color: #254166;
+      color: #f8fafc;
     }
 
     [data-theme="dark"] .fartt-field-box {
-      background-color: rgba(190, 18, 60, 0.24) !important;
-      border-color: #e11d48 !important;
-      color: #ffe4e6 !important;
-    }
-    [data-theme="dark"] .fartt-field-box label,
-    [data-theme="dark"] .fartt-field-box span:not(.alert-pill-high):not(.alert-pill-low) {
-      color: #fda4af !important;
+      background-color: rgba(15, 23, 42, 0.75);
+      border-color: #4c1d2c;
     }
     [data-theme="dark"] .fartt-field-box input:not(.vital-normal):not(.vital-high):not(.vital-low),
     [data-theme="dark"] .fartt-field-box select {
-      background-color: #1f0912 !important;
-      border-color: #f43f5e !important;
-      color: #fff1f2 !important;
+      background-color: #090e1a;
+      border-color: #6b2439;
+      color: #f8fafc;
     }
 
     input:not(.vital-normal):not(.vital-high):not(.vital-low),
@@ -317,17 +297,19 @@
     }
 
     /* Fixed Quick Access Strip */
-    .quick-access-sticky {
-      position: sticky;
-      top: 58px;
-      z-index: 30;
+    .quick-access-fixed {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 98px;
+      z-index: 35;
       background-color: var(--bg-card);
       border-color: var(--border-card);
-      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.14);
     }
     @media (min-width: 640px) {
-      .quick-access-sticky {
-        top: 62px;
+      .quick-access-fixed {
+        top: 106px;
       }
     }
 
@@ -368,7 +350,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- TOP HEADER -->
-  <header class="bg-slate-950 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800 no-print">
+  <header id="mainHeader" class="bg-slate-950 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <button onclick="goHome()" class="bg-red-600 hover:bg-red-700 transition p-1 rounded-xl shadow flex items-center justify-center overflow-hidden w-11 h-11 shrink-0" title="Retour à l'accueil">
@@ -551,16 +533,20 @@
       <section id="tab-bilan" class="space-y-4">
 
         <!-- BANDEAU FIXE D'ACCÈS RAPIDE DES ÉTAPES DU BILAN -->
-        <div class="quick-access-sticky rounded-xl border px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-print">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0 mr-1">Accès rapide :</span>
-          <button type="button" onclick="scrollToBilanSection('sec-identite')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 hover:border-slate-500">Identité</button>
-          <button type="button" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">1er Regard</button>
-          <button type="button" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">2e Regard</button>
-          <button type="button" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">3e Regard</button>
-          <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">4e Regard</button>
-          <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Mesurer (FARS/FARTT)</button>
-          <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Scores</button>
+        <div id="quickAccessBar" class="hidden quick-access-fixed no-print border-b">
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0 mr-1">Accès rapide :</span>
+            <button type="button" onclick="scrollToBilanSection('sec-identite')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 hover:border-slate-500">Identité</button>
+            <button type="button" onclick="scrollToBilanSection('sec-regard1')" class="step-pill bg-amber-500/15 text-amber-600 border border-amber-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">1er Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-regard2')" class="step-pill bg-red-500/15 text-red-600 border border-red-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">2e Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-regard3')" class="step-pill bg-blue-500/15 text-blue-600 border border-blue-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">3e Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-regard4')" class="step-pill bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">4e Regard</button>
+            <button type="button" onclick="scrollToBilanSection('sec-mesurer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Mesurer (FARS/FARTT)</button>
+            <button type="button" onclick="scrollToBilanSection('bilan-phase-scorer')" class="step-pill pse-elevated border text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Scores</button>
+          </div>
         </div>
+        <!-- Spacer for fixed quick access bar -->
+        <div class="h-11 no-print"></div>
 
         <!-- IDENTIFICATION VICTIME -->
         <div id="sec-identite" class="pse-card rounded-xl border p-3.5 sm:p-4 scroll-mt-32">
@@ -1054,13 +1040,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
               <!-- CARTOUCHE FARS : F = Fréquence / A = Amplitude / R = Régularité / S = SpO2 -->
-              <div class="fars-field-box border-2 rounded-xl p-3.5 space-y-3">
-                <div class="flex items-center justify-between border-b border-sky-300/70 pb-2">
+              <div class="fars-field-box border rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide">Cartouche FARS</h4>
-                    <p class="text-[10px] font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
+                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Cartouche FARS</h4>
+                    <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
                   </div>
-                  <span class="text-[11px] font-extrabold bg-sky-600 text-white px-2.5 py-0.5 rounded-md">FARS</span>
+                  <span class="text-[10px] font-bold bg-sky-600/90 text-white px-2 py-0.5 rounded">FARS</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1068,10 +1054,10 @@
                   <div id="cardFR" class="fars-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
-                        <label class="cartouche-title text-xs font-extrabold">F — Fréquence (FR)</label>
+                        <label class="cartouche-title text-xs font-bold">F — Fréquence (FR)</label>
                         <span id="badgeAlertFR"></span>
                       </div>
-                      <span class="text-[10px] font-semibold" id="refFR">12–20 /min</span>
+                      <span class="text-[10px] text-slate-500" id="refFR">12–20 /min</span>
                     </div>
                     <input type="number" id="valFR" placeholder="Cycles / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusFR" class="text-[10px] font-extrabold block h-3.5"></span>
@@ -1079,8 +1065,8 @@
 
                   <!-- A : Amplitude -->
                   <div class="fars-field-box p-2.5 rounded-lg border space-y-1.5">
-                    <span class="block text-xs font-extrabold">A — Amplitude</span>
-                    <span class="text-[10px] block">Appréciation ventilatoire</span>
+                    <span class="block text-xs font-bold">A — Amplitude</span>
+                    <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Normale">Normale</option>
                       <option value="Superficielle">Superficielle</option>
@@ -1090,8 +1076,8 @@
 
                   <!-- R : Régularité -->
                   <div class="fars-field-box p-2.5 rounded-lg border space-y-1.5">
-                    <span class="block text-xs font-extrabold">R — Régularité</span>
-                    <span class="text-[10px] block">Rythme ventilatoire</span>
+                    <span class="block text-xs font-bold">R — Régularité</span>
+                    <span class="text-[10px] text-slate-500 block">Rythme ventilatoire</span>
                     <select id="mesFrRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulière">Régulière</option>
                       <option value="Irrégulière">Irrégulière</option>
@@ -1103,10 +1089,10 @@
                   <div id="cardSpO2" class="fars-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
-                        <label class="cartouche-title text-xs font-extrabold">S — SpO₂</label>
+                        <label class="cartouche-title text-xs font-bold">S — SpO₂</label>
                         <span id="badgeAlertSpO2"></span>
                       </div>
-                      <span class="text-[10px] font-semibold" id="refSpO2">≥ 94 %</span>
+                      <span class="text-[10px] text-slate-500" id="refSpO2">≥ 94 %</span>
                     </div>
                     <input type="number" id="valSpO2" placeholder="%" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusSpO2" class="text-[10px] font-extrabold block h-3.5"></span>
@@ -1115,13 +1101,13 @@
               </div>
 
               <!-- CARTOUCHE FARTT : F = Fréquence / A = Amplitude / R = Régularité / T = Tension / T = TRC -->
-              <div class="fartt-field-box border-2 rounded-xl p-3.5 space-y-3">
-                <div class="flex items-center justify-between border-b border-rose-300/70 pb-2">
+              <div class="fartt-field-box border rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide">Cartouche FARTT</h4>
-                    <p class="text-[10px] font-semibold"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
+                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Cartouche FARTT</h4>
+                    <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
                   </div>
-                  <span class="text-[11px] font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-md">FARTT</span>
+                  <span class="text-[10px] font-bold bg-rose-600/90 text-white px-2 py-0.5 rounded">FARTT</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1129,10 +1115,10 @@
                   <div id="cardFC" class="fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
-                        <label class="cartouche-title text-xs font-extrabold">F — Fréquence (FC)</label>
+                        <label class="cartouche-title text-xs font-bold">F — Fréquence (FC)</label>
                         <span id="badgeAlertFC"></span>
                       </div>
-                      <span class="text-[10px] font-semibold" id="refFC">60–100 bpm</span>
+                      <span class="text-[10px] text-slate-500" id="refFC">60–100 bpm</span>
                     </div>
                     <input type="number" id="valFC" placeholder="Battements / min" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusFC" class="text-[10px] font-extrabold block h-3.5"></span>
@@ -1140,8 +1126,8 @@
 
                   <!-- A : Amplitude -->
                   <div class="fartt-field-box p-2.5 rounded-lg border space-y-1.5">
-                    <span class="block text-xs font-extrabold">A — Amplitude</span>
-                    <span class="text-[10px] block">Pouls perçu</span>
+                    <span class="block text-xs font-bold">A — Amplitude</span>
+                    <span class="text-[10px] text-slate-500 block">Pouls perçu</span>
                     <select id="mesFcAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Bien frappé">Bien frappé</option>
                       <option value="Filant / Faible">Filant / Faible</option>
@@ -1151,8 +1137,8 @@
 
                   <!-- R : Régularité -->
                   <div class="fartt-field-box p-2.5 rounded-lg border space-y-1.5">
-                    <span class="block text-xs font-extrabold">R — Régularité</span>
-                    <span class="text-[10px] block">Régularité du pouls</span>
+                    <span class="block text-xs font-bold">R — Régularité</span>
+                    <span class="text-[10px] text-slate-500 block">Régularité du pouls</span>
                     <select id="mesFcRegularite" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
                       <option value="Régulier">Régulier</option>
                       <option value="Irrégulier">Irrégulier</option>
@@ -1163,10 +1149,10 @@
                   <div id="cardTRC" class="fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1 flex-wrap">
-                        <label class="cartouche-title text-xs font-extrabold">T — TRC</label>
+                        <label class="cartouche-title text-xs font-bold">T — TRC</label>
                         <span id="badgeAlertTRC"></span>
                       </div>
-                      <span class="text-[10px] font-semibold">&lt; 3 sec</span>
+                      <span class="text-[10px] text-slate-500">&lt; 3 sec</span>
                     </div>
                     <input type="number" step="0.5" id="valTRC" placeholder="sec" class="w-full rounded border px-2 py-1.5 text-sm mono" oninput="evaluateVitals()" />
                     <span id="statusTRC" class="text-[10px] font-extrabold block h-3.5"></span>
@@ -1176,19 +1162,19 @@
                   <div id="cardTA" class="sm:col-span-2 fartt-field-box p-2.5 rounded-lg border space-y-1.5 transition-all">
                     <div class="flex items-center justify-between gap-1">
                       <div class="flex items-center gap-1.5 flex-wrap">
-                        <label class="cartouche-title text-xs font-extrabold">T — Tension (TA)</label>
+                        <label class="cartouche-title text-xs font-bold">T — Tension (TA)</label>
                         <span id="badgeAlertTA"></span>
                       </div>
-                      <span class="text-[10px] font-semibold" id="refTA">100–140 / 60–90</span>
+                      <span class="text-[10px] text-slate-500" id="refTA">100–140 / 60–90</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                       <div>
-                        <span class="block text-[10px] font-bold mb-0.5">Systolique (PAS)</span>
+                        <span class="block text-[10px] text-slate-500 mb-0.5">Systolique (PAS)</span>
                         <input type="number" id="valPAS" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
                         <span id="statusPAS" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                       </div>
                       <div>
-                        <span class="block text-[10px] font-bold mb-0.5">Diastolique (PAD)</span>
+                        <span class="block text-[10px] text-slate-500 mb-0.5">Diastolique (PAD)</span>
                         <input type="number" id="valPAD" placeholder="mmHg" class="w-full rounded border px-2 py-1 text-sm mono" oninput="evaluateVitals()" />
                         <span id="statusPAD" class="text-[10px] font-extrabold block mt-0.5 h-3.5"></span>
                       </div>
@@ -1929,8 +1915,19 @@
       evaluateVitals();
       generateSummary();
       renderArchives();
+      positionQuickAccessBar();
       goHome();
     });
+
+    window.addEventListener('resize', positionQuickAccessBar);
+
+    function positionQuickAccessBar() {
+      const header = document.getElementById('mainHeader');
+      const quickBar = document.getElementById('quickAccessBar');
+      if (header && quickBar) {
+        quickBar.style.top = `${header.offsetHeight}px`;
+      }
+    }
 
     // =========================================================
     // 3. HOME & ISOLATED / BILAN NAVIGATION
@@ -1938,8 +1935,8 @@
     function scrollToBilanSection(sectionId) {
       const el = document.getElementById(sectionId);
       if (!el) return;
-      const headerHeight = document.querySelector('header')?.offsetHeight || 96;
-      const quickBarHeight = document.querySelector('.quick-access-sticky')?.offsetHeight || 44;
+      const headerHeight = document.getElementById('mainHeader')?.offsetHeight || 104;
+      const quickBarHeight = document.getElementById('quickAccessBar')?.offsetHeight || 44;
       const offset = headerHeight + quickBarHeight + 12;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
@@ -1950,6 +1947,7 @@
       bilanReturnOrigin = null;
       document.getElementById('returnToBilanBar').classList.add('hidden');
       document.getElementById('standaloneBanner').classList.add('hidden');
+      document.getElementById('quickAccessBar').classList.add('hidden');
       document.getElementById('view-home').classList.remove('hidden');
       document.getElementById('workspaceContainer').classList.add('hidden');
       document.getElementById('mainNav').classList.add('hidden');
@@ -1961,6 +1959,7 @@
       document.getElementById('btnHeaderReset').classList.add('hidden');
 
       updateHomeDraftStatus();
+      setTimeout(positionQuickAccessBar, 20);
     }
 
     function updateHomeDraftStatus() {
@@ -1996,6 +1995,7 @@
       document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
 
       showOnlyTab(targetTab);
+      setTimeout(positionQuickAccessBar, 20);
     }
 
     function openStandaloneTool(tabName) {
@@ -2005,6 +2005,7 @@
       document.getElementById('workspaceContainer').classList.remove('hidden');
       document.getElementById('mainNav').classList.add('hidden');
       document.getElementById('returnToBilanBar').classList.add('hidden');
+      document.getElementById('quickAccessBar').classList.add('hidden');
       document.getElementById('standaloneBanner').classList.remove('hidden');
 
       document.getElementById('modeBadge').textContent = tabName === 'historique' ? 'Historique & Poste' : 'Outils seuls';
@@ -2023,6 +2024,7 @@
 
       showOnlyTab(tabName);
       if (tabName === 'historique') renderArchives();
+      setTimeout(positionQuickAccessBar, 20);
     }
 
     function showOnlyTab(tabName) {
@@ -2032,6 +2034,13 @@
       });
       document.getElementById('tab-' + tabName).classList.remove('hidden');
       document.getElementById('btn-' + tabName).classList.add('active');
+
+      const quickBar = document.getElementById('quickAccessBar');
+      if (quickBar) {
+        if (tabName === 'bilan' && appMode === 'bilan') quickBar.classList.remove('hidden');
+        else quickBar.classList.add('hidden');
+      }
+      setTimeout(positionQuickAccessBar, 20);
     }
 
     function switchTab(tabName) {
@@ -2077,6 +2086,7 @@
       document.getElementById('returnToBilanLabel').textContent = `Vous consultez cet outil depuis le bilan (${originLabel})`;
       document.getElementById('returnToBilanBar').classList.remove('hidden');
       document.getElementById('standaloneBanner').classList.add('hidden');
+      document.getElementById('quickAccessBar').classList.add('hidden');
       document.getElementById('btnApplyGlyToBilan').classList.remove('hidden');
       showOnlyTab(tabName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
