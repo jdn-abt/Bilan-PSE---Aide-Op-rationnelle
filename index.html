@@ -3538,20 +3538,21 @@
     }
 
     function buildTransmissionInitialData() {
-      const nom = (document.getElementById('vicNom').value || '').toUpperCase();
-      const prenom = document.getElementById('vicPrenom').value || '';
-      const age = document.getElementById('vicAgeTexte').value || '';
+      const nom = (document.getElementById('vicNom')?.value || '').toUpperCase();
+      const prenom = document.getElementById('vicPrenom')?.value || '';
+      const age = document.getElementById('vicAgeTexte')?.value || '';
       const identiteStr = [nom, prenom, age].filter(Boolean).join(', ') || 'Non renseignée';
 
-      let nat = document.getElementById('r1Nature').value;
+      let nat = document.getElementById('r1Nature')?.value || 'Non précisée';
       if (nat === 'Autre') {
-        const prec = document.getElementById('r1NatureAutre').value.trim();
+        const prec = (document.getElementById('r1NatureAutre')?.value || '').trim();
         nat = prec ? `Autre : ${prec}` : 'Autre';
       }
-      const sec = document.getElementById('r1Securite').value || 'Sécurité non précisée';
-      const circ = document.getElementById('r1Circonstances').value || 'Mécanisme non précisé';
-      const renf = document.getElementById('r1Renforts').value;
-      const circStr = `${nat} ; Sécurité : ${sec}${renf ? ' (Renforts : ' + renf + ')' : ''} ; Mécanisme : ${circ}.`;
+      const secEl = document.getElementById('r1Securite');
+      const sec = secEl ? (secEl.value || 'Sécurité non précisée') : '';
+      const circ = (document.getElementById('r1Circonstances')?.value || '').trim() || 'Mécanisme non précisé';
+      const renf = (document.getElementById('r1Renforts')?.value || '').trim();
+      const circStr = `${nat}${sec ? ' ; Sécurité : ' + sec : ''}${renf ? ' (Renforts : ' + renf + ')' : ''} ; Mécanisme : ${circ}.`;
 
       const hemo = document.getElementById('r2Hemorragie').value;
       const hemoDet = document.getElementById('r2HemoDetail').value;
@@ -4014,7 +4015,7 @@
     // =========================================================
     const FIELD_IDS = [
       'vicNom', 'vicPrenom', 'vicAgeTexte', 'vicSexe', 'ageCategory', 'heureBilan',
-      'r1Nature', 'r1NatureAutre', 'r1Securite', 'r1Renforts', 'r1Circonstances',
+      'r1Nature', 'r1NatureAutre', 'r1Renforts', 'r1Circonstances',
       'r2Hemorragie', 'r2HemoDetail', 'r2VA', 'r2VADetail', 'r2Conscience', 'r2RespDetail', 'r2Rachis', 'r2RachisDetail',
       'r3VentRapidite', 'r3VentAmplitude', 'r3VentRegularite', 'r3VentBruits', 'r3VentCyanose',
       'r3O2Dispositif', 'r3O2Debit', 'r3O2Heure',
