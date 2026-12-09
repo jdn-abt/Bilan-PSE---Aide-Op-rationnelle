@@ -948,7 +948,7 @@
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
                       <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroPupilles', this.value)">
                         <option value="Isocores et réactives">Isocores/réact.</option>
-                        <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                        <option value="Anisocorie (asymétriques)">Asymétriques</option>
                         <option value="Myosis serré">Myosis</option>
                         <option value="Mydriase bilatérale">Mydriase</option>
                         <option value="Aréactives">Aréactives</option>
@@ -1324,7 +1324,7 @@
                     <label for="neuroPupilles" class="block text-xs font-bold text-purple-950">Pupilles</label>
                     <select id="neuroPupilles" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroPupilles', this.value)">
                       <option value="Isocores et réactives">Isocores/réact.</option>
-                      <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                      <option value="Anisocorie (asymétriques)">Asymétriques</option>
                       <option value="Myosis serré">Myosis</option>
                       <option value="Mydriase bilatérale">Mydriase</option>
                       <option value="Aréactives">Aréactives</option>
@@ -1457,7 +1457,7 @@
                 <span>🕒 Horodater un bilan de surveillance</span>
               </button>
               <button type="button" onclick="goToSyntheseFromBilan()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
-                <span>📋 Accéder au Bilan Centre 15</span>
+                <span>📋 Bilan Centre 15</span>
                 <span>→</span>
               </button>
             </div>
@@ -1829,7 +1829,7 @@
         <div class="pse-card rounded-xl border p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-4 mb-4">
             <div class="space-y-2">
-              <h2 class="text-lg font-extrabold">Message Bilan Structuré — Régulation Centre 15</h2>
+              <h2 class="text-lg font-extrabold">Message Bilan Structuré — Transmission Centre 15</h2>
               <p class="text-xs text-slate-500">Message bâti selon la structure de transmission pour une lecture claire au médecin régulateur</p>
               <div class="pt-0.5 no-print">
                 <button type="button" onclick="reopenInitialBilanFromSynthese()" class="text-xs bg-white hover:bg-slate-50 text-cyan-900 border border-cyan-600/40 font-extrabold px-3 py-1.5 rounded-lg shadow-xs transition inline-flex items-center gap-1.5">
@@ -1857,7 +1857,7 @@
                 <div class="flex items-center gap-2">
                   <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-2">
                     <span>📡</span>
-                    <span>Structure de transmission</span>
+                    <span>Transmission du bilan</span>
                   </h3>
                   <span id="initialValidatedBadge" class="hidden text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded">Bilan initial validé</span>
                 </div>
