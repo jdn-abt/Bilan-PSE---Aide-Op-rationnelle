@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bilan PSE — Aide Secourisme & Régulation 15</title>
+  <title>Bilan PSE — Aide Secourisme</title>
   <link rel="icon" type="image/png" href="logo_bilan_pse.png" />
   <link rel="apple-touch-icon" href="logo_bilan_pse.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -495,7 +495,7 @@
       <div class="pse-card rounded-2xl border p-6 sm:p-8">
         <div class="max-w-3xl">
           <span class="inline-block bg-red-600/15 text-red-500 border border-red-500/30 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">Poste de Secours & Intervention</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE & Régulation 15</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Assistant Bilan PSE</h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
             Choisissez d'ouvrir une fiche bilan pour la prise en charge d'une victime, ou de consulter ponctuellement les outils ou l'historique avec retour direct à l'accueil.
           </p>
@@ -666,12 +666,12 @@
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
             <div class="xl:col-span-5 space-y-4">
 
-              <!-- 1ER REGARD : CIRCONSTANCIEL & SÉCURITÉ -->
+              <!-- 1ER REGARD : CIRCONSTANCIEL -->
               <div id="sec-regard1" class="pse-card rounded-xl border-l-4 border-l-amber-500 border p-3.5 sm:p-4 scroll-mt-32">
                 <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 mb-3">
                   <h2 class="text-sm sm:text-base font-extrabold text-amber-600 flex items-center gap-2">
                     <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded">1er REGARD</span>
-                    Circonstanciel & Sécurité
+                    Circonstanciel
                   </h2>
                 </div>
 
@@ -696,11 +696,6 @@
                     <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Renforts / Moyens</label>
                     <input type="text" id="r1Renforts" placeholder="SMUR, FDO..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()" />
                   </div>
-                </div>
-
-                <div class="mt-2.5">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Sécurité & Dangers persistants</label>
-                  <input type="text" id="r1Securite" placeholder="Zone sécurisée, balisage, risques..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" oninput="saveAndSync()" />
                 </div>
 
                 <div class="mt-2.5">
@@ -777,7 +772,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2 mb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-blue-600 flex items-center gap-2">
                   <span class="bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">3e REGARD</span>
-                  APPRÉCIER LES FONCTIONS VITALES
+                  Appréciation fonctions vitales
                 </h2>
                 <span class="text-[11px] font-semibold text-blue-600 bg-blue-500/10 border border-blue-500/30 px-2 py-0.5 rounded-full">Sans mesure</span>
               </div>
@@ -800,9 +795,8 @@
                         <option value="Lente">Lente</option>
                       </select>
                       <select id="r3VentAmplitude" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
-                        <option value="Normale" selected>Normale</option>
+                        <option value="Normale" selected>Ample</option>
                         <option value="Superficielle">Superf.</option>
-                        <option value="Ample">Ample</option>
                       </select>
                       <select id="r3VentRegularite" class="rounded border px-1.5 py-1 text-[11px]" onchange="saveAndSync()">
                         <option value="Régulière" selected>Régulier</option>
@@ -949,7 +943,7 @@
                       <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pupilles</label>
                       <select id="r3NeuroPupilles" class="w-full rounded border px-1.5 py-1 text-[11px]" onchange="syncFromComplementTwin('neuroPupilles', this.value)">
                         <option value="Isocores et réactives">Isocores/réact.</option>
-                        <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                        <option value="Anisocorie (asymétriques)">Asymétriques</option>
                         <option value="Myosis serré">Myosis</option>
                         <option value="Mydriase bilatérale">Mydriase</option>
                         <option value="Aréactives">Aréactives</option>
@@ -1003,7 +997,7 @@
           <div class="space-y-2.5">
             <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
-              Phase Interroger : PQRST & MHTAF
+              Phase Interroger
             </h3>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
@@ -1016,7 +1010,7 @@
                 <div class="space-y-1.5">
                   <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-md bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">P</span>
-                    <input type="text" id="pqrstP" placeholder="Provoqué par / Palliatif" class="w-full rounded border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
+                    <input type="text" id="pqrstP" placeholder="Provoqué par" class="w-full rounded border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-md bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">Q</span>
@@ -1028,7 +1022,7 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-md bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">S</span>
-                    <input type="text" id="pqrstS" placeholder="Sévérité (EN 0-10, gêne)" class="w-full rounded border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
+                    <input type="text" id="pqrstS" placeholder="Sévérité" class="w-full rounded border px-2.5 py-1 text-xs" oninput="saveAndSync()" />
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-md bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">T</span>
@@ -1104,7 +1098,7 @@
               <div class="fars-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Cartouche FARS</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-sky-900 uppercase tracking-wide">Ventilatoire</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>S</b>pO₂</p>
                   </div>
                   <span class="text-[10px] font-bold bg-sky-600/90 text-white px-2 py-0.5 rounded">FARS</span>
@@ -1129,9 +1123,8 @@
                     <span class="block text-xs font-bold">A — Amplitude</span>
                     <span class="text-[10px] text-slate-500 block">Appréciation ventilatoire</span>
                     <select id="mesFrAmplitude" class="w-full rounded border px-2 py-1.5 text-xs" onchange="saveAndSync()">
-                      <option value="Normale">Normale</option>
+                      <option value="Normale">Ample</option>
                       <option value="Superficielle">Superficielle</option>
-                      <option value="Ample">Ample</option>
                     </select>
                   </div>
 
@@ -1187,7 +1180,7 @@
               <div class="fartt-field-box border rounded-xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between border-b border-rose-200/80 pb-2">
                   <div>
-                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Cartouche FARTT</h4>
+                    <h4 class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">Circulatoire</h4>
                     <p class="text-[10px] text-slate-500"><b>F</b>réquence • <b>A</b>mplitude • <b>R</b>égularité • <b>T</b>ension • <b>T</b>RC</p>
                   </div>
                   <span class="text-[10px] font-bold bg-rose-600/90 text-white px-2 py-0.5 rounded">FARTT</span>
@@ -1330,7 +1323,7 @@
                     <label for="neuroPupilles" class="block text-xs font-bold text-purple-950">Pupilles</label>
                     <select id="neuroPupilles" class="w-full rounded border px-2 py-1.5 text-xs" onchange="syncClinicalField('r3NeuroPupilles', this.value)">
                       <option value="Isocores et réactives">Isocores/réact.</option>
-                      <option value="Anisocorie (asymétriques)">Anisocorie</option>
+                      <option value="Anisocorie (asymétriques)">Asymétriques</option>
                       <option value="Myosis serré">Myosis</option>
                       <option value="Mydriase bilatérale">Mydriase</option>
                       <option value="Aréactives">Aréactives</option>
@@ -1536,7 +1529,7 @@
             <div class="pse-subtle border rounded-xl p-3 lg:col-span-4 flex flex-col items-center">
               <div class="w-full flex justify-between items-center mb-1 px-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider">Vue Arrière (Dos)</span>
-                <span class="text-[11px] font-bold text-slate-500">GAUCHE ◄ ► DROITE (de la victime)</span>
+                <span class="text-[11px] font-bold text-slate-500">DROITE ◄ ► GAUCHE (de la victime)</span>
               </div>
               <svg id="svgBack" viewBox="0 0 220 420" style="background-color: var(--svg-bg);" class="w-full max-w-[240px] h-auto cursor-crosshair select-none rounded-lg border shadow-inner" onclick="handleBodyClick(event, 'Arrière')">
                 <g id="silhouetteBack" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
@@ -2415,18 +2408,18 @@
     function buildEvalSnapshot() {
       return {
         pqrst: [
-          document.getElementById('pqrstP').value.trim(),
-          document.getElementById('pqrstQ').value.trim(),
-          document.getElementById('pqrstR').value.trim(),
-          document.getElementById('pqrstS').value.trim(),
-          document.getElementById('pqrstT').value.trim()
+          document.getElementById('pqrstProvoqué par').value.trim(),
+          document.getElementById('pqrstQualité').value.trim(),
+          document.getElementById('pqrstRégion').value.trim(),
+          document.getElementById('pqrstSévérité').value.trim(),
+          document.getElementById('pqrstTemps').value.trim()
         ].join(' | '),
         mhtaf: [
-          document.getElementById('mhtafM').value.trim(),
-          document.getElementById('mhtafH').value.trim(),
-          document.getElementById('mhtafT').value.trim(),
-          document.getElementById('mhtafA').value.trim(),
-          document.getElementById('mhtafF').value.trim()
+          document.getElementById('mhtafMaladie').value.trim(),
+          document.getElementById('mhtafHospitalisation').value.trim(),
+          document.getElementById('mhtafTraitement').value.trim(),
+          document.getElementById('mhtafAllergie').value.trim(),
+          document.getElementById('mhtafFacteurs aggravants').value.trim()
         ].join(' | '),
         examenNote: document.getElementById('r4ExamenNote').value.trim(),
         lesions: state.lesions.map(l => `${l.type} (${l.zone}${l.note ? ' : ' + l.note : ''})`).join(' ; '),
