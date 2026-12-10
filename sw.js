@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bilan-pse-cache-v3';
+const CACHE_NAME = 'bilan-pse-cache-v4';
 const LOCAL_ASSETS = [
   './',
   './index.html',
