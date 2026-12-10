@@ -2311,7 +2311,7 @@
         const prenom = (document.getElementById('vicPrenom')?.value || '').trim();
         const circ = (document.getElementById('r1Circonstances')?.value || '').trim();
         if (nom || prenom || circ || state.lesions.length > 0 || state.bilanValidated) {
-          if (!confirm('Une fiche est déjà en cours. Voulez-vous l'effacer pour démarrer une nouvelle victime ?')) {
+          if (!confirm('Une fiche est déjà en cours. Voulez-vous l\'effacer pour démarrer une nouvelle victime ?')) {
             return;
           }
         }
@@ -4320,7 +4320,7 @@
     }
 
     function clearArchives() {
-      if (!confirm('Supprimer définitivement toutes les fiches archivées de l'historique ?')) return;
+      if (!confirm('Supprimer définitivement toutes les fiches archivées de l\'historique ?')) return;
       archives = [];
       saveArchivesToStorage();
       renderArchives();
