@@ -1549,13 +1549,13 @@
                   <button type="button" onclick="resetSchemaZoom('Front')" class="pse-card border px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-500" title="Réinitialiser le zoom">1:1</button>
                 </div>
               </div>
-              <div id="viewportFront" class="schema-viewport w-full max-w-[270px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
-                <div id="stageFront" class="schema-stage w-full">
-                  <svg id="svgFront" viewBox="0 0 220 420" class="w-full h-auto cursor-crosshair block">
-                    <image id="imgFront" href="schema_adulte_avant.png" x="0" y="0" width="220" height="420" preserveAspectRatio="xMidYMid meet" onerror="handleSchemaImgError('Front')" />
-                    <g id="silhouetteFront" class="hidden" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
-                    <g id="pinsFront"></g>
+              <div id="viewportFront" class="schema-viewport w-full max-w-[280px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
+                <div id="stageFront" class="schema-stage relative w-full">
+                  <img id="imgFront" src="schema_adulte_avant.png" alt="Schéma avant" class="w-full h-auto block pointer-events-none select-none" onerror="handleSchemaImgError('Front')" />
+                  <svg id="svgFrontFallback" viewBox="0 0 220 420" class="hidden w-full h-auto block pointer-events-none">
+                    <g id="silhouetteFront" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
                   </svg>
+                  <div id="pinsFront" class="absolute inset-0 pointer-events-none"></div>
                 </div>
               </div>
             </div>
@@ -1575,13 +1575,13 @@
                   <button type="button" onclick="resetSchemaZoom('Back')" class="pse-card border px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-500" title="Réinitialiser le zoom">1:1</button>
                 </div>
               </div>
-              <div id="viewportBack" class="schema-viewport w-full max-w-[270px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
-                <div id="stageBack" class="schema-stage w-full">
-                  <svg id="svgBack" viewBox="0 0 220 420" class="w-full h-auto cursor-crosshair block">
-                    <image id="imgBack" href="schema_adulte_arriere.png" x="0" y="0" width="220" height="420" preserveAspectRatio="xMidYMid meet" onerror="handleSchemaImgError('Back')" />
-                    <g id="silhouetteBack" class="hidden" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
-                    <g id="pinsBack"></g>
+              <div id="viewportBack" class="schema-viewport w-full max-w-[280px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
+                <div id="stageBack" class="schema-stage relative w-full">
+                  <img id="imgBack" src="schema_adulte_arriere.png" alt="Schéma arrière" class="w-full h-auto block pointer-events-none select-none" onerror="handleSchemaImgError('Back')" />
+                  <svg id="svgBackFallback" viewBox="0 0 220 420" class="hidden w-full h-auto block pointer-events-none">
+                    <g id="silhouetteBack" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
                   </svg>
+                  <div id="pinsBack" class="absolute inset-0 pointer-events-none"></div>
                 </div>
               </div>
             </div>
@@ -2984,8 +2984,8 @@
         { sideKey: 'Back', view: 'Arrière' }
       ].forEach(({ sideKey, view }) => {
         const viewport = document.getElementById('viewport' + sideKey);
-        const svg = document.getElementById('svg' + sideKey);
-        if (!viewport || !svg) return;
+        const stage = document.getElementById('stage' + sideKey);
+        if (!viewport || !stage) return;
 
         let pinchStartDist = 0;
         let pinchStartScale = 1;
@@ -3000,6 +3000,7 @@
         let panOrigTx = 0;
         let panOrigTy = 0;
         let touchMoved = false;
+        let lastTouchEndAt = 0;
 
         viewport.addEventListener('touchstart', (e) => {
           if (e.touches.length === 2) {
@@ -3042,7 +3043,7 @@
           } else if (e.touches.length === 1 && isPanning) {
             const dx = e.touches[0].clientX - panStartX;
             const dy = e.touches[0].clientY - panStartY;
-            if (Math.hypot(dx, dy) > 8) {
+            if (Math.hypot(dx, dy) > 10) {
               touchMoved = true;
               if (schemaZoomState[sideKey].scale > 1) {
                 e.preventDefault();
@@ -3056,6 +3057,7 @@
         }, { passive: false });
 
         viewport.addEventListener('touchend', (e) => {
+          lastTouchEndAt = Date.now();
           if (e.touches.length < 2) {
             pinchStartDist = 0;
           }
@@ -3064,7 +3066,7 @@
               const t = e.changedTouches[0];
               const targetPin = t.target && t.target.closest ? t.target.closest('.lesion-pin') : null;
               if (!targetPin) {
-                placeLesionAtClientCoords(svg, t.clientX, t.clientY, view);
+                placeLesionOnStage(stage, t.clientX, t.clientY, view);
               }
             }
             isPanning = false;
@@ -3072,7 +3074,6 @@
           }
         });
 
-        // Desktop wheel zoom + click support
         viewport.addEventListener('wheel', (e) => {
           e.preventDefault();
           const rect = viewport.getBoundingClientRect();
@@ -3091,15 +3092,10 @@
           }
         }, { passive: false });
 
-        let lastTouchTime = 0;
-        viewport.addEventListener('touchend', () => {
-          lastTouchTime = Date.now();
-        }, { passive: true });
-
         viewport.addEventListener('click', (e) => {
-          if (Date.now() - lastTouchTime < 450) return;
+          if (Date.now() - lastTouchEndAt < 500) return;
           if (e.target && e.target.closest && e.target.closest('.lesion-pin')) return;
-          placeLesionAtClientCoords(svg, e.clientX, e.clientY, view);
+          placeLesionOnStage(stage, e.clientX, e.clientY, view);
         });
       });
     }
@@ -3108,6 +3104,7 @@
       state.bodyModel = model;
       ['adulte', 'enfant', 'nourrisson'].forEach(m => {
         const btn = document.getElementById('body-btn-' + m);
+        if (!btn) return;
         if (m === model) {
           btn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-white';
         } else {
@@ -3121,9 +3118,9 @@
 
     function handleSchemaImgError(sideKey) {
       const imgEl = document.getElementById('img' + sideKey);
-      const fallbackGroup = document.getElementById('silhouette' + sideKey);
+      const fallbackSvg = document.getElementById('svg' + sideKey + 'Fallback');
       if (imgEl) imgEl.classList.add('hidden');
-      if (fallbackGroup) fallbackGroup.classList.remove('hidden');
+      if (fallbackSvg) fallbackSvg.classList.remove('hidden');
     }
 
     function getFaceFeaturesSVG(cx, cy, scale = 1) {
@@ -3198,28 +3195,19 @@
       const model = state.bodyModel;
       const imgs = SCHEMA_IMAGES[model] || SCHEMA_IMAGES.adulte;
 
-      const imgFront = document.getElementById('imgFront');
-      const imgBack = document.getElementById('imgBack');
-      const silFront = document.getElementById('silhouetteFront');
-      const silBack = document.getElementById('silhouetteBack');
+      ['Front', 'Back'].forEach((sideKey) => {
+        const view = sideKey === 'Front' ? 'Avant' : 'Arrière';
+        const imgEl = document.getElementById('img' + sideKey);
+        const fallbackSvg = document.getElementById('svg' + sideKey + 'Fallback');
+        const silGroup = document.getElementById('silhouette' + sideKey);
 
-      if (silFront) silFront.innerHTML = getSilhouetteSVG(model, 'Avant');
-      if (silBack) silBack.innerHTML = getSilhouetteSVG(model, 'Arrière');
-
-      if (imgFront) {
-        imgFront.style.display = '';
-        imgFront.classList.remove('hidden');
-        if (silFront) silFront.classList.add('hidden');
-        imgFront.setAttribute('href', imgs.Avant);
-        imgFront.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', imgs.Avant);
-      }
-      if (imgBack) {
-        imgBack.style.display = '';
-        imgBack.classList.remove('hidden');
-        if (silBack) silBack.classList.add('hidden');
-        imgBack.setAttribute('href', imgs.Arrière);
-        imgBack.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', imgs.Arrière);
-      }
+        if (silGroup) silGroup.innerHTML = getSilhouetteSVG(model, view);
+        if (fallbackSvg) fallbackSvg.classList.add('hidden');
+        if (imgEl) {
+          imgEl.classList.remove('hidden');
+          imgEl.src = imgs[view];
+        }
+      });
 
       renderLesionPins();
     }
@@ -3234,79 +3222,74 @@
       });
     }
 
-    function detectBodyZone(x, y, view) {
-      const side = x < 98 ? 'Droit(e)' : (x > 122 ? 'Gauche' : 'Médian');
+    function detectBodyZoneByRatio(px, py, view) {
+      const side = px < 0.44 ? 'Droit(e)' : (px > 0.56 ? 'Gauche' : 'Médian');
 
       if (state.bodyModel === 'adulte') {
-        if (y < 76) return `Tête / Cou (${view})`;
-        if (y < 142) {
-          if (x < 72 || x > 148) return `Épaule / Bras ${side}`;
+        if (py < 0.18) return `Tête / Cou (${view})`;
+        if (py < 0.34) {
+          if (px < 0.33 || px > 0.67) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
         }
-        if (y < 194) {
-          if (x < 72 || x > 148) return `Coude / Avant-bras ${side}`;
+        if (py < 0.46) {
+          if (px < 0.33 || px > 0.67) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (y < 236) {
-          if (x < 68 || x > 152) return `Poignet / Main ${side}`;
+        if (py < 0.56) {
+          if (px < 0.31 || px > 0.69) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (y < 306) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.73) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       } else if (state.bodyModel === 'enfant') {
-        if (y < 112) return `Tête / Cou (${view})`;
-        if (y < 170) {
-          if (x < 74 || x > 146) return `Épaule / Bras ${side}`;
+        if (py < 0.27) return `Tête / Cou (${view})`;
+        if (py < 0.41) {
+          if (px < 0.34 || px > 0.66) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
         }
-        if (y < 216) {
-          if (x < 74 || x > 146) return `Coude / Avant-bras ${side}`;
+        if (py < 0.52) {
+          if (px < 0.34 || px > 0.66) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (y < 252) {
-          if (x < 70 || x > 150) return `Poignet / Main ${side}`;
+        if (py < 0.60) {
+          if (px < 0.32 || px > 0.68) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (y < 322) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.77) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       } else {
-        if (y < 162) return `Tête / Cou (${view})`;
-        if (y < 212) {
-          if (x < 72 || x > 148) return `Épaule / Bras ${side}`;
+        if (py < 0.39) return `Tête / Cou (${view})`;
+        if (py < 0.51) {
+          if (px < 0.33 || px > 0.67) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
         }
-        if (y < 256) {
-          if (x < 72 || x > 148) return `Coude / Avant-bras / Main ${side}`;
+        if (py < 0.61) {
+          if (px < 0.33 || px > 0.67) return `Coude / Avant-bras / Main ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (y < 288) {
+        if (py < 0.69) {
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (y < 342) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.82) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       }
     }
 
-    function placeLesionAtClientCoords(svg, clientX, clientY, view) {
-      const rect = svg.getBoundingClientRect();
+    function placeLesionOnStage(stage, clientX, clientY, view) {
+      const rect = stage.getBoundingClientRect();
       if (!rect || rect.width <= 0 || rect.height <= 0) return;
 
-      const vb = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width > 0
-        ? svg.viewBox.baseVal
-        : { x: 0, y: 0, width: 220, height: 420 };
-
-      const normX = (clientX - rect.left) / rect.width;
-      const normY = (clientY - rect.top) / rect.height;
-
-      const x = Math.round(vb.x + normX * vb.width);
-      const y = Math.round(vb.y + normY * vb.height);
-      const zone = detectBodyZone(x, y, view);
+      const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      const zone = detectBodyZoneByRatio(px, py, view);
 
       const newLesion = {
         id: Date.now() + Math.random(),
         view,
-        x,
-        y,
+        px: +(px * 100).toFixed(2),
+        py: +(py * 100).toFixed(2),
+        x: Math.round(px * 220),
+        y: Math.round(py * 420),
         type: state.selectedLesion.type,
         color: state.selectedLesion.color,
         code: state.selectedLesion.code,
@@ -3323,37 +3306,29 @@
     function renderLesionPins() {
       const frontGroup = document.getElementById('pinsFront');
       const backGroup = document.getElementById('pinsBack');
+      if (!frontGroup || !backGroup) return;
       frontGroup.innerHTML = '';
       backGroup.innerHTML = '';
 
       state.lesions.forEach((l) => {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'lesion-pin');
-        g.setAttribute('transform', `translate(${l.x}, ${l.y})`);
-        g.onclick = (e) => {
+        const leftPct = typeof l.px === 'number' ? l.px : ((l.x / 220) * 100);
+        const topPct = typeof l.py === 'number' ? l.py : ((l.y / 420) * 100);
+
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'lesion-pin pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-white text-[10px] font-extrabold flex items-center justify-center shadow border-2 border-white';
+        pin.style.left = `${leftPct}%`;
+        pin.style.top = `${topPct}%`;
+        pin.style.backgroundColor = l.color;
+        pin.title = `${l.type} — ${l.zone} (cliquer pour retirer)`;
+        pin.textContent = l.code;
+        pin.onclick = (e) => {
           e.stopPropagation();
           removeLesion(l.id);
         };
 
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('r', '9');
-        circle.setAttribute('fill', l.color);
-        circle.setAttribute('stroke', '#ffffff');
-        circle.setAttribute('stroke-width', '2');
-
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('text-anchor', 'middle');
-        text.setAttribute('dy', '3.3');
-        text.setAttribute('fill', '#ffffff');
-        text.setAttribute('font-size', '9.5');
-        text.setAttribute('font-weight', 'bold');
-        text.textContent = l.code;
-
-        g.appendChild(circle);
-        g.appendChild(text);
-
-        if (l.view === 'Avant') frontGroup.appendChild(g);
-        else backGroup.appendChild(g);
+        if (l.view === 'Avant') frontGroup.appendChild(pin);
+        else backGroup.appendChild(pin);
       });
 
       document.getElementById('lesionCountBadge').textContent = state.lesions.length;
