@@ -1,14 +1,28 @@
-const CACHE_NAME = 'bilan-pse-cache-v1';
+const CACHE_NAME = 'bilan-pse-cache-v2';
 const LOCAL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './logo_bilan_pse.png'
+  './logo_bilan_pse.png',
+  './schema_adulte_avant.png',
+  './schema_adulte_arriere.png',
+  './schema_enfant_avant.png',
+  './schema_enfant_arriere.png',
+  './schema_nourrisson_avant.png',
+  './schema_nourrisson_arriere.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(LOCAL_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        LOCAL_ASSETS.map((asset) =>
+          cache.add(asset).catch((err) => {
+            console.warn('Ressource non mise en cache à l\'installation :', asset, err);
+          })
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
