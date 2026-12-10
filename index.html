@@ -4157,9 +4157,7 @@
       });
 
       plainLines.push(`Décision / Régulation : ${regStr}`);
-      document.getElementById('summaryOutput').value = plainLines.join('
-
-');
+      document.getElementById('summaryOutput').value = plainLines.join('\n\n');
     }
 
     function copySummary() {
@@ -4294,8 +4292,7 @@
         });
       }
 
-      document.getElementById('posteSummaryOutput').value = report.join('
-');
+      document.getElementById('posteSummaryOutput').value = report.join('\n');
     }
 
     function copyPosteReport() {
