@@ -1482,7 +1482,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold">Schéma Lésionnel Interactif</h2>
-              <p class="text-xs text-slate-500">1. Gabarit et type de lésion — 2. Zoomez à deux doigts si besoin et touchez la silhouette pour placer le marqueur</p>
+              <p class="text-xs text-slate-500">1. Gabarit et type de lésion — 2. Zoomez à deux doigts si besoin — 3. Touchez et maintenir (2sec) pour placer le marqueur</p>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">Silhouette :</span>
@@ -2994,6 +2994,7 @@
         let pinchStartTx = 0;
         let pinchStartTy = 0;
 
+        const LONG_PRESS_MS = 2000;
         let isPanning = false;
         let panStartX = 0;
         let panStartY = 0;
@@ -3001,12 +3002,49 @@
         let panOrigTy = 0;
         let touchMoved = false;
         let lastTouchEndAt = 0;
+        let longPressTimer = null;
+        let longPressTriggered = false;
+        let holdIndicator = null;
+
+        function clearLongPress() {
+          if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          }
+          if (holdIndicator) {
+            holdIndicator.remove();
+            holdIndicator = null;
+          }
+        }
+
+        function showHoldIndicator(clientX, clientY) {
+          clearLongPress();
+          const vRect = viewport.getBoundingClientRect();
+          const el = document.createElement('div');
+          el.className = 'pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-red-600 bg-red-600/20 flex items-center justify-center text-[9px] font-extrabold text-red-700';
+          el.style.width = '36px';
+          el.style.height = '36px';
+          el.style.left = `${clientX - vRect.left}px`;
+          el.style.top = `${clientY - vRect.top}px`;
+          el.style.transition = `transform ${LONG_PRESS_MS}ms linear, opacity 200ms ease`;
+          el.style.transform = 'translate(-50%, -50%) scale(0.55)';
+          el.textContent = '2s';
+          viewport.appendChild(el);
+          holdIndicator = el;
+          requestAnimationFrame(() => {
+            if (holdIndicator) {
+              holdIndicator.style.transform = 'translate(-50%, -50%) scale(1.15)';
+            }
+          });
+        }
 
         viewport.addEventListener('touchstart', (e) => {
           if (e.touches.length === 2) {
             e.preventDefault();
+            clearLongPress();
             isPanning = false;
             touchMoved = true;
+            longPressTriggered = false;
             const rect = viewport.getBoundingClientRect();
             const t1 = e.touches[0];
             const t2 = e.touches[1];
@@ -3018,17 +3056,35 @@
             pinchStartTy = schemaZoomState[sideKey].ty;
           } else if (e.touches.length === 1) {
             touchMoved = false;
+            longPressTriggered = false;
             isPanning = true;
-            panStartX = e.touches[0].clientX;
-            panStartY = e.touches[0].clientY;
+            const t = e.touches[0];
+            panStartX = t.clientX;
+            panStartY = t.clientY;
             panOrigTx = schemaZoomState[sideKey].tx;
             panOrigTy = schemaZoomState[sideKey].ty;
+
+            const targetPin = t.target && t.target.closest ? t.target.closest('.lesion-pin') : null;
+            if (!targetPin) {
+              showHoldIndicator(t.clientX, t.clientY);
+              longPressTimer = setTimeout(() => {
+                if (!touchMoved && isPanning && schemaZoomState[sideKey].scale === 1 || !touchMoved && isPanning) {
+                  longPressTriggered = true;
+                  placeLesionOnStage(stage, t.clientX, t.clientY, view);
+                  if (navigator.vibrate) {
+                    try { navigator.vibrate(40); } catch (err) {}
+                  }
+                }
+                clearLongPress();
+              }, LONG_PRESS_MS);
+            }
           }
         }, { passive: false });
 
         viewport.addEventListener('touchmove', (e) => {
           if (e.touches.length === 2 && pinchStartDist > 0) {
             e.preventDefault();
+            clearLongPress();
             touchMoved = true;
             const t1 = e.touches[0];
             const t2 = e.touches[1];
@@ -3045,6 +3101,7 @@
             const dy = e.touches[0].clientY - panStartY;
             if (Math.hypot(dx, dy) > 10) {
               touchMoved = true;
+              clearLongPress();
               if (schemaZoomState[sideKey].scale > 1) {
                 e.preventDefault();
                 schemaZoomState[sideKey].tx = panOrigTx + dx;
@@ -3058,20 +3115,22 @@
 
         viewport.addEventListener('touchend', (e) => {
           lastTouchEndAt = Date.now();
+          clearLongPress();
           if (e.touches.length < 2) {
             pinchStartDist = 0;
           }
           if (e.touches.length === 0) {
-            if (!touchMoved && e.changedTouches.length === 1) {
-              const t = e.changedTouches[0];
-              const targetPin = t.target && t.target.closest ? t.target.closest('.lesion-pin') : null;
-              if (!targetPin) {
-                placeLesionOnStage(stage, t.clientX, t.clientY, view);
-              }
-            }
             isPanning = false;
             touchMoved = false;
+            longPressTriggered = false;
           }
+        });
+
+        viewport.addEventListener('touchcancel', () => {
+          clearLongPress();
+          isPanning = false;
+          touchMoved = false;
+          longPressTriggered = false;
         });
 
         viewport.addEventListener('wheel', (e) => {
@@ -3093,7 +3152,10 @@
         }, { passive: false });
 
         viewport.addEventListener('click', (e) => {
-          if (Date.now() - lastTouchEndAt < 500) return;
+          if (Date.now() - lastTouchEndAt < 600 || longPressTriggered) {
+            longPressTriggered = false;
+            return;
+          }
           if (e.target && e.target.closest && e.target.closest('.lesion-pin')) return;
           placeLesionOnStage(stage, e.clientX, e.clientY, view);
         });
