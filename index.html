@@ -3316,7 +3316,7 @@
     }
 
     function detectBodyZoneByRatio(px, py, view) {
-      const side = px < 0.48 ? 'Droit(e)' : (px > 0.52 ? 'Gauche' : 'Médian');
+      const side = px < 0.485 ? 'Droit(e)' : (px > 0.515 ? 'Gauche' : 'Médian');
 
       if (state.bodyModel === 'adulte') {
         if (py < 0.17) return `Tête / Cou (${view})`;
@@ -3335,36 +3335,36 @@
         if (py < 0.72) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       } else if (state.bodyModel === 'enfant') {
-        if (py < 0.26) return `Tête / Cou (${view})`;
-        if (py < 0.40) {
-          if (px < 0.35 || px > 0.65) return `Épaule / Bras ${side}`;
+        if (py < 0.275) return `Tête / Cou (${view})`;
+        if (py < 0.415) {
+          if (px < 0.355 || px > 0.645) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
         }
-        if (py < 0.50) {
-          if (px < 0.35 || px > 0.65) return `Coude / Avant-bras ${side}`;
+        if (py < 0.51) {
+          if (px < 0.345 || px > 0.655) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
         if (py < 0.58) {
-          if (px < 0.33 || px > 0.67) return `Poignet / Main ${side}`;
+          if (px < 0.315 || px > 0.685) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (py < 0.76) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.765) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       } else {
-        if (py < 0.345) return `Tête / Cou (${view})`;
-        if (py < 0.475) {
-          if (px < 0.35 || px > 0.65) return `Épaule / Bras ${side}`;
+        if (py < 0.34) return `Tête / Cou (${view})`;
+        if (py < 0.48) {
+          if (px < 0.355 || px > 0.645) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
         }
-        if (py < 0.565) {
-          if (px < 0.35 || px > 0.65) return `Coude / Avant-bras ${side}`;
+        if (py < 0.57) {
+          if (px < 0.345 || px > 0.655) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (py < 0.635) {
-          if (px < 0.33 || px > 0.67) return `Main ${side}`;
+        if (py < 0.64) {
+          if (px < 0.315 || px > 0.685) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (py < 0.80) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.81) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       }
     }
