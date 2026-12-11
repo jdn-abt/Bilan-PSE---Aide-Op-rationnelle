@@ -2918,8 +2918,8 @@
         Arrière: 'schema_enfant_arriere.png'
       },
       nourrisson: {
-        Avant: 'bebe_avant.png',
-        Arrière: 'bebe_arriere.png'
+        Avant: 'schema_nourrisson_avant.png',
+        Arrière: 'schema_nourrisson_arriere.png'
       }
     };
 
@@ -3041,6 +3041,7 @@
         }
 
         viewport.addEventListener('touchstart', (e) => {
+          lastTouchEndAt = Date.now();
           if (e.touches.length === 2) {
             e.preventDefault();
             clearLongPress();
@@ -3061,18 +3062,21 @@
             longPressTriggered = false;
             isPanning = true;
             const t = e.touches[0];
-            panStartX = t.clientX;
-            panStartY = t.clientY;
+            const holdX = t.clientX;
+            const holdY = t.clientY;
+            panStartX = holdX;
+            panStartY = holdY;
             panOrigTx = schemaZoomState[sideKey].tx;
             panOrigTy = schemaZoomState[sideKey].ty;
 
             const targetPin = t.target && t.target.closest ? t.target.closest('.lesion-pin') : null;
             if (!targetPin) {
-              showHoldIndicator(t.clientX, t.clientY);
+              showHoldIndicator(holdX, holdY);
               longPressTimer = setTimeout(() => {
-                if (!touchMoved && isPanning && schemaZoomState[sideKey].scale === 1 || !touchMoved && isPanning) {
+                if (!touchMoved && isPanning) {
                   longPressTriggered = true;
-                  placeLesionOnStage(stage, t.clientX, t.clientY, view);
+                  lastTouchEndAt = Date.now();
+                  placeLesionOnStage(stage, holdX, holdY, view);
                   if (navigator.vibrate) {
                     try { navigator.vibrate(40); } catch (err) {}
                   }
@@ -3084,6 +3088,7 @@
         }, { passive: false });
 
         viewport.addEventListener('touchmove', (e) => {
+          lastTouchEndAt = Date.now();
           if (e.touches.length === 2 && pinchStartDist > 0) {
             e.preventDefault();
             clearLongPress();
@@ -3124,11 +3129,11 @@
           if (e.touches.length === 0) {
             isPanning = false;
             touchMoved = false;
-            longPressTriggered = false;
           }
         });
 
         viewport.addEventListener('touchcancel', () => {
+          lastTouchEndAt = Date.now();
           clearLongPress();
           isPanning = false;
           touchMoved = false;
@@ -3154,7 +3159,7 @@
         }, { passive: false });
 
         viewport.addEventListener('click', (e) => {
-          if (Date.now() - lastTouchEndAt < 600 || longPressTriggered) {
+          if (Date.now() - lastTouchEndAt < 900 || longPressTriggered) {
             longPressTriggered = false;
             return;
           }
@@ -3435,7 +3440,7 @@
     function renderLesionsList() {
       const container = document.getElementById('lesionsListContainer');
       if (state.lesions.length === 0) {
-        container.innerHTML = '<p class="text-slate-400 italic">Touchez une silhouette pour placer un marqueur lésionnel (zoomez à deux doigts pour plus de précision).</p>';
+        container.innerHTML = '<p class="text-slate-400 italic">Touchez et maintenez (2sec) sur une silhouette pour placer un marqueur lésionnel.</p>';
         return;
       }
 
