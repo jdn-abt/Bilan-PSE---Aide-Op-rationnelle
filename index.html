@@ -1551,13 +1551,14 @@
               </div>
               <div id="viewportFront" class="schema-viewport w-full max-w-[280px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
                 <div id="stageFront" class="schema-stage relative w-full">
-                  <img id="imgFront" src="schema_adulte_avant.png" alt="Schéma avant" class="w-full h-auto block pointer-events-none select-none" onerror="handleSchemaImgError('Front')" />
+                  <img id="imgFront" src="schema_adulte_avant.png" alt="Schéma avant" class="w-full h-auto block pointer-events-none select-none" onload="handleSchemaImgLoad('Front')" onerror="handleSchemaImgError('Front')" />
                   <svg id="svgFrontFallback" viewBox="0 0 220 420" class="hidden w-full h-auto block pointer-events-none">
                     <g id="silhouetteFront" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
                   </svg>
                   <div id="pinsFront" class="absolute inset-0 pointer-events-none"></div>
                 </div>
               </div>
+              <div id="imgStatusFront" class="text-[10px] text-amber-600 font-semibold mt-1 hidden"></div>
             </div>
 
             <!-- BACK VIEW (DOS) -->
@@ -1577,13 +1578,14 @@
               </div>
               <div id="viewportBack" class="schema-viewport w-full max-w-[280px] rounded-lg border shadow-inner" style="background-color: var(--svg-bg);">
                 <div id="stageBack" class="schema-stage relative w-full">
-                  <img id="imgBack" src="schema_adulte_arriere.png" alt="Schéma arrière" class="w-full h-auto block pointer-events-none select-none" onerror="handleSchemaImgError('Back')" />
+                  <img id="imgBack" src="schema_adulte_arriere.png" alt="Schéma arrière" class="w-full h-auto block pointer-events-none select-none" onload="handleSchemaImgLoad('Back')" onerror="handleSchemaImgError('Back')" />
                   <svg id="svgBackFallback" viewBox="0 0 220 420" class="hidden w-full h-auto block pointer-events-none">
                     <g id="silhouetteBack" style="fill: var(--svg-fill); stroke: var(--svg-stroke);" stroke-width="2"></g>
                   </svg>
                   <div id="pinsBack" class="absolute inset-0 pointer-events-none"></div>
                 </div>
               </div>
+              <div id="imgStatusBack" class="text-[10px] text-amber-600 font-semibold mt-1 hidden"></div>
             </div>
 
             <!-- LESIONS LIST -->
@@ -3178,11 +3180,29 @@
       renderSilhouettes();
     }
 
+    function handleSchemaImgLoad(sideKey) {
+      const imgEl = document.getElementById('img' + sideKey);
+      const fallbackSvg = document.getElementById('svg' + sideKey + 'Fallback');
+      const statusEl = document.getElementById('imgStatus' + sideKey);
+      if (imgEl) imgEl.classList.remove('hidden');
+      if (fallbackSvg) fallbackSvg.classList.add('hidden');
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.classList.add('hidden');
+      }
+    }
+
     function handleSchemaImgError(sideKey) {
       const imgEl = document.getElementById('img' + sideKey);
       const fallbackSvg = document.getElementById('svg' + sideKey + 'Fallback');
+      const statusEl = document.getElementById('imgStatus' + sideKey);
+      const requestedSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
       if (imgEl) imgEl.classList.add('hidden');
       if (fallbackSvg) fallbackSvg.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = `Repli vectoriel (image introuvable ou non chargée : ${requestedSrc})`;
+        statusEl.classList.remove('hidden');
+      }
     }
 
     function getFaceFeaturesSVG(cx, cy, scale = 1) {
@@ -3267,7 +3287,13 @@
         if (fallbackSvg) fallbackSvg.classList.add('hidden');
         if (imgEl) {
           imgEl.classList.remove('hidden');
-          imgEl.src = imgs[view];
+          if (imgEl.getAttribute('src') !== imgs[view]) {
+            imgEl.setAttribute('src', imgs[view]);
+          } else if (imgEl.complete && imgEl.naturalWidth > 0) {
+            handleSchemaImgLoad(sideKey);
+          } else if (imgEl.complete && imgEl.naturalWidth === 0) {
+            handleSchemaImgError(sideKey);
+          }
         }
       });
 
