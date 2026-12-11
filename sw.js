@@ -8,8 +8,8 @@ const LOCAL_ASSETS = [
   './schema_adulte_arriere.png',
   './schema_enfant_avant.png',
   './schema_enfant_arriere.png',
-  './schema_nourrisson_avant.png',
-  './schema_nourrisson_arriere.png'
+  './bebe_avant.png',
+  './bebe_arriere.png'
 ];
 
 self.addEventListener('install', (event) => {
