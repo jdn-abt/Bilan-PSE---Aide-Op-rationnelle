@@ -1482,7 +1482,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold">Schéma Lésionnel Interactif</h2>
-              <p class="text-xs text-slate-500">1. Gabarit et type de lésion — 2. Zoomez à deux doigts si besoin — 3. Touchez et maintenir (2sec) pour placer le marqueur</p>
+              <p class="text-xs text-slate-500">1. Gabarit et type de lésion — 2. Zoomez à deux doigts si besoin — 3. Touchez et maintenir (0,6 sec) pour placer le marqueur</p>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">Silhouette :</span>
@@ -2996,7 +2996,7 @@
         let pinchStartTx = 0;
         let pinchStartTy = 0;
 
-        const LONG_PRESS_MS = 150;
+        const LONG_PRESS_MS = 600;
         let isPanning = false;
         let panStartX = 0;
         let panStartY = 0;
@@ -3030,7 +3030,7 @@
           el.style.top = `${clientY - vRect.top}px`;
           el.style.transition = `transform ${LONG_PRESS_MS}ms linear, opacity 200ms ease`;
           el.style.transform = 'translate(-50%, -50%) scale(0.55)';
-          el.textContent = '2s';
+          el.textContent = '0.6s';
           viewport.appendChild(el);
           holdIndicator = el;
           requestAnimationFrame(() => {
@@ -3316,54 +3316,55 @@
     }
 
     function detectBodyZoneByRatio(px, py, view) {
-      const side = px < 0.44 ? 'Droit(e)' : (px > 0.56 ? 'Gauche' : 'Médian');
+      const side = px < 0.48 ? 'Droit(e)' : (px > 0.52 ? 'Gauche' : 'Médian');
 
       if (state.bodyModel === 'adulte') {
-        if (py < 0.18) return `Tête / Cou (${view})`;
-        if (py < 0.34) {
-          if (px < 0.33 || px > 0.67) return `Épaule / Bras ${side}`;
+        if (py < 0.17) return `Tête / Cou (${view})`;
+        if (py < 0.33) {
+          if (px < 0.34 || px > 0.66) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
         }
-        if (py < 0.46) {
-          if (px < 0.33 || px > 0.67) return `Coude / Avant-bras ${side}`;
-          return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
-        }
-        if (py < 0.56) {
-          if (px < 0.31 || px > 0.69) return `Poignet / Main ${side}`;
-          return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
-        }
-        if (py < 0.73) return `Cuisse / Genou ${side} (${view})`;
-        return `Jambe / Cheville / Pied ${side} (${view})`;
-      } else if (state.bodyModel === 'enfant') {
-        if (py < 0.27) return `Tête / Cou (${view})`;
-        if (py < 0.41) {
-          if (px < 0.34 || px > 0.66) return `Épaule / Bras ${side}`;
-          return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
-        }
-        if (py < 0.52) {
+        if (py < 0.44) {
           if (px < 0.34 || px > 0.66) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (py < 0.60) {
+        if (py < 0.53) {
           if (px < 0.32 || px > 0.68) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (py < 0.77) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.72) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
-      } else {
-        if (py < 0.39) return `Tête / Cou (${view})`;
-        if (py < 0.51) {
-          if (px < 0.33 || px > 0.67) return `Épaule / Bras ${side}`;
+      } else if (state.bodyModel === 'enfant') {
+        if (py < 0.26) return `Tête / Cou (${view})`;
+        if (py < 0.40) {
+          if (px < 0.35 || px > 0.65) return `Épaule / Bras ${side}`;
           return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
         }
-        if (py < 0.61) {
-          if (px < 0.33 || px > 0.67) return `Coude / Avant-bras / Main ${side}`;
+        if (py < 0.50) {
+          if (px < 0.35 || px > 0.65) return `Coude / Avant-bras ${side}`;
           return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
         }
-        if (py < 0.69) {
+        if (py < 0.58) {
+          if (px < 0.33 || px > 0.67) return `Poignet / Main ${side}`;
           return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
         }
-        if (py < 0.82) return `Cuisse / Genou ${side} (${view})`;
+        if (py < 0.76) return `Cuisse / Genou ${side} (${view})`;
+        return `Jambe / Cheville / Pied ${side} (${view})`;
+      } else {
+        if (py < 0.345) return `Tête / Cou (${view})`;
+        if (py < 0.475) {
+          if (px < 0.35 || px > 0.65) return `Épaule / Bras ${side}`;
+          return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
+        }
+        if (py < 0.565) {
+          if (px < 0.35 || px > 0.65) return `Coude / Avant-bras ${side}`;
+          return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
+        }
+        if (py < 0.635) {
+          if (px < 0.33 || px > 0.67) return `Main ${side}`;
+          return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
+        }
+        if (py < 0.80) return `Cuisse / Genou ${side} (${view})`;
         return `Jambe / Cheville / Pied ${side} (${view})`;
       }
     }
@@ -3440,7 +3441,7 @@
     function renderLesionsList() {
       const container = document.getElementById('lesionsListContainer');
       if (state.lesions.length === 0) {
-        container.innerHTML = '<p class="text-slate-400 italic">Touchez et maintenez (2sec) sur une silhouette pour placer un marqueur lésionnel.</p>';
+        container.innerHTML = '<p class="text-slate-400 italic">Touchez et maintenez (0,6 sec) sur une silhouette pour placer un marqueur lésionnel.</p>';
         return;
       }
 
