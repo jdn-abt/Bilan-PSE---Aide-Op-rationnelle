@@ -417,10 +417,23 @@
     }
 
     /* Print styling */
+    #printLesionSchemaBlock { display: none; }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff; color: #0f172a; }
       #tab-synthese { display: block !important; }
+      #printLesionSchemaBlock.print-schema-enabled {
+        display: block !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-schema-pair {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        align-items: start !important;
+      }
     }
   </style>
 </head>
@@ -1502,7 +1515,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3 mb-4">
             <div>
               <h2 class="text-lg font-extrabold">Schéma Lésionnel Interactif</h2>
-              <p class="text-xs text-slate-500">1. Type de lésion — 2. Zoomez à deux doigts si besoin — 3. Touchez et maintenir (0,6 sec) pour placer le marqueur</p>
+              <p class="text-xs text-slate-500">1. Type de lésion — 2. Zoomez à deux doigts si besoin — 3. Maintenez (0,6 sec) pour poser, glissez un marqueur pour le déplacer</p>
             </div>
           </div>
 
@@ -1913,7 +1926,11 @@
               <button type="button" onclick="openArchiveModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition">
                 ✓ Clôturer & Archiver
               </button>
-              <button type="button" onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-2 rounded-lg border pse-subtle cursor-pointer select-none">
+                <input type="checkbox" id="chkPrintLesionSchema" class="rounded text-red-600 focus:ring-red-500" onchange="saveAndSync()" />
+                <span>Joindre schéma lésionnel</span>
+              </label>
+              <button type="button" onclick="printFicheBilan()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
                 🖨️ Imprimer / PDF
               </button>
             </div>
@@ -1942,6 +1959,44 @@
 
               <!-- Texte brut synchronisé pour copie / archivage / impression -->
               <textarea id="summaryOutput" class="sr-only" readonly></textarea>
+
+              <!-- BLOC SCHÉMA LÉSIONNEL POUR EXPORT PDF / IMPRESSION (AVANT ET ARRIÈRE CÔTE À CÔTE, EN FIN) -->
+              <div id="printLesionSchemaBlock" class="mt-4 pt-4 border-t-2 border-amber-300/90 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wide text-amber-950">
+                  Schéma lésionnel (Vue Avant &amp; Vue Arrière)
+                </div>
+                <div class="print-schema-pair grid grid-cols-2 gap-3">
+                  <div class="bg-white border border-slate-300 rounded-lg p-2 flex flex-col items-center">
+                    <div class="w-full flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+                      <span>VUE AVANT (FACE)</span>
+                      <span>D ◄ ► G</span>
+                    </div>
+                    <div id="printCanvasFront" class="relative w-full max-w-[220px]">
+                      <img id="printImgFront" src="schema_adulte_avant.png" alt="Schéma avant impression" class="w-full h-auto block" />
+                      <div id="printPinsFront" class="absolute inset-0 pointer-events-none"></div>
+                    </div>
+                  </div>
+
+                  <div class="bg-white border border-slate-300 rounded-lg p-2 flex flex-col items-center">
+                    <div class="w-full flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+                      <span>VUE ARRIÈRE (DOS)</span>
+                      <span>D ◄ ► G</span>
+                    </div>
+                    <div id="printCanvasBack" class="relative w-full max-w-[220px]">
+                      <img id="printImgBack" src="schema_adulte_arriere.png" alt="Schéma arrière impression" class="w-full h-auto block" />
+                      <div id="printPinsBack" class="absolute inset-0 pointer-events-none"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LÉGENDE DES SYMBOLES LÉSIONNELS POUR L'EXPORT PDF / IMPRESSION -->
+                <div id="printLesionLegend" class="bg-white border border-slate-300 rounded-lg p-2.5 text-[11px] space-y-1">
+                  <div class="font-extrabold uppercase text-[10px] tracking-wider text-slate-700">
+                    Légende des symboles lésionnels
+                  </div>
+                  <div id="printLesionLegendItems" class="flex flex-wrap gap-x-4 gap-y-1.5 items-center"></div>
+                </div>
+              </div>
             </div>
 
             <!-- COLONNE LATÉRALE : DÉCISION RÉGULATION -->
@@ -2917,7 +2972,7 @@
     }
 
     // =========================================================
-    // 5. INTERACTIVE BODY DIAGRAM (6 PNG IMAGES + PINCH ZOOM)
+    // 5. INTERACTIVE BODY DIAGRAM (PNG IMAGES + PINCH ZOOM + DRAG PINS)
     // =========================================================
     const SCHEMA_IMAGES = {
       adulte: {
@@ -2938,6 +2993,29 @@
       Front: { scale: 1, tx: 0, ty: 0 },
       Back: { scale: 1, tx: 0, ty: 0 }
     };
+
+    function getActiveSchemaSurfaceRect(sideKey) {
+      const imgEl = document.getElementById('img' + sideKey);
+      const fallbackSvg = document.getElementById('svg' + sideKey + 'Fallback');
+      const stage = document.getElementById('stage' + sideKey);
+      if (imgEl && !imgEl.classList.contains('hidden')) {
+        const r = imgEl.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) return r;
+      }
+      if (fallbackSvg && !fallbackSvg.classList.contains('hidden')) {
+        const r = fallbackSvg.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) return r;
+      }
+      return stage ? stage.getBoundingClientRect() : null;
+    }
+
+    function computeNormalizedCoords(sideKey, clientX, clientY) {
+      const rect = getActiveSchemaSurfaceRect(sideKey);
+      if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+      const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      return { px, py };
+    }
 
     function applySchemaTransform(sideKey) {
       const st = schemaZoomState[sideKey];
@@ -3052,6 +3130,9 @@
         }
 
         viewport.addEventListener('touchstart', (e) => {
+          const targetPin = e.target && e.target.closest ? e.target.closest('.lesion-pin') : null;
+          if (targetPin) return;
+
           lastTouchEndAt = Date.now();
           if (e.touches.length === 2) {
             e.preventDefault();
@@ -3080,25 +3161,23 @@
             panOrigTx = schemaZoomState[sideKey].tx;
             panOrigTy = schemaZoomState[sideKey].ty;
 
-            const targetPin = t.target && t.target.closest ? t.target.closest('.lesion-pin') : null;
-            if (!targetPin) {
-              showHoldIndicator(holdX, holdY);
-              longPressTimer = setTimeout(() => {
-                if (!touchMoved && isPanning) {
-                  longPressTriggered = true;
-                  lastTouchEndAt = Date.now();
-                  placeLesionOnStage(stage, holdX, holdY, view);
-                  if (navigator.vibrate) {
-                    try { navigator.vibrate(40); } catch (err) {}
-                  }
+            showHoldIndicator(holdX, holdY);
+            longPressTimer = setTimeout(() => {
+              if (!touchMoved && isPanning) {
+                longPressTriggered = true;
+                lastTouchEndAt = Date.now();
+                placeLesionOnSide(sideKey, holdX, holdY, view);
+                if (navigator.vibrate) {
+                  try { navigator.vibrate(40); } catch (err) {}
                 }
-                clearLongPress();
-              }, LONG_PRESS_MS);
-            }
+              }
+              clearLongPress();
+            }, LONG_PRESS_MS);
           }
         }, { passive: false });
 
         viewport.addEventListener('touchmove', (e) => {
+          if (!isPanning && pinchStartDist === 0) return;
           lastTouchEndAt = Date.now();
           if (e.touches.length === 2 && pinchStartDist > 0) {
             e.preventDefault();
@@ -3117,7 +3196,7 @@
           } else if (e.touches.length === 1 && isPanning) {
             const dx = e.touches[0].clientX - panStartX;
             const dy = e.touches[0].clientY - panStartY;
-            if (Math.hypot(dx, dy) > 10) {
+            if (Math.hypot(dx, dy) > 8) {
               touchMoved = true;
               clearLongPress();
               if (schemaZoomState[sideKey].scale > 1) {
@@ -3132,6 +3211,7 @@
         }, { passive: false });
 
         viewport.addEventListener('touchend', (e) => {
+          if (!isPanning && pinchStartDist === 0) return;
           lastTouchEndAt = Date.now();
           clearLongPress();
           if (e.touches.length < 2) {
@@ -3175,7 +3255,7 @@
             return;
           }
           if (e.target && e.target.closest && e.target.closest('.lesion-pin')) return;
-          placeLesionOnStage(stage, e.clientX, e.clientY, view);
+          placeLesionOnSide(sideKey, e.clientX, e.clientY, view);
         });
       });
     }
@@ -3320,63 +3400,27 @@
     function detectBodyZoneByRatio(px, py, view) {
       const side = px < 0.485 ? 'Droit(e)' : (px > 0.515 ? 'Gauche' : 'Médian');
 
-      if (state.bodyModel === 'adulte') {
-        if (py < 0.17) return `Tête / Cou (${view})`;
-        if (py < 0.33) {
-          if (px < 0.34 || px > 0.66) return `Épaule / Bras ${side}`;
-          return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
-        }
-        if (py < 0.44) {
-          if (px < 0.34 || px > 0.66) return `Coude / Avant-bras ${side}`;
-          return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
-        }
-        if (py < 0.53) {
-          if (px < 0.32 || px > 0.68) return `Poignet / Main ${side}`;
-          return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
-        }
-        if (py < 0.72) return `Cuisse / Genou ${side} (${view})`;
-        return `Jambe / Cheville / Pied ${side} (${view})`;
-      } else if (state.bodyModel === 'enfant') {
-        if (py < 0.275) return `Tête / Cou (${view})`;
-        if (py < 0.415) {
-          if (px < 0.355 || px > 0.645) return `Épaule / Bras ${side}`;
-          return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
-        }
-        if (py < 0.51) {
-          if (px < 0.345 || px > 0.655) return `Coude / Avant-bras ${side}`;
-          return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
-        }
-        if (py < 0.58) {
-          if (px < 0.315 || px > 0.685) return `Poignet / Main ${side}`;
-          return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
-        }
-        if (py < 0.765) return `Cuisse / Genou ${side} (${view})`;
-        return `Jambe / Cheville / Pied ${side} (${view})`;
-      } else {
-        if (py < 0.34) return `Tête / Cou (${view})`;
-        if (py < 0.48) {
-          if (px < 0.355 || px > 0.645) return `Épaule / Bras ${side}`;
-          return view === 'Avant' ? `Thorax (${side})` : `Haut du dos (${side})`;
-        }
-        if (py < 0.57) {
-          if (px < 0.345 || px > 0.655) return `Coude / Avant-bras ${side}`;
-          return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
-        }
-        if (py < 0.64) {
-          if (px < 0.315 || px > 0.685) return `Poignet / Main ${side}`;
-          return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
-        }
-        if (py < 0.81) return `Cuisse / Genou ${side} (${view})`;
-        return `Jambe / Cheville / Pied ${side} (${view})`;
+      if (py < 0.165) return `Tête / Cou (${view})`;
+      if (py < 0.325) {
+        if (px < 0.345 || px > 0.655) return `Épaule / Bras ${side}`;
+        return view === 'Avant' ? `Thorax (${side})` : `Haut du dos / Omoplate (${side})`;
       }
+      if (py < 0.435) {
+        if (px < 0.345 || px > 0.655) return `Coude / Avant-bras ${side}`;
+        return view === 'Avant' ? `Abdomen (${side})` : `Lombaires (${side})`;
+      }
+      if (py < 0.525) {
+        if (px < 0.325 || px > 0.675) return `Poignet / Main ${side}`;
+        return view === 'Avant' ? `Zone pelvienne / Bassin (${side})` : `Fessier / Bassin (${side})`;
+      }
+      if (py < 0.725) return `Cuisse / Genou ${side} (${view})`;
+      return `Jambe / Cheville / Pied ${side} (${view})`;
     }
 
-    function placeLesionOnStage(stage, clientX, clientY, view) {
-      const rect = stage.getBoundingClientRect();
-      if (!rect || rect.width <= 0 || rect.height <= 0) return;
-
-      const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    function placeLesionOnSide(sideKey, clientX, clientY, view) {
+      const coords = computeNormalizedCoords(sideKey, clientX, clientY);
+      if (!coords) return;
+      const { px, py } = coords;
       const zone = detectBodyZoneByRatio(px, py, view);
 
       const newLesion = {
@@ -3399,6 +3443,122 @@
       saveAndSync();
     }
 
+    function updateLesionPosition(lesionId, sideKey, view, clientX, clientY, pinEl) {
+      const coords = computeNormalizedCoords(sideKey, clientX, clientY);
+      if (!coords) return;
+      const { px, py } = coords;
+      const lesion = state.lesions.find(item => item.id === lesionId);
+      if (!lesion) return;
+
+      lesion.px = +(px * 100).toFixed(2);
+      lesion.py = +(py * 100).toFixed(2);
+      lesion.x = Math.round(px * 220);
+      lesion.y = Math.round(py * 420);
+      lesion.zone = detectBodyZoneByRatio(px, py, view);
+
+      if (pinEl) {
+        pinEl.style.left = `${lesion.px}%`;
+        pinEl.style.top = `${lesion.py}%`;
+        pinEl.title = `${lesion.type} — ${lesion.zone} (glisser pour déplacer, toucher pour retirer)`;
+      }
+    }
+
+    function attachPinDragHandlers(pin, lesion, sideKey) {
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+
+      // Tactile (glisser pour déplacer / appui simple pour supprimer)
+      pin.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        e.stopPropagation();
+        dragging = true;
+        moved = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        pin.classList.add('scale-125', 'ring-2', 'ring-slate-900', 'z-30');
+      }, { passive: false });
+
+      pin.addEventListener('touchmove', (e) => {
+        if (!dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const t = e.touches[0];
+        if (Math.hypot(t.clientX - startX, t.clientY - startY) > 5) {
+          moved = true;
+        }
+        if (moved) {
+          updateLesionPosition(lesion.id, sideKey, lesion.view, t.clientX, t.clientY, pin);
+        }
+      }, { passive: false });
+
+      pin.addEventListener('touchend', (e) => {
+        if (!dragging) return;
+        e.preventDefault();
+        e.stopPropagation();
+        dragging = false;
+        pin.classList.remove('scale-125', 'ring-2', 'ring-slate-900', 'z-30');
+        if (moved) {
+          renderLesionPins();
+          renderLesionsList();
+          saveAndSync();
+        } else {
+          removeLesion(lesion.id);
+        }
+      });
+
+      pin.addEventListener('touchcancel', () => {
+        dragging = false;
+        moved = false;
+        pin.classList.remove('scale-125', 'ring-2', 'ring-slate-900', 'z-30');
+      });
+
+      // Souris / ordinateur (glisser pour déplacer / clic simple pour supprimer)
+      pin.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        pin.classList.add('scale-125', 'ring-2', 'ring-slate-900', 'z-30');
+
+        const onMouseMove = (moveEvt) => {
+          if (!dragging) return;
+          if (Math.hypot(moveEvt.clientX - startX, moveEvt.clientY - startY) > 4) {
+            moved = true;
+          }
+          if (moved) {
+            updateLesionPosition(lesion.id, sideKey, lesion.view, moveEvt.clientX, moveEvt.clientY, pin);
+          }
+        };
+
+        const onMouseUp = () => {
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+          if (!dragging) return;
+          dragging = false;
+          pin.classList.remove('scale-125', 'ring-2', 'ring-slate-900', 'z-30');
+          if (moved) {
+            renderLesionPins();
+            renderLesionsList();
+            saveAndSync();
+          } else {
+            removeLesion(lesion.id);
+          }
+        };
+
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+      });
+
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+
     function renderLesionPins() {
       const frontGroup = document.getElementById('pinsFront');
       const backGroup = document.getElementById('pinsBack');
@@ -3409,19 +3569,18 @@
       state.lesions.forEach((l) => {
         const leftPct = typeof l.px === 'number' ? l.px : ((l.x / 220) * 100);
         const topPct = typeof l.py === 'number' ? l.py : ((l.y / 420) * 100);
+        const sideKey = l.view === 'Avant' ? 'Front' : 'Back';
 
         const pin = document.createElement('button');
         pin.type = 'button';
-        pin.className = 'lesion-pin pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-white text-[10px] font-extrabold flex items-center justify-center shadow border-2 border-white';
+        pin.className = 'lesion-pin pointer-events-auto touch-none cursor-grab active:cursor-grabbing absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-white text-[10px] font-extrabold flex items-center justify-center shadow border-2 border-white';
         pin.style.left = `${leftPct}%`;
         pin.style.top = `${topPct}%`;
         pin.style.backgroundColor = l.color;
-        pin.title = `${l.type} — ${l.zone} (cliquer pour retirer)`;
+        pin.title = `${l.type} — ${l.zone} (glisser pour déplacer, toucher pour retirer)`;
         pin.textContent = l.code;
-        pin.onclick = (e) => {
-          e.stopPropagation();
-          removeLesion(l.id);
-        };
+
+        attachPinDragHandlers(pin, l, sideKey);
 
         if (l.view === 'Avant') frontGroup.appendChild(pin);
         else backGroup.appendChild(pin);
@@ -3443,7 +3602,7 @@
     function renderLesionsList() {
       const container = document.getElementById('lesionsListContainer');
       if (state.lesions.length === 0) {
-        container.innerHTML = '<p class="text-slate-400 italic">Touchez et maintenez (0,6 sec) sur une silhouette pour placer un marqueur lésionnel.</p>';
+        container.innerHTML = '<p class="text-slate-400 italic">Touchez et maintenez (0,6 sec) sur une silhouette pour placer un marqueur lésionnel. Glissez un marqueur pour le déplacer.</p>';
         return;
       }
 
@@ -4251,6 +4410,76 @@
       const old = btn.textContent;
       btn.textContent = '✓ Copié !';
       setTimeout(() => { btn.textContent = old; }, 2000);
+    }
+
+    const LESION_LEGEND_CATALOG = [
+      { code: 'P', type: 'Plaie / Saignement', color: '#dc2626' },
+      { code: 'B', type: 'Brûlure', color: '#ea580c' },
+      { code: 'F', type: 'Fracture / Déformation', color: '#7c3aed' },
+      { code: 'C', type: 'Contusion / Hématome', color: '#2563eb' },
+      { code: 'D', type: 'Douleur localisée', color: '#d97706' },
+      { code: 'H', type: 'Hémorragie', color: '#991b1b' },
+      { code: 'G', type: 'Gonflement / Œdème', color: '#0d9488' }
+    ];
+
+    function renderPrintLesionSchema() {
+      const imgs = SCHEMA_IMAGES[state.bodyModel] || SCHEMA_IMAGES.adulte;
+      const imgF = document.getElementById('printImgFront');
+      const imgB = document.getElementById('printImgBack');
+      const pinsF = document.getElementById('printPinsFront');
+      const pinsB = document.getElementById('printPinsBack');
+      const legendItemsEl = document.getElementById('printLesionLegendItems');
+      if (imgF) imgF.src = imgs['Avant'];
+      if (imgB) imgB.src = imgs['Arrière'];
+      if (!pinsF || !pinsB) return;
+      pinsF.innerHTML = '';
+      pinsB.innerHTML = '';
+
+      state.lesions.forEach((l) => {
+        const leftPct = typeof l.px === 'number' ? l.px : ((l.x / 220) * 100);
+        const topPct = typeof l.py === 'number' ? l.py : ((l.y / 420) * 100);
+        const pin = document.createElement('span');
+        pin.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white';
+        pin.style.left = `${leftPct}%`;
+        pin.style.top = `${topPct}%`;
+        pin.style.backgroundColor = l.color;
+        pin.textContent = l.code;
+        if (l.view === 'Avant') pinsF.appendChild(pin);
+        else pinsB.appendChild(pin);
+      });
+
+      const legendBox = document.getElementById('printLesionLegend');
+      if (legendItemsEl && legendBox) {
+        const activeCodes = new Set(state.lesions.map(l => l.code));
+        if (activeCodes.size === 0) {
+          legendBox.classList.add('hidden');
+          legendItemsEl.innerHTML = '';
+        } else {
+          legendBox.classList.remove('hidden');
+          const itemsToShow = LESION_LEGEND_CATALOG.filter(item => activeCodes.has(item.code));
+          legendItemsEl.innerHTML = itemsToShow.map(item => `
+            <span class="inline-flex items-center gap-1.5 text-slate-800 font-semibold">
+              <span class="w-4 h-4 rounded-full text-white text-[9px] font-extrabold inline-flex items-center justify-center" style="background:${item.color};">${item.code}</span>
+              <span>${item.type}</span>
+            </span>
+          `).join('');
+        }
+      }
+    }
+
+    function printFicheBilan() {
+      generateSummary();
+      const includeSchema = !!document.getElementById('chkPrintLesionSchema')?.checked;
+      const block = document.getElementById('printLesionSchemaBlock');
+      if (block) {
+        if (includeSchema) {
+          renderPrintLesionSchema();
+          block.classList.add('print-schema-enabled');
+        } else {
+          block.classList.remove('print-schema-enabled');
+        }
+      }
+      window.print();
     }
 
     // =========================================================
