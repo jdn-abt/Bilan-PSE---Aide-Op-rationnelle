@@ -401,19 +401,19 @@
     }
     .breath-active { animation: pulseBreath 0.35s ease-out; }
 
-    /* Moniteur RCP pulse & highlight */
+    /* Moniteur RCP pulse & highlight (discret) */
     @keyframes rcpPulseHighlight {
       0%, 100% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.72), 0 8px 20px -4px rgba(220, 38, 38, 0.55);
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35), 0 4px 12px -2px rgba(220, 38, 38, 0.32);
       }
       50% {
-        transform: scale(1.045);
-        box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.28), 0 12px 24px -4px rgba(220, 38, 38, 0.75);
+        transform: scale(1.015);
+        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14), 0 6px 16px -3px rgba(220, 38, 38, 0.42);
       }
     }
     .rcp-cta-highlight {
-      animation: rcpPulseHighlight 1.6s ease-in-out infinite;
+      animation: rcpPulseHighlight 2.6s ease-in-out infinite;
     }
 
     /* Print styling */
@@ -561,7 +561,7 @@
 
           <!-- BOUTON MONITEUR RCP MIS EN ÉVIDENCE ENTRE LES DEUX ENCARTS -->
           <div class="flex justify-center py-1">
-            <button type="button" onclick="openStandaloneTool('rcp')" class="rcp-cta-highlight w-full sm:w-auto min-w-[260px] py-3 px-6 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-2xl text-sm sm:text-base border-2 border-red-300 ring-4 ring-red-500/30 transition cursor-pointer flex items-center justify-center gap-2">
+            <button type="button" onclick="openStandaloneTool('rcp')" class="rcp-cta-highlight w-full sm:w-auto min-w-[260px] py-2.5 px-6 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-2xl text-sm sm:text-base border border-red-300/80 ring-2 ring-red-500/20 transition cursor-pointer flex items-center justify-center gap-2">
               <span>💓</span>
               <span>Moniteur RCP</span>
             </button>
